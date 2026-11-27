@@ -8,7 +8,8 @@ import {
   Clock, 
   Truck, 
   CreditCard, 
-  Lock 
+  Lock,
+  MessageCircle
 } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -24,7 +25,7 @@ export const Footer: React.FC = () => {
             <div>
               <h4 className="text-stone-100 font-semibold text-sm">Servisa buss līdz namdurvīm</h4>
               <p className="text-stone-400 text-xs mt-1 leading-relaxed">
-                Savācam un piegādājam atpakaļ Ventspils pilsētā, pie Usmas ezera un Talsu novadā. Aprīkots ar drošiem iekšējiem velostatīviem.
+                Savācam un piegādājam Ventspils pilsētā, pie Usmas ezera un Talsu novadā. Droši vedam uz darbnīcu un atpakaļ.
               </p>
             </div>
           </div>
@@ -60,11 +61,11 @@ export const Footer: React.FC = () => {
             <span className="text-amber-500">Vent</span>Velo
           </div>
           <p className="text-stone-400 text-xs leading-relaxed">
-            Galvenā velosipēdu un e-skrejriteņu darbnīca Ventspilī. Diagnostika, pilnā mezglu pārlasīšana, ratu taisnošana, e-mobilitātes serviss un izbraukuma loģistika Kurzemē.
+            Ventspils velosipēdu darbnīca un salons ar <strong className="text-stone-200">18 gadu pieredzi kopš 2008. gada</strong>. Diagnostika, pilna apkope, maiņas programma (vecais ritenis kā pirmā iemaksa), jauni velo ar Incredit nomaksu, kā arī izbraukuma buss Kurzemē.
           </p>
           <div className="flex items-center gap-2 pt-2 text-xs text-stone-400">
-            <CreditCard className="w-4 h-4 text-stone-500" />
-            <span>Swedbank · SEB · Citadele · Luminor · Visa · Apple Pay</span>
+            <CreditCard className="w-4 h-4 text-stone-500 shrink-0" />
+            <span>Incredit · Swedbank · SEB · Citadele · Luminor · Visa</span>
           </div>
         </div>
 
@@ -78,8 +79,10 @@ export const Footer: React.FC = () => {
                 VentVelo darbnīca un salons
               </p>
               <p className="mt-0.5">Rindas iela 44, Ventspils, LV-3602 (Pārventa)</p>
-              <p className="text-stone-500 mt-1 flex items-center gap-1">
-                <Phone className="w-3 h-3" /> +371 27583888
+              <p className="mt-1">
+                <a href="tel:+37127583888" className="text-stone-400 hover:text-amber-400 transition-colors inline-flex items-center gap-1">
+                  <Phone className="w-3 h-3" /> +371 27 583 888
+                </a>
               </p>
               <p className="text-stone-500 flex items-center gap-1">
                 <Clock className="w-3 h-3" /> Pirmd. – Piektd.: 10:00 – 18:00
@@ -132,18 +135,10 @@ export const Footer: React.FC = () => {
             </li>
             <li>
               <button 
-                onClick={() => setActiveTab('accessories')}
+                onClick={() => setActiveTab('rental')}
                 className="hover:text-amber-400 transition-colors cursor-pointer"
               >
-                Aksesuāru un detaļu katalogs
-              </button>
-            </li>
-            <li>
-              <button 
-                onClick={() => setActiveTab('dashboard')}
-                className="hover:text-amber-400 transition-colors cursor-pointer"
-              >
-                Mana velogaraža un remonta statuss
+                Velosipēdu noma Ventspilī un Kurzemē
               </button>
             </li>
             <li>
@@ -152,13 +147,26 @@ export const Footer: React.FC = () => {
                 className="hover:text-amber-400 transition-colors cursor-pointer flex items-center gap-1.5 text-stone-300"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                <span>Privātuma politika un GDPR</span>
+                <span>Noteikumi un privātuma politika</span>
               </button>
             </li>
           </ul>
-          <div className="pt-3 text-xs text-stone-500 flex items-center gap-1.5">
-            <Mail className="w-3.5 h-3.5" />
-            <a href="mailto:ventvelo@ventvelo.lv" className="hover:text-amber-400">ventvelo@ventvelo.lv</a>
+          <div className="pt-3 space-y-2 text-xs">
+            <div className="text-stone-400 flex items-center gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-amber-400" />
+              <a href="mailto:ventspilsvelo@gmail.com" className="hover:text-amber-400 transition-colors">ventspilsvelo@gmail.com</a>
+            </div>
+            <div>
+              <a
+                href="https://wa.me/37127583888"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Rakstīt WhatsApp meistaram</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -167,15 +175,15 @@ export const Footer: React.FC = () => {
       {/* Bottom Bar */}
       <div className="border-t border-stone-800/80 py-4 text-xs text-stone-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p>© {new Date().getFullYear()} SIA VentVelo. Visas tiesības aizsargātas. Ventspils, Latvija.</p>
-          <div className="flex items-center gap-4">
-            <span className="text-stone-400">Reģ. Nr. 40003000000 · PVN maksātājs</span>
+          <p>© {new Date().getFullYear()} SIA &ldquo;RGS6&rdquo; (VentVelo). Visas tiesības aizsargātas. &ldquo;Olīva&rdquo;, Usmas pag., Ventspils nov.</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span className="text-stone-400">Reģ. Nr. 40103846622 · PVN Nr. LV40103846622</span>
             <span>·</span>
             <button 
               onClick={() => setIsSecurityModalOpen(true)} 
               className="hover:text-stone-300 transition-colors cursor-pointer"
             >
-              Datu aizsardzība un noteikumi
+              Noteikumi, piegāde, atgriešana un GDPR
             </button>
           </div>
         </div>

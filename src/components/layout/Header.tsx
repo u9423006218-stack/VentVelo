@@ -4,7 +4,6 @@ import { Currency } from '../../types';
 import { 
   Wrench, 
   ShoppingBag, 
-  Mail, 
   Menu, 
   X, 
   ShieldCheck, 
@@ -19,8 +18,6 @@ export const Header: React.FC = () => {
     setCurrency, 
     cartCount, 
     setIsCartOpen, 
-    unreadEmailCount, 
-    setIsEmailDrawerOpen,
     openBookingWithService,
     setIsSecurityModalOpen
   } = useApp();
@@ -31,40 +28,74 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
-      {/* Top Announcement Bar */}
-      <div className="bg-stone-900 text-stone-200 px-4 py-1.5 text-xs">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
-            <Truck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span className="font-semibold text-amber-300">Izbraukuma servisa buss:</span>
-            <span className="text-stone-300">Savācam un atvedam velosipēdu Ventspilī, Usmā un Talsos tieši pie durvīm</span>
+      {/* Top Scrolling Marquee Announcement Bar */}
+      <div className="bg-stone-900 text-stone-200 px-3 sm:px-4 py-1.5 text-xs overflow-hidden">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 overflow-hidden">
+          <div className="flex-1 min-w-0 overflow-hidden relative">
+            <div className="animate-ventvelo-marquee items-center">
+              {[0, 1].map((dup) => (
+                <div key={dup} className="flex items-center gap-6 pr-6 whitespace-nowrap shrink-0" aria-hidden={dup === 1}>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Truck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <strong className="text-amber-300">Izbraukuma servisa buss:</strong>
+                    <span>Savācam un atvedam velosipēdu Ventspilī, Usmā un Talsos tieši pie durvīm</span>
+                  </span>
+                  <span className="text-amber-500">•</span>
+                  <span>
+                    <strong className="text-amber-300">Velosipēdu Salons Rindas ielā 44</strong> un tiešsaistes veikals ar 18 gadu pieredzi
+                  </span>
+                  <span className="text-amber-500">•</span>
+                  <span>
+                    <strong className="text-amber-300">Velosipēdi pārdošanā:</strong> MTB, Gravel, pilsētas, bērnu un E-velosipēdi — kastē (€0) vai meistara salikti ar garantiju (+€35)
+                  </span>
+                  <span className="text-amber-500">•</span>
+                  <span>
+                    <strong className="text-amber-300">Incredit nomaksa (6–36 mēn.)</strong> · pirmā iemaksa no €0 ar Smart-ID
+                  </span>
+                  <span className="text-amber-500">•</span>
+                  <span>
+                    <strong className="text-amber-300">Vecais ritenis kā pirmā iemaksa</strong> tikai klātienē Rindas ielā 44
+                  </span>
+                  <span className="text-amber-500">•</span>
+                  <span>
+                    <strong className="text-amber-300">Velosipēdu noma no €5</strong> (ķivere un slēdzene bez maksas)
+                  </span>
+                  <span className="text-amber-500">•</span>
+                  <span>
+                    Meistars <strong className="text-amber-300">Raivis</strong>:{' '}
+                    <a href="tel:+37127583888" className="hover:text-amber-300 underline">+371 27 583 888</a> ·{' '}
+                    <a href="mailto:ventspilsvelo@gmail.com" className="hover:text-amber-300 underline">ventspilsvelo@gmail.com</a>
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="hidden sm:flex items-center gap-4 shrink-0 text-stone-400">
-            <span>Darbnīca: Rindas iela 44, Ventspils</span>
+
+          <div className="hidden lg:flex items-center gap-3 shrink-0 text-stone-400 pl-2 border-l border-stone-700/80">
             <button 
               onClick={() => setIsSecurityModalOpen(true)}
-              className="hover:text-amber-400 transition-colors flex items-center gap-1 cursor-pointer"
+              className="hover:text-amber-400 transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Droši norēķini un GDPR</span>
+              <span>Noteikumi un privātums</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Main Top Bar Contract: 3 zones separated by gap-8 */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
         
         {/* Zone 1: Brand Wordmark (Single text element) */}
         <button
           onClick={() => { setActiveTab('services'); }}
-          className="text-2xl font-bold tracking-tight text-stone-950 font-heading whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
+          className="text-xl sm:text-2xl font-bold tracking-tight text-stone-950 font-heading whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
         >
           <span className="text-amber-500">Vent</span>Velo
         </button>
 
         {/* Zone 2: Navigation Links (Single-line, unboxed, authentic Latvian) */}
-        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-stone-600">
           <button
             onClick={() => setActiveTab('services')}
             className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
@@ -88,14 +119,14 @@ export const Header: React.FC = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('accessories')}
+            onClick={() => setActiveTab('rental')}
             className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
-              activeTab === 'accessories' 
+              activeTab === 'rental' 
                 ? 'text-stone-950 font-semibold border-b-2 border-stone-950' 
                 : 'hover:text-stone-950'
             }`}
           >
-            Aksesuāri un detaļas
+            Velosipēdu noma
           </button>
 
           <button
@@ -108,21 +139,10 @@ export const Header: React.FC = () => {
           >
             Servisa busa maršruti
           </button>
-
-          <button
-            onClick={() => setActiveTab('dashboard')}
-            className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
-              activeTab === 'dashboard' 
-                ? 'text-stone-950 font-semibold border-b-2 border-stone-950' 
-                : 'hover:text-stone-950'
-            }`}
-          >
-            Mana garāža un statuss
-          </button>
         </nav>
 
-        {/* Zone 3: Actions (Currency selector, email inbox, cart, primary CTA) */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Actions (Currency selector, cart, primary CTA) */}
+        <div className="flex items-center gap-1 sm:gap-3 shrink-0">
           {/* Multi-Currency Selector */}
           <div className="relative">
             <label htmlFor="currency-select" className="sr-only">Valūta</label>
@@ -131,7 +151,7 @@ export const Header: React.FC = () => {
               value={currency}
               onChange={(e) => setCurrency(e.target.value as Currency)}
               aria-label="Izvēlēties valūtu"
-              className="text-xs font-semibold bg-stone-100 hover:bg-stone-200 border border-stone-300 rounded-md px-2.5 py-1.5 text-stone-800 transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-stone-900"
+              className="text-xs font-semibold bg-stone-100 hover:bg-stone-200 border border-stone-300 rounded-md px-1.5 sm:px-2.5 py-1.5 text-stone-800 transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-stone-900"
             >
               {currencies.map(c => (
                 <option key={c} value={c}>{c}</option>
@@ -139,29 +159,16 @@ export const Header: React.FC = () => {
             </select>
           </div>
 
-          {/* Email Notifications Drawer Trigger */}
-          <button
-            onClick={() => setIsEmailDrawerOpen(true)}
-            className="relative p-2 text-stone-600 hover:text-stone-900 rounded-lg hover:bg-stone-100 transition-colors cursor-pointer"
-            title="E-pastu un paziņojumu žurnāls"
-            aria-label="E-pastu un paziņojumu žurnāls"
-          >
-            <Mail className="w-5 h-5" />
-            {unreadEmailCount > 0 && (
-              <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-amber-500 rounded-full ring-2 ring-white" />
-            )}
-          </button>
-
           {/* Cart Trigger */}
           <button
             onClick={() => setIsCartOpen(true)}
-            className="relative p-2 text-stone-600 hover:text-stone-900 rounded-lg hover:bg-stone-100 transition-colors cursor-pointer"
+            className="relative p-1.5 sm:p-2 text-stone-600 hover:text-stone-900 rounded-lg hover:bg-stone-100 transition-colors cursor-pointer"
             title="Pirkumu grozs"
             aria-label="Pirkumu grozs"
           >
             <ShoppingBag className="w-5 h-5" />
             {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 bg-stone-900 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 bg-stone-900 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
                 {cartCount}
               </span>
             )}
@@ -179,7 +186,7 @@ export const Header: React.FC = () => {
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-stone-700 hover:text-stone-950 rounded-lg cursor-pointer"
+            className="lg:hidden p-1.5 sm:p-2 text-stone-700 hover:text-stone-950 rounded-lg cursor-pointer"
             aria-label="Atvērt izvēlni"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -204,22 +211,16 @@ export const Header: React.FC = () => {
               Velosipēdi pārdošanā
             </button>
             <button
-              onClick={() => { setActiveTab('accessories'); setMobileMenuOpen(false); }}
-              className={`text-left py-2 px-3 rounded-md transition-colors ${activeTab === 'accessories' ? 'bg-stone-100 font-semibold' : 'hover:bg-stone-50'}`}
+              onClick={() => { setActiveTab('rental'); setMobileMenuOpen(false); }}
+              className={`text-left py-2 px-3 rounded-md transition-colors ${activeTab === 'rental' ? 'bg-stone-100 font-semibold' : 'hover:bg-stone-50'}`}
             >
-              Aksesuāri un detaļas
+              Velosipēdu noma
             </button>
             <button
               onClick={() => { setActiveTab('van_fleet'); setMobileMenuOpen(false); }}
               className={`text-left py-2 px-3 rounded-md transition-colors ${activeTab === 'van_fleet' ? 'bg-stone-100 font-semibold' : 'hover:bg-stone-50'}`}
             >
               Servisa busa maršruti (Ventspils, Usma, Talsi)
-            </button>
-            <button
-              onClick={() => { setActiveTab('dashboard'); setMobileMenuOpen(false); }}
-              className={`text-left py-2 px-3 rounded-md transition-colors ${activeTab === 'dashboard' ? 'bg-stone-100 font-semibold' : 'hover:bg-stone-50'}`}
-            >
-              Mana garāža un remonta statuss
             </button>
           </div>
 

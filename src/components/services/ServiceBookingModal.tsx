@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SERVICE_PACKAGES, CUSTOM_REPAIR_ITEMS, VAN_PICKUP_ZONES, WORKSHOP_BRANCHES } from '../../data/mockData';
-import { VanRegion, ServicePackage, CustomRepairItem, MaintenanceJob, EmailNotification } from '../../types';
+import { VanRegion, ServicePackage, CustomRepairItem, MaintenanceJob } from '../../types';
+import { sendInvoiceEmails, InvoiceDispatchPayload, STORE_OFFICIAL_EMAIL } from '../../utils/invoiceEmail';
 import { 
   X, 
   Check, 
@@ -23,8 +24,7 @@ export const ServiceBookingModal: React.FC = () => {
     formatPrice, 
     currency, 
     addJob, 
-    addNotification, 
-    setActiveTab, 
+    showToast,
     openCheckout 
   } = useApp();
 
@@ -48,9 +48,9 @@ export const ServiceBookingModal: React.FC = () => {
   const [workshopBranch, setWorkshopBranch] = useState<'Rindas iela 44'>('Rindas iela 44');
 
   // Client and Bike Info
-  const [customerName, setCustomerName] = useState('Līna Damberga');
-  const [customerEmail, setCustomerEmail] = useState('lina.damberga@vatp.lv');
-  const [customerPhone, setCustomerPhone] = useState('+371 29112233');
+  const [customerName, setCustomerName] = useState('');
+  const [customerEmail, setCustomerEmail] = useState('');
+  const [customerPhone, setCustomerPhone] = useState('');
   const [bikeBrandModel, setBikeBrandModel] = useState('');
   const [bikeSerial, setBikeSerial] = useState('');
   const [issueDescription, setIssueDescription] = useState('');
@@ -130,54 +130,55 @@ export const ServiceBookingModal: React.FC = () => {
       paymentMethod: paymentPreference === 'pay_online' ? 'Tiešsaistes maksājumu vārteja' : 'Apmaksa pie busiņa / darbnīcas terminālī',
       currencyUsed: currency,
       guaranteeExpiresAt: new Date(Date.now() + currentPkg.guaranteeMonths * 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-      mechanicName: 'Jānis Bērziņš (Galvenais meistars, VentVelo)',
+      mechanicName: 'Raivis (Galvenais meistars, VentVelo)',
       createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
     };
 
     // Add job to store
     addJob(newJob);
 
-    // Send automated email notification in natural Latvian
-    const emailNotif: EmailNotification = {
-      id: `em_${Date.now()}`,
-      recipientEmail: customerEmail,
-      recipientName: customerName,
-      subject: `Serviss pieteikts: ${currentPkg.name} [${randomCode}]`,
-      previewText: `Paldies! Jūsu velosipēda ${bikeBrandModel || 'apkope'} ir veiksmīgi iekļauta darbnīcas grafikā.`,
-      category: 'service_booking',
-      timestamp: new Date().toISOString().replace('T', ' ').substring(0, 16),
-      referenceId: randomCode,
-      read: false,
-      htmlContent: `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #1c1917; line-height: 1.6;">
-          <div style="background-color: #1c1917; padding: 24px; color: #ffffff; border-radius: 8px 8px 0 0;">
-            <h2 style="margin: 0; font-size: 20px; font-weight: 700;">VentVelo servisa pieteikums apstiprināts</h2>
-            <p style="margin: 4px 0 0; font-size: 13px; color: #a8a29e;">Izsekošanas numurs: ${randomCode}</p>
-          </div>
-          <div style="padding: 24px; border: 1px solid #e7e5e4; border-top: none; border-radius: 0 0 8px 8px; background: #ffffff;">
-            <h3 style="margin-top: 0; color: #0c0a09;">Labdien, ${customerName}!</h3>
-            <p>Jūsu pieteikums ir pieņemts. Meistars ir iepazinies ar norādītajiem defektiem un sagatavos visu nepieciešamo darbam.</p>
-            
-            <div style="background: #fafaf9; border-radius: 6px; padding: 16px; margin: 20px 0; border: 1px solid #e7e5e4;">
-              <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #78716c; text-transform: uppercase;">PIETEIKUMA DETAĻAS</p>
-              <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1c1917;">
-                <li><strong>Velosipēds:</strong> ${bikeBrandModel || 'Klienta velosipēds'}</li>
-                <li><strong>Izvēlētā apkope:</strong> ${currentPkg.name} (${formatPrice(currentPkg.priceEur)})</li>
-                ${customItems.length > 0 ? `<li><strong>Papildu darbi:</strong> ${customItems.map(c => c.name).join(', ')}</li>` : ''}
-                <li><strong>Izpilde:</strong> ${deliveryType === 'van_pickup' ? `Izbraukuma buss ${vanRegion} (${vanAddress}, ${vanDate} ${vanTimeSlot})` : `Nodošana darbnīcā klātienē (${workshopBranch})`}</li>
-                <li><strong>Kopējā tāme:</strong> ${formatPrice(grandTotalEur)}</li>
-                <li><strong>Meistara garantija:</strong> ${currentPkg.guaranteeMonths} mēneši visiem darbiem un gultņiem</li>
-              </ul>
-            </div>
-            
-            <p style="font-size: 13px; color: #57534e;">
-              Jūs jebkurā brīdī varat sekot līdzi remonta gaitai VentVelo tiešsaistes garāžā ar kodu <strong>${randomCode}</strong>.
-            </p>
-          </div>
-        </div>
-      `,
+    const serviceInvoicePayload: InvoiceDispatchPayload = {
+      orderNumber: randomCode,
+      createdAt: newJob.createdAt,
+      customerName: customerName.trim() || 'Klients',
+      customerEmail: customerEmail.trim(),
+      customerPhone: customerPhone.trim(),
+      address:
+        deliveryType === 'van_pickup'
+          ? `${vanAddress.trim() || vanCity}, ${vanRegion}`
+          : `Darbnīca: ${workshopBranch}, Ventspils`,
+      deliveryLabel:
+        deliveryType === 'van_pickup'
+          ? `Servisa buss (${vanRegion}, ${vanDate} ${vanTimeSlot})`
+          : `Nodošana darbnīcā klātienē (${workshopBranch})`,
+      paymentMethodLabel: newJob.paymentMethod || 'Apmaksa pie busiņa / darbnīcas terminālī',
+      items: [
+        {
+          name: currentPkg.name,
+          details: `${bikeBrandModel || 'Velosipēds'} · ${currentPkg.guaranteeMonths} mēn. garantija`,
+          quantity: 1,
+          unitPriceFormatted: formatPrice(currentPkg.priceEur),
+          lineTotalFormatted: formatPrice(currentPkg.priceEur),
+        },
+        ...customItems.map((c) => ({
+          name: c.name,
+          quantity: 1,
+          unitPriceFormatted: formatPrice(c.priceEur),
+          lineTotalFormatted: formatPrice(c.priceEur),
+        })),
+      ],
+      subtotalFormatted: formatPrice(subtotalBeforeVan),
+      shippingFormatted: deliveryType === 'van_pickup' && vanFeeEur > 0 ? formatPrice(vanFeeEur) : 'Bezmaksas (€0)',
+      totalFormatted: formatPrice(grandTotalEur),
+      notes: [
+        bikeSerial ? `Rāmja Nr.: ${bikeSerial}` : '',
+        issueDescription ? `Defekti: ${issueDescription}` : '',
+        vanNotes ? `Piezīmes šoferim: ${vanNotes}` : '',
+      ]
+        .filter(Boolean)
+        .join(' | '),
+      kind: 'service',
     };
-    addNotification(emailNotif);
 
     setIsBookingModalOpen(false);
 
@@ -189,7 +190,19 @@ export const ServiceBookingModal: React.FC = () => {
         title: `Servisa pieteikums: ${currentPkg.name} (${randomCode})`,
       });
     } else {
-      setActiveTab('dashboard');
+      void sendInvoiceEmails(serviceInvoicePayload).then((res) => {
+        if (res.ok) {
+          showToast(
+            res.customerIncluded
+              ? `Pieteikums #${randomCode} un rēķins nosūtīts uz ${customerEmail.trim()} un ${STORE_OFFICIAL_EMAIL}!`
+              : `Pieteikums #${randomCode} nosūtīts uz ${STORE_OFFICIAL_EMAIL}!`
+          );
+        } else if (res.needsActivation) {
+          showToast(`Pieteikums #${randomCode} izveidots! Apstiprini FormSubmit saiti e-pastā ${STORE_OFFICIAL_EMAIL} (pārbaudi arī Spam).`);
+        } else {
+          showToast(`Pieteikums #${randomCode} saglabāts! Meistars sazināsies pa tālruni.`);
+        }
+      });
     }
   };
 
@@ -311,7 +324,7 @@ export const ServiceBookingModal: React.FC = () => {
               <div>
                 <h4 className="font-bold text-stone-900 text-base">Izvēlies velosipēda nodošanas veidu</h4>
                 <p className="text-xs text-stone-500 mt-0.5">
-                  Izmanto mūsu aprīkoto servisa busiņu vai atved velosipēdu uz darbnīcu pats.
+                  Piesaki busiņu velosipēda savākšanai pie durvīm vai atved uz darbnīcu pats.
                 </p>
               </div>
 
@@ -402,7 +415,7 @@ export const ServiceBookingModal: React.FC = () => {
                         type="text"
                         value={vanAddress}
                         onChange={(e) => setVanAddress(e.target.value)}
-                        placeholder="piem., Inženieru iela 101, vai Usmas kempings"
+                        placeholder="piem., Lielais prospekts 10, vai Usmas kempings"
                         className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-stone-900"
                         required
                       />
@@ -483,7 +496,7 @@ export const ServiceBookingModal: React.FC = () => {
                           {branch.hours}
                         </span>
                         <span>·</span>
-                        <a href={`tel:${branch.phone}`} className="text-stone-700 font-medium hover:text-amber-600">
+                        <a href={`tel:${branch.phone.replace(/\s+/g, '')}`} className="text-stone-700 font-medium hover:text-amber-600">
                           {branch.phone}
                         </a>
                       </div>
@@ -522,7 +535,7 @@ export const ServiceBookingModal: React.FC = () => {
                     type="text"
                     value={bikeSerial}
                     onChange={(e) => setBikeSerial(e.target.value)}
-                    placeholder="piem., WTU28194481M"
+                    placeholder="piem., VV-000000"
                     className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-stone-900"
                   />
                 </div>
@@ -548,6 +561,7 @@ export const ServiceBookingModal: React.FC = () => {
                       type="text"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="Vārds Uzvārds"
                       className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-stone-900"
                       required
                     />
@@ -558,6 +572,7 @@ export const ServiceBookingModal: React.FC = () => {
                       type="email"
                       value={customerEmail}
                       onChange={(e) => setCustomerEmail(e.target.value)}
+                      placeholder="vards@epasts.lv"
                       className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-stone-900"
                       required
                     />
@@ -568,6 +583,7 @@ export const ServiceBookingModal: React.FC = () => {
                       type="tel"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
+                      placeholder="+371 2XXXXXXX"
                       className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-stone-900"
                       required
                     />
@@ -690,9 +706,6 @@ export const ServiceBookingModal: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                if (step === 2 && deliveryType === 'van_pickup' && !vanAddress) {
-                  setVanAddress('Inženieru iela 101');
-                }
                 setStep((s) => (s + 1) as any);
               }}
               className="px-5 py-2.5 text-xs font-semibold text-white bg-stone-900 hover:bg-stone-800 rounded-lg flex items-center gap-1.5 cursor-pointer shadow-sm"

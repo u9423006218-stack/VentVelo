@@ -5,13 +5,11 @@ import {
   MessageSquare, 
   X, 
   Send, 
-  Wrench, 
-  Truck, 
-  HelpCircle, 
-  Sparkles, 
-  Minimize2, 
-  Maximize2 
+  MessageCircle,
+  ExternalLink
 } from 'lucide-react';
+
+const WHATSAPP_URL = 'https://wa.me/37127583888';
 
 export const SupportChat: React.FC = () => {
   const { openBookingWithService, setActiveTab } = useApp();
@@ -24,14 +22,14 @@ export const SupportChat: React.FC = () => {
     {
       id: 'm_1',
       sender: 'assistant',
-      senderName: 'Jānis (VentVelo galvenais meistars)',
-      text: 'Čau! Esmu Jānis, VentVelo galvenais velomeistars. Kā varu palīdzēt – vajag pieteikt servisa busiņu Ventspilī, Usmā vai Talsos, lec ķēde, vai meklē jaunu braucamo ar garantiju?',
+      senderName: 'Raivis (VentVelo galvenais meistars)',
+      text: 'Čau! Esmu Raivis no VentVelo darbnīcas (strādājam Ventspilī jau 18 gadus!). Kā varu palīdzēt – meklē jaunu MTB, Gravel, pilsētas vai bērnu riteni, interesē salikšana par €35 ar garantiju, līzings vai servisa busiņš?',
       timestamp: 'Tikko',
       quickReplies: [
+        'Kaste €0 vai salikts €35?',
+        'Vecais ritenis kā pirmā iemaksa',
+        'Incredit nomaksa',
         'Kā darbojas servisa busiņš?',
-        'Lec ķēde uz zobratiem',
-        'Darbnīcas adreses un darba laiks',
-        'Kāda garantija nāk līdzi?',
       ],
     },
   ]);
@@ -63,7 +61,7 @@ export const SupportChat: React.FC = () => {
       const assistantMsg: ChatMessage = {
         id: `asst_${Date.now()}`,
         sender: 'assistant',
-        senderName: 'Jānis (VentVelo)',
+        senderName: 'Raivis (VentVelo)',
         text: reply.text,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         quickReplies: reply.quickReplies,
@@ -76,74 +74,99 @@ export const SupportChat: React.FC = () => {
   const generateMechanicAnswer = (query: string): { text: string; quickReplies?: string[] } => {
     const q = query.toLowerCase();
 
+    if (q.includes('nom') || q.includes('īr') || q.includes('iznomāt') || q.includes('rent')) {
+      return {
+        text: 'VentVelo piedāvā arī koptu velosipēdu nomu Rindas ielā 44 vai ar piegādi uz Usmas ezeru, Talsiem un Ventspils adresēm!\n• Pilsētas ritenis: no €7 / 3 st. vai €12 / dienā\n• Kalnu (MTB): no €9 / 3 st. vai €15 / dienā\n• Gravel: no €14 / 3 st. vai €22 / dienā\n• Bērnu ritenis: no €5 / 3 st. vai €9 / dienā\n• E-Velosipēds Bosch: €35 / dienā\nĶivere, slēdzene un lukturi iekļauti bez maksas!',
+        quickReplies: ['Atvērt velosipēdu nomu', 'Pieteikt servisa busiņu'],
+      };
+    }
+
+    if (q.includes('kast') || q.includes('salik') || q.includes('mont') || q.includes('35')) {
+      return {
+        text: 'Piedāvājam divus velosipēda saņemšanas veidus:\n1. Oriģinālajā iepakojumā (kastē) par €0 – pašam jāsamontē un jānoregulē, taču šajā variantā bez darbnīcas garantijas.\n2. Meistara pilnībā salikts un noregulēts par €35 – ar oficiālu 24 mēnešu garantiju, bremžu un pārslēdzēju pārbaudi, kā arī piegādi ar mūsu busiņu vai gatavu saņemšanai Rindas ielā 44!',
+        quickReplies: ['Skatīt velosipēdus', 'Incredit nomaksa'],
+      };
+    }
+
+    if (q.includes('vec') || q.includes('maiņ') || q.includes('novērt')) {
+      return {
+        text: 'Jā! Savu veco velosipēdu vari nodot kā pirmo iemaksu tikai klātienē mūsu veikalā Rindas ielā 44, Ventspilī. 15 minūšu laikā uz vietas novērtēsim tā stāvokli un uzreiz samazināsim jaunā Raymon, Unibike, Romet, Tabou vai Ecobike riteņa cenu.',
+        quickReplies: ['Skatīt velosipēdus', 'Incredit nomaksa'],
+      };
+    }
+
+    if (q.includes('incredit') || q.includes('līzing') || q.includes('nomaks')) {
+      return {
+        text: 'Visus jaunos velosipēdus (kalnu MTB, gravel, pilsētas un bērnu) vari iegādāties ar ērtu Incredit nomaksu:\n• Atmaksas termiņš no 6 līdz 36 mēnešiem, pirmā iemaksa no €0.\n• Līguma parakstīšana attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44.',
+        quickReplies: ['Skatīt velosipēdus', 'Vecais ritenis kā pirmā iemaksa'],
+      };
+    }
+
     if (q.includes('buss') || q.includes('busiņ') || q.includes('savāk') || q.includes('usm') || q.includes('tals') || q.includes('piegād') || q.includes('van')) {
       return {
-        text: 'Mūsu aprīkotais Mercedes Sprinter servisa buss regulāri apkalpo Ventspili (katru darba dienu), Usmas ezera apkārtni (pirmdienās, trešdienās, piektdienās) un Talsu novadu (otrdienās un ceturtdienās). Savācam ričuku tieši pie durvīm, nostiprinām drošos Thule iekšējos statīvos un atvedam atpakaļ gatavu braukšanai!\n\nBrauciena maksa: Ventspilī €8 (virs €50 bez maksas), Usmā €18 (virs €120 bez maksas), Talsos €22 (virs €150 bez maksas).',
+        text: 'Mūsu aprīkotais Mercedes Sprinter servisa buss regulāri apkalpo Ventspili (katru darba dienu), Usmas ezera apkārtni (pirmdienās, trešdienās, piektdienās) un Talsu novadu (otrdienās un ceturtdienās). Savācam ričuku tieši pie durvīm un atvedam atpakaļ gatavu braukšanai!\n\nBrauciena maksa: Ventspilī €8 (virs €50 bez maksas), Usmā €18 (virs €120 bez maksas), Talsos €22 (virs €150 bez maksas).',
         quickReplies: ['Pieteikt servisa busiņu', 'Skatīt pakalpojumu cenas'],
       };
     }
 
     if (q.includes('ķēd') || q.includes('lec') || q.includes('ātrum') || q.includes('pārslēdz') || q.includes('zobrat')) {
       return {
-        text: 'Ja ķēde lec pie stiprāka uzspiediena, parasti ir divi varianti:\n1. Ķēde ir izstiepusies un nodeldējusi kasetes vidējos zobratus.\n2. Ir uzsista un viegli ieliekta pārslēdzēja auss (pietiek ar 1-2mm novirzi, lai ķēde vairs neturētos pozīcijā).\n\nMūsu Standarta apkopē (€59) un Kapitālajā remontā (€119) ar lāzera mērītāju iztaisnojam ausi un ar kalibru izmērām ķēdes nodilumu.',
-        quickReplies: ['Pieteikt Standarta apkopi', 'Cik maksā ķēdes maiņa?'],
+        text: 'Ja ķēde lec pie stiprāka uzspiediena, parasti ķēde ir izstiepusies vai ieliekta pārslēdzēja auss. Mūsu Standarta apkopē (€59) un Kapitālajā remontā (€119) visu iztaisnojam un noregulējam. VentVelo darbnīcā strādājam jau 18 gadus!',
+        quickReplies: ['Pieteikt Standarta apkopi', 'Darbnīcas adrese un darba laiks'],
       };
     }
 
-    if (q.includes('darba laik') || q.includes('laik') || q.includes('adres') || q.includes('kur atrodaties') || q.includes('filiāl')) {
+    if (q.includes('darba laik') || q.includes('laik') || q.includes('adres') || q.includes('kur atrodaties') || q.includes('filiāl') || q.includes('18')) {
       return {
-        text: 'Mūsu darbnīca un velosalons atrodas Ventspilī, Rindas ielā 44 (Pārventā).\nDarba laiks: Pirmd.–Piektd. 10:00–18:00 (Sestd. 10:00–15:00), tālr. +371 27583888.\nSīkiem darbiem (piem., kameru maiņai vai bremžu regulēšanai) pieņemam arī uzreiz bez rindas, kā arī visā reģionā brauc mūsu izbraukuma servisa buss!',
-        quickReplies: ['Pieteikt servisa busiņu', 'Skatīt apkopju cenas'],
+        text: 'VentVelo strādā Ventspilī jau 18 gadus (kopš 2008. gada)! Mūsu darbnīca un velosalons atrodas Ventspilī, Rindas ielā 44 (Pārventā).\nDarba laiks: Pirmd.–Piektd. 10:00–18:00 (Sestd. 10:00–15:00), tālr. +371 27 583 888, e-pasts: ventspilsvelo@gmail.com.',
+        quickReplies: ['Pieteikt servisa busiņu', 'Skatīt velosipēdus'],
       };
     }
 
     if (q.includes('garantij') || q.includes('drošīb') || q.includes('sertifikāt')) {
       return {
-        text: 'Visiem mūsu jaunajiem velosipēdiem ir 24 mēnešu (2 gadu) garantija. Pārlasītiem lietotajiem velosipēdiem – 12 mēnešu darbnīcas garantija. Mehāniskajiem remonta darbiem izsniedzam oficiālu garantijas sertifikātu uz 2 līdz 12 mēnešiem.',
+        text: 'Izvēloties meistara saliktu velosipēdu par €35, saņem 24 mēnešu garantiju un gatavu braucamo. Pasūtot velosipēdu oriģinālajā kastē (€0), montāža jāveic pašam un garantija netiek nodrošināta. Remontdarbiem dodam 2 līdz 12 mēnešu garantiju.',
         quickReplies: ['Skatīt velosipēdus', 'Pieteikt apkopi'],
       };
     }
 
     if (q.includes('cen') || q.includes('maksā') || q.includes('izmak')) {
       return {
-        text: 'Darbu izcenojumi ir skaidri un fiksēti:\n• Sezonas drošības apkope: €29\n• Standarta pilnā apkope: €59 (populārākā izvēle)\n• Kapitālais remonts un pārlasīšana: €119\n• E-skrejriteņu un elektrovelo diagnostika: €49\nCenā iekļauta garantija un darbu protokols!',
+        text: 'Darbu izcenojumi ir skaidri un noapaļoti bez centiem:\n• Sezonas drošības apkope: €29\n• Standarta pilnā apkope: €59 (populārākā izvēle)\n• Kapitālais remonts un pārlasīšana: €119\n• E-skrejriteņu un elektrovelo diagnostika: €49\nJauniem velosipēdiem salikšana ar garantiju: +€35.',
         quickReplies: ['Pieteikt servisu tagad', 'Par servisa busiņu'],
       };
     }
 
     if (q.includes('skrejrit') || q.includes('baterij') || q.includes('xiaomi') || q.includes('bosch') || q.includes('elektro')) {
       return {
-        text: 'Jā, mēs esam sertificēti Bosch, Shimano STEPS un Bafang e-velo sistēmām, kā arī apkalpojam Xiaomi un Segway e-skrejriteņus. Pārbaudām šūnu sprieguma līdzsvaru, kontrollera slodzi un atjaunojam motora mitruma aizsardzību.',
+        text: 'Jā, mēs esam sertificēti Bosch, Shimano STEPS un Bafang e-velo sistēmām, kā arī apkalpojam Xiaomi un Segway e-skrejriteņus. Pārbaudām šūnu sprieguma līdzsvaru un atjaunojam mitruma aizsardzību.',
         quickReplies: ['Pieteikt e-skrejriteņa pārbaudi', 'Skatīt elektrovelo'],
       };
     }
 
     return {
-      text: 'Paldies par jautājumu! Mēs darbnīcā darām visu – no cauras kameras salāpīšanas līdz pilnam kapitālajam remontam un ričuku savākšanai ar busiņu Kurzemē. Vai vēlies pieteikt apkopi vai apskatīt velosipēdus noliktavā?',
-      quickReplies: ['Pieteikt servisa busiņu', 'Velosipēdi pārdošanā', 'Darba laiks'],
+      text: 'Paldies par jautājumu! VentVelo darbojas jau 18 gadus Ventspilī, Rindas ielā 44. Piedāvājam jaunus velosipēdus ar Incredit nomaksu, velosipēdu nomu un pilnu servisu ar busiņu Kurzemē. Saziņai ar meistaru Raivi raksti mums arī tieši WhatsApp!',
+      quickReplies: ['Kaste €0 vai salikts €35?', 'Velosipēdi pārdošanā', 'Velosipēdu noma'],
     };
   };
 
   return (
     <>
-      {/* Floating Trigger Button */}
+      {/* Floating Trigger Button — Left on mobile, Right on desktop */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-40 bg-stone-900 hover:bg-stone-800 text-white p-3.5 rounded-full shadow-xl border border-stone-700 flex items-center gap-2 cursor-pointer transition-transform hover:scale-105"
+          className="fixed bottom-5 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-40 bg-stone-900 hover:bg-stone-800 text-white p-3.5 rounded-full shadow-xl border border-stone-700 flex items-center gap-2 cursor-pointer transition-transform hover:scale-105"
           aria-label="Atvērt VentVelo darbnīcas čatu"
         >
-          <div className="relative">
-            <MessageSquare className="w-5 h-5 text-amber-400" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full" />
-          </div>
-          <span className="text-xs font-semibold pr-1 hidden sm:inline">Jautā meistaram Jānim</span>
+          <MessageSquare className="w-5 h-5 text-amber-400" />
+          <span className="text-xs font-semibold pr-1 hidden sm:inline">Jautā meistaram Raivim</span>
         </button>
       )}
 
-      {/* Chat Window */}
+      {/* Chat Window — Left on mobile, Right on desktop */}
       {isOpen && (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[92vw] sm:w-96 max-w-sm h-[520px] bg-white border border-stone-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+        <div className="fixed bottom-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 w-[92vw] sm:w-96 max-w-sm h-[520px] bg-white border border-stone-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
           
           {/* Chat Header */}
           <div className="bg-stone-900 text-white p-4 flex items-center justify-between border-b border-stone-800 shrink-0">
@@ -153,19 +176,31 @@ export const SupportChat: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-bold text-sm text-white font-heading">VentVelo meistara galds</h3>
-                <p className="text-[11px] text-emerald-400 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Jānis Bērziņš · Galvenais meistars
+                <p className="text-[11px] text-amber-400">
+                  Raivis · 18 gadu pieredze
                 </p>
               </div>
             </div>
 
-            <button
-              onClick={() => setIsOpen(false)}
-              className="p-1 text-stone-400 hover:text-white rounded-lg hover:bg-stone-800 transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="flex items-center gap-1.5">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-lg transition-colors"
+                title="Rakstīt uz WhatsApp"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>WhatsApp</span>
+              </a>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="p-1 text-stone-400 hover:text-white rounded-lg hover:bg-stone-800 transition-colors cursor-pointer"
+                aria-label="Aizvērt čatu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
           {/* Messages Area */}
@@ -202,6 +237,9 @@ export const SupportChat: React.FC = () => {
                           } else if (qr === 'Skatīt velosipēdus' || qr === 'Velosipēdi pārdošanā' || qr === 'Skatīt elektrovelo') {
                             setActiveTab('bikes');
                             setIsOpen(false);
+                          } else if (qr === 'Atvērt velosipēdu nomu' || qr === 'Velosipēdu noma') {
+                            setActiveTab('rental');
+                            setIsOpen(false);
                           } else {
                             handleSend(qr);
                           }
@@ -221,11 +259,25 @@ export const SupportChat: React.FC = () => {
                 <span className="w-1.5 h-1.5 bg-stone-400 rounded-full animate-bounce" />
                 <span className="w-1.5 h-1.5 bg-stone-400 rounded-full animate-bounce delay-150" />
                 <span className="w-1.5 h-1.5 bg-stone-400 rounded-full animate-bounce delay-300" />
-                <span>Meistars Jānis raksta atbildi...</span>
+                <span>Meistars Raivis raksta atbildi...</span>
               </div>
             )}
 
             <div ref={messagesEndRef} />
+          </div>
+
+          {/* Direct WhatsApp Banner */}
+          <div className="px-3 py-2 bg-emerald-50 border-t border-emerald-200 flex items-center justify-between text-[11px] shrink-0">
+            <span className="text-emerald-900 font-medium">Vēlies sūtīt bildi vai ziņu tieši meistaram?</span>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:text-emerald-900 underline shrink-0 ml-2"
+            >
+              <span>WhatsApp</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
           </div>
 
           {/* Chat Input */}
@@ -241,13 +293,14 @@ export const SupportChat: React.FC = () => {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ieraksti jautājumu meistaram par remontu vai busiņu..."
+                placeholder="Ieraksti jautājumu Raivim par remontu vai velo..."
                 className="flex-1 text-xs px-3 py-2 border border-stone-300 rounded-lg focus:outline-none focus:border-stone-900"
               />
               <button
                 type="submit"
                 disabled={!input.trim()}
                 className="p-2 bg-stone-900 hover:bg-stone-800 disabled:opacity-40 text-white rounded-lg transition-colors cursor-pointer"
+                aria-label="Nosūtīt ziņu"
               >
                 <Send className="w-4 h-4" />
               </button>

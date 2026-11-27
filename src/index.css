@@ -7,11 +7,34 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
-html {
+html,
+body {
   scroll-behavior: smooth;
   font-family: "Plus Jakarta Sans", sans-serif;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 h1, h2, h3, h4, .font-heading {
   font-family: "Outfit", sans-serif;
+}
+
+@keyframes ventvelo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ventvelo-marquee {
+  display: flex;
+  width: max-content;
+  animation: ventvelo-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-ventvelo-marquee:hover {
+  animation-play-state: paused;
 }

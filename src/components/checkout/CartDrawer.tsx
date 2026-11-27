@@ -10,6 +10,7 @@ import {
   Truck, 
   Lock 
 } from 'lucide-react';
+import { BikeImage } from '../common/BikeImage';
 
 export const CartDrawer: React.FC = () => {
   const { 
@@ -59,7 +60,7 @@ export const CartDrawer: React.FC = () => {
               <ShoppingBag className="w-12 h-12 text-stone-300 mx-auto" />
               <p className="text-sm font-semibold text-stone-700">Tavs grozs pašlaik ir tukšs</p>
               <p className="text-xs text-stone-500">
-                Apskati mūsu velosipēdus vai braukšanas aksesuāru klāstu.
+                Apskati mūsu velosipēdu pārdošanas vai nomas piedāvājumus.
               </p>
             </div>
           ) : (
@@ -67,11 +68,10 @@ export const CartDrawer: React.FC = () => {
               {cart.map((item) => (
                 <div key={item.id} className="py-3 flex items-start gap-3">
                   {item.image && (
-                    <img
+                    <BikeImage
                       src={item.image}
                       alt={item.name}
-                      referrerPolicy="no-referrer"
-                      className="w-14 h-14 rounded-lg object-cover bg-stone-100 shrink-0 border border-stone-200"
+                      className="w-14 h-14 rounded-lg object-contain bg-white p-0.5 shrink-0 border border-stone-200"
                     />
                   )}
                   

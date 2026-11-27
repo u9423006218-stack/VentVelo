@@ -5,12 +5,20 @@ import {
   ServicePackage, 
   CustomRepairItem, 
   BikeProduct, 
+  BikeRentalItem,
   AccessoryProduct, 
   MaintenanceJob, 
   UserBike, 
-  OrderRecord, 
-  EmailNotification 
+  OrderRecord
 } from '../types';
+import catMtbImg from '../assets/images/cat_mtb_bike_1795451175318.jpg';
+import catGravelImg from '../assets/images/cat_gravel_bike_1795451176389.jpg';
+import catCityImg from '../assets/images/cat_city_bike_1795451176543.jpg';
+import catKidsImg from '../assets/images/cat_kids_bike_1795451176116.jpg';
+import heroWorkshopImg from '../assets/images/hero_bicycle_workshop_1794340029993.jpg';
+import storeGravelImg from '../assets/images/store_curated_gravel_bike_1794340032744.jpg';
+import accessoriesGearImg from '../assets/images/accessories_gear_collection_1794340031799.jpg';
+import { PARTNER_BIKES } from './partnerBikes';
 
 export const CURRENCY_RATES: Record<Currency, CurrencyRate> = {
   EUR: { symbol: '€', rate: 1.0, label: 'EUR (€)' },
@@ -25,9 +33,9 @@ export const WORKSHOP_BRANCHES = [
     id: 'rindas44',
     name: 'VentVelo velodarbnīca un veikals – Rindas iela 44',
     address: 'Rindas iela 44, Ventspils, LV-3602 (Pārventa)',
-    phone: '+371 27583888',
+    phone: '+371 27 583 888',
     hours: 'Pirmd. – Piektd.: 10:00 – 18:00 (Sestd.: 10:00 – 15:00)',
-    email: 'ventvelo@ventvelo.lv',
+    email: 'ventspilsvelo@gmail.com',
     isMain: true,
   },
 ];
@@ -153,144 +161,125 @@ export const CUSTOM_REPAIR_ITEMS: CustomRepairItem[] = [
   { id: 'rep_fork_service', name: 'Amortizācijas dakšas blīvslēgu maiņa un eļļošana', priceEur: 45, category: 'suspension', estimatedTime: '2 stundas' },
 ];
 
+const PREOWNED_WORKSHOP_BIKE: BikeProduct = {
+  id: 'bike_preowned_specialized',
+  name: 'Specialized Sirrus X 3.0 (Darbnīcā pārlasīts)',
+  brand: 'Specialized',
+  category: 'Pārbaudīti lietotie',
+  priceEur: 460,
+  originalPriceEur: 780,
+  image: heroWorkshopImg,
+  frameMaterial: 'Specialized A1 Premium alumīnijs, iekšējās troses',
+  frameMaterialShort: 'Alumīnijs',
+  suspension: 'Cietā dakša (Rigid)',
+  brakeType: 'Hidrauliskās disku',
+  groupset: 'MicroSHIFT Advent 1x9 (uzlikta pilnīgi jauna ķēde un kasete)',
+  brakes: 'Tektro HD-R280 hidrauliskās disku bremzes',
+  sizesAvailable: ['L (178-188cm)'],
+  inStockCount: 1,
+  availabilityStatus: 'Noliktavā Rindas 44',
+  guaranteeMonths: 12,
+  condition: 'Certified Refurbished',
+  specs: {
+    weightKg: 10.6,
+    wheelSize: '28" / 700x42c Pathfinder Sport riepas',
+    wheelSizeCategory: '28" / 700c',
+    gears: 9,
+    color: 'Kaujas pelēks (Battleship Grey)',
+  },
+  features: [
+    'VentVelo darbnīcā veikts 100% kapitālais remonts un pilnīga pārjaukšana',
+    'Jauns monobloks, svaigi atgaisota bremžu eļļa, jaunas troses un apvalki',
+    'Ietver oficiālu 12 mēnešu VentVelo lietotā velosipēda garantiju',
+  ],
+  inspectionPassed: true,
+};
+
 export const BIKES_FOR_SALE: BikeProduct[] = [
+  ...PARTNER_BIKES,
+  PREOWNED_WORKSHOP_BIKE,
+];
+
+export const RENTAL_BIKES: BikeRentalItem[] = [
   {
-    id: 'bike_gravel_adv',
-    name: 'VentVelo Baltic Gravel Adv 1.0',
-    category: 'Gravel & Road',
-    priceEur: 1249,
-    originalPriceEur: 1399,
-    image: '/src/assets/images/store_curated_gravel_bike_1794340032744.jpg',
-    frameMaterial: 'Viegls hidroformēts alumīnijs un pilna oglekļa (Carbon) priekšējā dakša',
-    groupset: 'Shimano GRX 1x11 Shadow Plus ar sajūgu (40T x 11-42T)',
-    brakes: 'Shimano GRX hidrauliskās disku bremzes, 160mm IceTech rotori',
-    sizesAvailable: ['S (51cm)', 'M (54cm)', 'L (57cm)', 'XL (60cm)'],
-    inStockCount: 4,
-    guaranteeMonths: 24,
-    condition: 'Brand New',
-    specs: {
-      weightKg: 9.4,
-      wheelSize: '28" / 700c DT Swiss G1800 rati',
-      gears: 11,
-      color: 'Matēti olīvzaļš un obsidiāna melns',
-    },
-    features: [
-      '2 gadu pilna VentVelo darbnīcas garantija un bezmaksas 1. apkope pēc 300 km',
-      'Plaša riepu caurlaidība līdz pat 700x48c grants un meža ceļiem',
-      'Iekšējā trošu vilkšana, stiprinājumi dubļusargiem un bagāžniekiem',
-      'Gatavs bezkameru braukšanai ar WTB Riddler 700x40c riepām',
-    ],
-    inspectionPassed: true,
+    id: 'rent_mtb_hardy',
+    name: 'Kalnu velosipēds DRAG Hardy 29"',
+    category: 'Kalnu (MTB)',
+    description: 'Piemērots Būšnieku ezera meža takām, Staldzenes stāvkrastam un grantētiem Kurzemes ceļiem. Pārbaudīts pirms katras izsniegšanas.',
+    image: catMtbImg,
+    price3hEur: 9,
+    priceDayEur: 15,
+    priceWeekendEur: 38,
+    priceWeekEur: 75,
+    depositEur: 50,
+    availableCount: 8,
+    sizesAvailable: ['S (155–168 cm)', 'M (168–178 cm)', 'L (178–188 cm)', 'XL (188–200 cm)'],
+    includedGear: ['Ķivere pēc izmēra', 'Abus drošības slēdzene', 'Priekšējais un aizmugurējais lukturis', 'Pudeles turētājs'],
+    specs: '29" rati · Hidrauliskās disku bremzes · 24 ātrumi',
   },
   {
-    id: 'bike_city_cruiser',
-    name: 'VentVelo Baltic Cruiser Deluxe',
-    category: 'City & Commuter',
-    priceEur: 580,
-    image: '/src/assets/images/hero_bicycle_workshop_1794340029993.jpg',
-    frameMaterial: 'Pazemināts 6061 alumīnija komforta rāmis ar iebūvētu bagāžnieku',
-    groupset: 'Shimano Nexus 7 ātrumu rumbā iebūvētie zobrati (slēgts mehānisms)',
-    brakes: 'Aizmugurē pedāļu bremze (kāja) un priekšā uzticama V-veida rokas bremze',
-    sizesAvailable: ['M (48cm)', 'L (53cm)'],
-    inStockCount: 6,
-    guaranteeMonths: 18,
-    condition: 'Brand New',
-    specs: {
-      weightKg: 14.8,
-      wheelSize: '28" pastiprinātie dubultie aploki',
-      gears: 7,
-      color: 'Baltijas dziļjūras tumši zilais glancēts',
-    },
-    features: [
-      'Zobrati hermētiski slēgti rumbā – pasargāti no Ventspils lietus un smiltīm',
-      'Priekšējā rumbā iebūvēts Shimano ģenerators, kas baro LED lukturus',
-      'Pilna garuma SKS Germany alumīnija dubļusargi un pilns ķēdes aizsargs',
-      'Īpaši ērts Selle Royal želejas sēdeklis un plata holandiešu stila stūre',
-    ],
-    inspectionPassed: true,
+    id: 'rent_gravel_sterrato',
+    name: 'Grants velosipēds DRAG Sterrato Gravel',
+    category: 'Gravel',
+    description: 'Ātrs un komfortabls grants velosipēds garākiem pārbraucieniem gar jūru, Usmas ezera apļiem un Kurzemes veloceliņiem.',
+    image: catGravelImg,
+    price3hEur: 14,
+    priceDayEur: 22,
+    priceWeekendEur: 55,
+    priceWeekEur: 110,
+    depositEur: 80,
+    availableCount: 4,
+    sizesAvailable: ['S (160–170 cm)', 'M (170–180 cm)', 'L (180–190 cm)'],
+    includedGear: ['Ķivere', 'Slēdzene', 'USB LED lukturi', 'Rezerves kamera un mini pumpis'],
+    specs: '700x40c riepas · Karbona dakša · Shimano Claris / GRX',
   },
   {
-    id: 'bike_urban_belt',
-    name: 'VentVelo Urban Belt Commuter CDX',
-    category: 'City & Commuter',
-    priceEur: 890,
-    originalPriceEur: 990,
-    image: '/src/assets/images/service_van_mobile_repair_1794340031954.jpg',
-    frameMaterial: 'Trīskārtīgi batēts 6061 alumīnijs ar pulētām TIG šuvēm',
-    groupset: 'Gates Carbon Drive CDX zobsiksna (nav jātīra, nav jāeļļo, nerūsē)',
-    brakes: 'Shimano MT200 hidrauliskās disku bremzes',
-    sizesAvailable: ['M (54cm)', 'L (58cm)'],
-    inStockCount: 3,
-    guaranteeMonths: 24,
-    condition: 'Brand New',
-    specs: {
-      weightKg: 11.2,
-      wheelSize: '28" ar Continental Contact Urban pretcaurduršanas riepām',
-      gears: 8,
-      color: 'Matēts ieroču tērauda pelēks',
-    },
-    features: [
-      'Gates CDX oglekļa šķiedras zobsiksna kalpo līdz 30 000 km bez eļļas un rūsas',
-      'Shimano Alfine 8 ātrumu iekšējā transmisija ātrai braukšanai pilsētā',
-      'Izturīgas Continental riepas, kas piemērotas Ventspils bruģim un veloceliņiem',
-      'Minimālistisks dizains un praktiski nulle uzturēšanas izmaksu',
-    ],
-    inspectionPassed: true,
+    id: 'rent_city_cruiser',
+    name: 'Pilsētas velosipēds Baltic Cruiser un Grand Canyon',
+    category: 'Pilsētas',
+    description: 'Ērta taisnā muguras sēdpozīcija ar dubļusargiem, bagāžnieku un grozu. Ideāla izvēle Ventspils promenādei, pludmalei un parkiem.',
+    image: catCityImg,
+    price3hEur: 7,
+    priceDayEur: 12,
+    priceWeekendEur: 29,
+    priceWeekEur: 55,
+    depositEur: 40,
+    availableCount: 10,
+    sizesAvailable: ['M (160–175 cm)', 'L (175–190 cm)'],
+    includedGear: ['Ķivere (pēc izvēles)', 'Slēdzene', 'Bagāžnieks vai priekšējais grozs', 'Zvaniņš un lukturi'],
+    specs: '28" rati · 7 ātrumi rumbā · Dubļusargi un atbalsta kājiņa',
   },
   {
-    id: 'bike_e_trekker',
-    name: 'VentVelo E-Trekker All-Terrain CX',
-    category: 'E-Bikes',
-    priceEur: 2390,
-    image: '/src/assets/images/store_curated_gravel_bike_1794340032744.jpg',
-    frameMaterial: 'Pastiprināts alumīnija e-rāmis ar integrētu Bosch PowerTube akumulatoru',
-    groupset: 'Shimano Deore M5100 10 ātrumu un Bosch Performance Line 85Nm motors',
-    brakes: 'Tektro HD 4 virzuļu jaudīgās hidrauliskās disku bremzes (180mm rotori)',
-    sizesAvailable: ['M (48cm)', 'L (52cm)', 'XL (56cm)'],
-    inStockCount: 2,
-    guaranteeMonths: 24,
-    condition: 'Brand New',
-    specs: {
-      weightKg: 22.8,
-      wheelSize: '29" Schwalbe Super Moto-X 2.4" platās riepas',
-      gears: 10,
-      color: 'Titāna grafīts un dinamiski oranžs',
-    },
-    features: [
-      'Spēcīgs 85Nm Bosch motors viegli pieveic Kurzemes paugurus un piejūras pretvēju',
-      'Lielas ietilpības 625Wh baterija nodrošina līdz pat 130 km nobraukumu ar vienu uzlādi',
-      'Suntour amortizācijas dakša ar bloķēšanas funkciju gludam asfaltam',
-      'VentVelo 2 gadu oficiālā garantija elektronikai, motoram un baterijai',
-    ],
-    inspectionPassed: true,
+    id: 'rent_kids_hardy20',
+    name: 'Bērnu velosipēds DRAG Hardy Jr. 20" / 24"',
+    category: 'Bērnu',
+    description: 'Viegls un drošs bērnu vai pusaudžu velosipēds ģimenes izbraucieniem pa Ventspili vai pie Usmas ezera.',
+    image: catKidsImg,
+    price3hEur: 5,
+    priceDayEur: 9,
+    priceWeekendEur: 22,
+    priceWeekEur: 42,
+    depositEur: 30,
+    availableCount: 6,
+    sizesAvailable: ['20" (6–9 gadi)', '24" (8–12 gadi)'],
+    includedGear: ['Bērnu ķivere iekļauta cenā', 'Atstarotāji un lukturītis', 'Slēdzene'],
+    specs: 'Viegls alumīnija rāmis · Shimano 7 ātrumi · Viegli bremžu rokturi',
   },
   {
-    id: 'bike_preowned_specialized',
-    name: 'Specialized Sirrus X 3.0 (Darbnīcā pārbaudīts un pārlasīts)',
-    category: 'Pre-Owned Certified',
-    priceEur: 460,
-    originalPriceEur: 780,
-    image: '/src/assets/images/hero_bicycle_workshop_1794340029993.jpg',
-    frameMaterial: 'Specialized A1 Premium alumīnijs, iekšējās troses',
-    groupset: 'MicroSHIFT Advent 1x9 ar sajūgu (uzlikta pilnīgi jauna ķēde un kasete)',
-    brakes: 'Tektro HD-R280 hidrauliskās disku bremzes',
-    sizesAvailable: ['L (56cm) – pieejams 1 eksemplārs'],
-    inStockCount: 1,
-    guaranteeMonths: 12,
-    condition: 'Certified Refurbished',
-    specs: {
-      weightKg: 10.6,
-      wheelSize: '700x42c Pathfinder Sport riepas',
-      gears: 9,
-      color: 'Kaujas pelēks (Battleship Grey)',
-    },
-    features: [
-      'VentVelo darbnīcā veikts 100% kapitālais remonts un pilnīga pārjaukšana',
-      'Jauns monobloks, svaigi atgaisota bremžu eļļa, jaunas troses un apvalki',
-      'Ietver oficiālu 12 mēnešu VentVelo lietotā velosipēda garantiju',
-      'Uzreiz gatavs braukšanai vai piegādei ar mūsu servisa busiņu Kurzemē',
-    ],
-    inspectionPassed: true,
+    id: 'rent_ebike_trekker',
+    name: 'E-Velosipēds VentVelo E-Trekker Bosch',
+    category: 'E-Velosipēdi',
+    description: 'Jaudīgs Bosch elektrovelosipēds ar 120 km nobraukumu bez piepūles — izbrauc visu Kurzemes piekrasti vai Pūzes/Usmas ceļus vienā dienā.',
+    image: storeGravelImg,
+    price3hEur: 22,
+    priceDayEur: 35,
+    priceWeekendEur: 88,
+    priceWeekEur: 175,
+    depositEur: 120,
+    availableCount: 3,
+    sizesAvailable: ['M (165–178 cm)', 'L (178–190 cm)'],
+    includedGear: ['Ķivere', 'Abus pastiprinātā slēdzene', 'Lādētājs (noma virs 1 dienas)', 'USB lukturi'],
+    specs: 'Bosch 85Nm motors · 625Wh baterija · 29" platas riepas',
   },
 ];
 
@@ -299,8 +288,8 @@ export const ACCESSORY_INVENTORY: AccessoryProduct[] = [
     id: 'acc_mucoff_kit',
     name: 'Muc-Off Drivetrain Degreaser un C3 Ceramic Dry Lube 120ml komplekts',
     category: 'Maintenance & Lubes',
-    priceEur: 24.50,
-    image: '/src/assets/images/accessories_gear_collection_1794340031799.jpg',
+    priceEur: 25,
+    image: accessoriesGearImg,
     sku: 'MUC-C3-DRY-120',
     stockCount: 16,
     lowStockThreshold: 5,
@@ -314,8 +303,8 @@ export const ACCESSORY_INVENTORY: AccessoryProduct[] = [
     id: 'acc_lezyne_pump',
     name: 'Lezyne CNC Pocket Drive augsta spiediena rokas pumpis',
     category: 'Pumps & Tools',
-    priceEur: 32.00,
-    image: '/src/assets/images/accessories_gear_collection_1794340031799.jpg',
+    priceEur: 32,
+    image: accessoriesGearImg,
     sku: 'LEZ-PKT-DRV-HP',
     stockCount: 9,
     lowStockThreshold: 4,
@@ -329,8 +318,8 @@ export const ACCESSORY_INVENTORY: AccessoryProduct[] = [
     id: 'acc_cygolite_light',
     name: 'Cygolite Metro Pro 1100 lūmenu jaudīgs USB priekšējais lukturis',
     category: 'Lights & Electronics',
-    priceEur: 69.00,
-    image: '/src/assets/images/accessories_gear_collection_1794340031799.jpg',
+    priceEur: 69,
+    image: accessoriesGearImg,
     sku: 'CYG-MET-1100',
     stockCount: 4,
     lowStockThreshold: 5,
@@ -344,8 +333,8 @@ export const ACCESSORY_INVENTORY: AccessoryProduct[] = [
     id: 'acc_abus_lock',
     name: 'Abus Bordo 6000K/90 salokāmā augstas drošības slēdzene (Līmenis 10)',
     category: 'Locks & Security',
-    priceEur: 98.00,
-    image: '/src/assets/images/accessories_gear_collection_1794340031799.jpg',
+    priceEur: 98,
+    image: accessoriesGearImg,
     sku: 'ABUS-BRD-6000K',
     stockCount: 8,
     lowStockThreshold: 3,
@@ -359,8 +348,8 @@ export const ACCESSORY_INVENTORY: AccessoryProduct[] = [
     id: 'acc_velo_helmet',
     name: 'VentVelo Aero MIPS ceļa un pilsētas aizsargķivere',
     category: 'Helmets & Apparel',
-    priceEur: 85.00,
-    image: '/src/assets/images/accessories_gear_collection_1794340031799.jpg',
+    priceEur: 85,
+    image: accessoriesGearImg,
     sku: 'VELO-HLM-MIPS',
     stockCount: 3,
     lowStockThreshold: 4,
@@ -374,8 +363,8 @@ export const ACCESSORY_INVENTORY: AccessoryProduct[] = [
     id: 'acc_conti_tire',
     name: 'Continental Terra Speed ProTection grants riepa 700x40c',
     category: 'Tires & Tubes',
-    priceEur: 48.00,
-    image: '/src/assets/images/accessories_gear_collection_1794340031799.jpg',
+    priceEur: 48,
+    image: accessoriesGearImg,
     sku: 'CONTI-TRRA-40C',
     stockCount: 14,
     lowStockThreshold: 4,
@@ -389,8 +378,8 @@ export const ACCESSORY_INVENTORY: AccessoryProduct[] = [
     id: 'acc_schwalbe_tube',
     name: 'Schwalbe Extra Light Presta velokamera 28" (700x28-42c)',
     category: 'Tires & Tubes',
-    priceEur: 7.50,
-    image: '/src/assets/images/accessories_gear_collection_1794340031799.jpg',
+    priceEur: 8,
+    image: accessoriesGearImg,
     sku: 'SCHW-TUBE-28',
     stockCount: 38,
     lowStockThreshold: 10,
@@ -404,8 +393,8 @@ export const ACCESSORY_INVENTORY: AccessoryProduct[] = [
     id: 'acc_multitool_titanium',
     name: 'VentVelo Workshop Pro titāna 18-in-1 salokāmais instruments',
     category: 'Pumps & Tools',
-    priceEur: 38.00,
-    image: '/src/assets/images/accessories_gear_collection_1794340031799.jpg',
+    priceEur: 38,
+    image: accessoriesGearImg,
     sku: 'VV-TOOL-18TI',
     stockCount: 11,
     lowStockThreshold: 4,
@@ -423,19 +412,19 @@ export const INITIAL_USER_GARAGE_BIKES: UserBike[] = [
     brand: 'Trek',
     model: 'FX 3 Disc',
     year: 2023,
-    serialNumber: 'WTU28194481M',
+    serialNumber: 'VV-PARAUGS-01',
     type: 'Pilsētas un tūrisma velosipēds',
     purchaseDate: '2023-05-14',
     lastServiceDate: '2026-04-12',
     activeGuaranteeMonths: 6,
-    notes: 'Uzliktas Continental 4-Season riepas, apkope veikta Lielā prospekta darbnīcā.',
+    notes: 'Uzliktas Continental 4-Season riepas, apkope veikta Rindas ielas 44 darbnīcā.',
   },
   {
     id: 'bike_user_2',
     brand: 'Canyon',
     model: 'Grizl 7 1by',
     year: 2024,
-    serialNumber: 'CYN-GZ-89104',
+    serialNumber: 'VV-PARAUGS-02',
     type: 'Grants (Gravel) piedzīvojumu velosipēds',
     purchaseDate: '2024-03-20',
     lastServiceDate: '2026-09-02',
@@ -448,22 +437,22 @@ export const INITIAL_MAINTENANCE_JOBS: MaintenanceJob[] = [
   {
     id: 'job_sample_1',
     trackingCode: 'VV-8492-LV',
-    customerName: 'Līna Damberga',
-    customerPhone: '+371 29112233',
-    customerEmail: 'lina.damberga@vatp.lv',
-    bikeModel: 'Trek FX 3 Disc (Dark Aquatic tonējums)',
-    bikeSerial: 'WTU28194481M',
+    customerName: 'Demo klients',
+    customerPhone: '',
+    customerEmail: 'klienti@ventvelo.lv',
+    bikeModel: 'Trek FX 3 Disc (Paraugs)',
+    bikeSerial: 'VV-PARAUGS-01',
     servicePackage: SERVICE_PACKAGES[1],
     customRepairs: [CUSTOM_REPAIR_ITEMS[0]],
     deliveryType: 'van_pickup',
     pickupLocation: {
       region: 'Ventspils',
-      address: 'Inženieru iela 101, Ventspils Augsto tehnoloģiju parks (VATP)',
+      address: 'Ventspils pilsētas centrs (Paraugs)',
       city: 'Ventspils',
       postalCode: 'LV-3601',
       preferredDate: '2026-11-12',
       preferredTimeSlot: '10:00 – 12:00',
-      notes: 'Lūdzu piezvaniet pie galvenās ieejas barjeras. Busiņš pieteikts pieņemšanai.',
+      notes: 'Parauga ieraksts remonta izsekošanas demonstrācijai.',
       feeEur: 8,
     },
     status: 'in_progress',
@@ -476,7 +465,7 @@ export const INITIAL_MAINTENANCE_JOBS: MaintenanceJob[] = [
       {
         status: 'van_en_route',
         timestamp: '2026-11-10 10:30',
-        note: 'VentVelo servisa busiņš savāca velosipēdu no VATP Ventspilī un droši nogādāja Rindas ielas 44 darbnīcā.',
+        note: 'VentVelo servisa busiņš savāca velosipēdu Ventspilī un droši nogādāja Rindas ielas 44 darbnīcā.',
       },
       {
         status: 'diagnostics',
@@ -491,123 +480,12 @@ export const INITIAL_MAINTENANCE_JOBS: MaintenanceJob[] = [
     ],
     totalPriceEur: 59 + 15 + 8,
     paid: true,
-    paymentMethod: 'Swedbank BankLink (256-bitu SSL šifrēts)',
+    paymentMethod: 'Tiešsaistes apmaksa (Paraugs)',
     currencyUsed: 'EUR',
     guaranteeExpiresAt: '2027-05-10',
-    mechanicName: 'Jānis Bērziņš (Galvenais meistars, VentVelo)',
+    mechanicName: 'Raivis (Galvenais meistars, VentVelo)',
     createdAt: '2026-11-10 09:15',
   },
 ];
 
-export const INITIAL_ORDERS: OrderRecord[] = [
-  {
-    id: 'ord_1082',
-    orderNumber: 'VV-ORD-1082',
-    createdAt: '2026-11-05 14:20',
-    items: [
-      {
-        id: 'ci_1',
-        type: 'accessory',
-        productId: 'acc_mucoff_kit',
-        name: 'Muc-Off Drivetrain Degreaser un C3 Ceramic Dry Lube 120ml komplekts',
-        priceEur: 24.50,
-        quantity: 1,
-      },
-      {
-        id: 'ci_2',
-        type: 'accessory',
-        productId: 'acc_lezyne_pump',
-        name: 'Lezyne CNC Pocket Drive augsta spiediena rokas pumpis',
-        priceEur: 32.00,
-        quantity: 1,
-      },
-    ],
-    subtotalEur: 56.50,
-    shippingEur: 0,
-    totalEur: 56.50,
-    currency: 'EUR',
-    customer: {
-      name: 'Līna Damberga',
-      email: 'lina.damberga@vatp.lv',
-      phone: '+371 29112233',
-      address: 'Inženieru iela 101',
-      city: 'Ventspils',
-      region: 'Ventspils',
-    },
-    deliveryMethod: 'van_delivery',
-    paymentStatus: 'paid',
-    paymentMethod: 'Bankas karte (Visa beidzas ar 4129)',
-    trackingCode: 'VV-TRK-7712',
-    guaranteeCertificates: [],
-  },
-];
-
-export const INITIAL_NOTIFICATIONS: EmailNotification[] = [
-  {
-    id: 'em_1',
-    recipientEmail: 'lina.damberga@vatp.lv',
-    recipientName: 'Līna Damberga',
-    subject: 'Serviss apstiprināts: Izbraukuma buss Ventspilī [VV-8492-LV]',
-    previewText: 'Jūsu velosipēda apkope ir pieteikta. VentVelo servisa busiņš savāks velosipēdu norādītajā laikā.',
-    category: 'service_booking',
-    timestamp: '2026-11-10 09:16',
-    referenceId: 'VV-8492-LV',
-    read: false,
-    htmlContent: `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #1c1917; line-height: 1.6;">
-        <div style="background-color: #1c1917; padding: 24px; color: #ffffff; border-radius: 8px 8px 0 0;">
-          <h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.5px;">VentVelo velosipēdu darbnīca un servisa buss</h2>
-          <p style="margin: 4px 0 0; font-size: 13px; color: #a8a29e;">Rindas iela 44, Ventspils (Pārventa)</p>
-        </div>
-        <div style="padding: 24px; border: 1px solid #e7e5e4; border-top: none; border-radius: 0 0 8px 8px; background: #ffffff;">
-          <h3 style="margin-top: 0; color: #0c0a09;">Labdien, Līna! Jūsu servisa pieteikums ir pieņemts.</h3>
-          <p>Paldies, ka izvēlējāties VentVelo. Mūsu servisa busiņš ieradīsies pakaļ velosipēdam <strong>Trek FX 3 Disc</strong>, lai veiktu pilnvērtīgu tehnisko apkopi.</p>
-          
-          <div style="background: #fafaf9; border-radius: 6px; padding: 16px; margin: 20px 0; border: 1px solid #e7e5e4;">
-            <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #44403c; text-transform: uppercase;">PIETEIKUMA KOPSAVILKUMS</p>
-            <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #292524;">
-              <li><strong>Izsekošanas numurs:</strong> VV-8492-LV</li>
-              <li><strong>Izvēlētā apkope:</strong> Standarta pilnā apkope (€59)</li>
-              <li><strong>Papildu darbi:</strong> Rata centrēšana un taisnošana (€15)</li>
-              <li><strong>Savākšanas vieta:</strong> Inženieru iela 101, Ventspils (VATP)</li>
-              <li><strong>Busiņa laiks:</strong> 10:00 – 12:00</li>
-              <li><strong>Garantija:</strong> 6 mēnešu oficiālā VentVelo darbnīcas garantija visiem darbiem</li>
-            </ul>
-          </div>
-          <p style="font-size: 14px;">Jūs jebkurā brīdī varat sekot līdzi meistara darba gaitai savā tiešsaistes VentVelo Garāžas profilā ar kodu <strong>VV-8492-LV</strong>.</p>
-          <p style="font-size: 13px; color: #78716c; margin-top: 24px;">Jautājumu gadījumā zvaniet meistaram tieši uz darbnīcu: +371 27583888 vai atbildiet uz šo e-pastu.</p>
-        </div>
-      </div>
-    `,
-  },
-  {
-    id: 'em_2',
-    recipientEmail: 'lina.damberga@vatp.lv',
-    recipientName: 'Līna Damberga',
-    subject: 'Remonta statuss: Notiek darbi pie Trek FX 3 Disc [VV-8492-LV]',
-    previewText: 'Diagnostika pabeigta. Meistars Jānis sācis piedziņas ultraskaņas mazgāšanu un ratu taisnošanu.',
-    category: 'status_update',
-    timestamp: '2026-11-10 11:45',
-    referenceId: 'VV-8492-LV',
-    read: false,
-    htmlContent: `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #1c1917; line-height: 1.6;">
-        <div style="background-color: #1c1917; padding: 24px; color: #ffffff; border-radius: 8px 8px 0 0;">
-          <h2 style="margin: 0; font-size: 20px; font-weight: 700;">VentVelo darbnīcas progresa ziņojums</h2>
-          <p style="margin: 4px 0 0; font-size: 13px; color: #a8a29e;">Pasūtījuma kods: VV-8492-LV</p>
-        </div>
-        <div style="padding: 24px; border: 1px solid #e7e5e4; border-top: none; border-radius: 0 0 8px 8px; background: #ffffff;">
-          <h3 style="margin-top: 0; color: #0c0a09;">Pašreizējais statuss: Notiek remonta darbi darbnīcā</h3>
-          <p>Sveiki, Līna! Meistars <strong>Jānis Bērziņš</strong> ir uzlicis velosipēdu uz darba statīva mūsu Rindas ielas 44 darbnīcā.</p>
-          
-          <div style="border-left: 3px solid #f59e0b; padding-left: 12px; margin: 16px 0; background: #fffbeb; padding: 12px;">
-            <p style="margin: 0; font-size: 14px; color: #292524;">
-              <strong>Meistara piezīme:</strong> Pārslēdzēja auss ar lāzera mērinstrumentu ir iztaisnota atpakaļ līdz 0.1mm precizitātei. Aizmugurējam aplokam izņemts 2mm metiens un noregulēts vienmērīgs spieķu nospriegojums. Piedziņa attīrīta no smiltīm ultraskaņas vannā.
-            </p>
-          </div>
-          <p style="font-size: 14px;">Nākamais solis: Testa brauciens un gala drošības pārbaude pirms nodošanas atpakaļ servisa busiņam.</p>
-        </div>
-      </div>
-    `,
-  },
-];
+export const INITIAL_ORDERS: OrderRecord[] = [];

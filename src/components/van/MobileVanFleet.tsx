@@ -11,8 +11,10 @@ import {
   Wrench, 
   Compass, 
   PhoneCall, 
-  Sparkles 
+  Sparkles,
+  MessageCircle
 } from 'lucide-react';
+import serviceVanImg from '../../assets/images/service_van_mobile_repair_1794340031954.jpg';
 
 export const MobileVanFleet: React.FC = () => {
   const { formatPrice, openBookingWithService } = useApp();
@@ -25,7 +27,7 @@ export const MobileVanFleet: React.FC = () => {
         <div className="lg:col-span-7 p-8 sm:p-12 space-y-5">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-400 bg-amber-950/60 border border-amber-800/60 px-3 py-1 rounded-md">
             <Truck className="w-3.5 h-3.5" />
-            <span>VentVelo mobilās darbnīcas loģistika</span>
+            <span>VentVelo velosipēdu savākšanas un piegādes transports</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading">
@@ -33,7 +35,7 @@ export const MobileVanFleet: React.FC = () => {
           </h1>
 
           <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-            Vairs nekādas smagu e-velo stiepšanas vai dubļainu velosipēdu stūķēšanas vieglā auto bagāžniekā. Mūsu pilnībā aprīkotais Mercedes Sprinter servisa buss ieradīsies tieši pie Tavām mājām, brīvdienu mājas vai darba vietas, paņems velosipēdu un atvedīs atpakaļ gatavu, tīru un ar garantiju.
+            Vairs nekādas smagu velosipēdu stiepšanas vai dubļainu ratu stūķēšanas vieglā auto bagāžniekā. Mūsu servisa busiņš ieradīsies tieši pie Tavām mājām, brīvdienu mītnes vai darba vietas, paņems velosipēdu un nogādās uz VentVelo darbnīcu. Remontējam gan ar garantiju, gan bez garantijas (par skaidru samaksu). Pēc remonta velosipēdu atvedam atpakaļ gatavu braukšanai.
           </p>
 
           <div className="pt-2 flex flex-wrap gap-4">
@@ -49,16 +51,24 @@ export const MobileVanFleet: React.FC = () => {
               className="px-5 py-3.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm font-medium rounded-lg transition-colors border border-stone-700 flex items-center gap-2"
             >
               <PhoneCall className="w-4 h-4 text-amber-400" />
-              <span>Dispečera tālrunis: +371 27583888</span>
+              <span>Dispečera tālrunis: +371 27 583 888</span>
+            </a>
+            <a
+              href="https://wa.me/37127583888"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded-lg transition-colors flex items-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Rakstīt WhatsApp</span>
             </a>
           </div>
         </div>
 
         <div className="lg:col-span-5 h-72 lg:h-full min-h-[340px] relative">
           <img
-            src="/src/assets/images/service_van_mobile_repair_1794340031954.jpg"
+            src={serviceVanImg}
             alt="VentVelo servisa busiņš Kurzemē"
-            referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
           />
         </div>
@@ -144,10 +154,10 @@ export const MobileVanFleet: React.FC = () => {
       {/* Onboard Van Specifications */}
       <div className="bg-stone-100 border border-stone-200 rounded-2xl p-6 sm:p-10 space-y-6">
         <h3 className="text-xl font-bold text-stone-900 font-heading">
-          Servisa busa borta aprīkojums un drošība
+          Droša velosipēdu transportēšana uz darbnīcu un atpakaļ
         </h3>
         <p className="text-xs sm:text-sm text-stone-600 max-w-3xl leading-relaxed">
-          VentVelo servisa transports nav vienkāršs kravas auto – tas ir aprīkots ar Park Tool remonta statīvu ātriem lauka darbiem, Bosch e-velo datoru diagnostiku, amortizatoru sūkņiem un mīkstajiem Thule iekšējiem stiprinājumiem, kas pilnībā izslēdz rāmju saskaršanos ceļā.
+          Mūsu busiņš ir īpaši pielāgots saudzīgai velosipēdu savākšanai un nogādāšanai uz darbnīcu Rindas ielā 44. Furgons aprīkots ar mīkstinātiem iekšējiem statīviem un stiprinājumiem, kas pilnībā pasargā rāmjus transportēšanas laikā. Darbnīcā meistari veic kvalitatīvu remontu – ar garantiju vai bez garantijas par samaksu.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">

@@ -5,12 +5,10 @@ import { Footer } from './components/layout/Footer';
 import { ServiceCatalog } from './components/services/ServiceCatalog';
 import { ServiceBookingModal } from './components/services/ServiceBookingModal';
 import { BikesShowcase } from './components/shop/BikesShowcase';
-import { AccessoriesInventory } from './components/shop/AccessoriesInventory';
+import { BikeRentalShowcase } from './components/rental/BikeRentalShowcase';
 import { MobileVanFleet } from './components/van/MobileVanFleet';
-import { UserDashboard } from './components/dashboard/UserDashboard';
 import { CartDrawer } from './components/checkout/CartDrawer';
 import { PaymentGatewayModal } from './components/checkout/PaymentGatewayModal';
-import { EmailNotificationDrawer } from './components/notifications/EmailNotificationDrawer';
 import { SupportChat } from './components/chat/SupportChat';
 import { SecurityModal } from './components/security/SecurityModal';
 import { Bell, CheckCircle } from 'lucide-react';
@@ -19,7 +17,7 @@ const MainContent: React.FC = () => {
   const { activeTab, toastMessage } = useApp();
 
   return (
-    <div className="min-h-screen flex flex-col bg-stone-50 font-sans text-stone-900 selection:bg-amber-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-stone-50 font-sans text-stone-900 selection:bg-amber-500 selection:text-white overflow-x-clip">
       {/* Toast Notification Banner */}
       {toastMessage && (
         <div className="fixed top-18 right-4 sm:right-6 z-50 animate-in fade-in slide-in-from-top-4 duration-200">
@@ -37,16 +35,14 @@ const MainContent: React.FC = () => {
       <main className="flex-1">
         {activeTab === 'services' && <ServiceCatalog />}
         {activeTab === 'bikes' && <BikesShowcase />}
-        {activeTab === 'accessories' && <AccessoriesInventory />}
+        {activeTab === 'rental' && <BikeRentalShowcase />}
         {activeTab === 'van_fleet' && <MobileVanFleet />}
-        {activeTab === 'dashboard' && <UserDashboard />}
       </main>
 
       {/* Interactive Modals and Slide-over Drawers */}
       <ServiceBookingModal />
       <CartDrawer />
       <PaymentGatewayModal />
-      <EmailNotificationDrawer />
       <SecurityModal />
       <SupportChat />
 

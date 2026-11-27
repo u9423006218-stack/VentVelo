@@ -42,28 +42,69 @@ export interface CustomRepairItem {
   estimatedTime: string;
 }
 
+export type BikeCategory =
+  | 'KALNU VELOSIPĒDI (MTB)'
+  | 'GRAVEL VELOSIPĒDI'
+  | 'ŠOSEJAS VELOSIPĒDI'
+  | 'PILSĒTAS VELOSIPĒDI'
+  | 'HIBRĪDA UN TŪRISMA VELOSIPĒDI'
+  | 'BĒRNU VELOSIPĒDI'
+  | 'BMX VELOSIPĒDI'
+  | 'FATBIKE VELOSIPĒDI'
+  | 'SALIEKAMIE VELOSIPĒDI'
+  | 'E-Velosipēdi'
+  | 'Pārbaudīti lietotie';
+
 export interface BikeProduct {
   id: string;
   name: string;
-  category: 'Gravel & Road' | 'City & Commuter' | 'E-Bikes' | 'Kids & Junior' | 'Pre-Owned Certified';
+  brand: string;
+  category: BikeCategory;
   priceEur: number;
   originalPriceEur?: number;
   image: string;
   frameMaterial: string;
+  frameMaterialShort: 'Alumīnijs' | 'Oglekļa šķiedra (Carbon)' | 'Tērauds (Hi-Ten / Cr-Mo)';
+  suspension: 'Priekšējais amortizators (Hardtail)' | 'Cietā dakša (Rigid)';
+  brakeType: 'Hidrauliskās disku' | 'Mehāniskās disku' | 'V-veida un kājas bremze' | 'Šosejas / BMX bremzes';
   groupset: string;
   brakes: string;
   sizesAvailable: string[];
   inStockCount: number;
+  availabilityStatus: 'Noliktavā Rindas 44' | 'Piegāde 2–3 d.d.';
   guaranteeMonths: number;
   condition: 'Brand New' | 'Certified Refurbished';
   specs: {
     weightKg: number;
     wheelSize: string;
+    wheelSizeCategory: '12" / 16"' | '20"' | '24"' | '26"' | '27.5"' | '28" / 700c' | '29"';
     gears: number;
     color: string;
   };
+  specsList?: { label: string; value: string }[];
+  year?: string;
+  riderType?: 'Vīriešu' | 'Sieviešu' | 'Unisex';
+  sku?: string;
+  descriptionText?: string;
   features: string[];
   inspectionPassed: boolean;
+}
+
+export interface BikeRentalItem {
+  id: string;
+  name: string;
+  category: 'Kalnu (MTB)' | 'Gravel' | 'Pilsētas' | 'Bērnu' | 'E-Velosipēdi';
+  description: string;
+  image: string;
+  price3hEur: number;
+  priceDayEur: number;
+  priceWeekendEur: number;
+  priceWeekEur: number;
+  depositEur: number;
+  availableCount: number;
+  sizesAvailable: string[];
+  includedGear: string[];
+  specs: string;
 }
 
 export interface AccessoryProduct {
@@ -143,7 +184,7 @@ export interface UserBike {
 
 export interface CartItem {
   id: string;
-  type: 'bike' | 'accessory' | 'service';
+  type: 'bike' | 'accessory' | 'service' | 'rental';
   productId: string;
   name: string;
   priceEur: number;
@@ -178,19 +219,6 @@ export interface OrderRecord {
     durationMonths: number;
     code: string;
   }[];
-}
-
-export interface EmailNotification {
-  id: string;
-  recipientEmail: string;
-  recipientName: string;
-  subject: string;
-  previewText: string;
-  category: 'service_booking' | 'status_update' | 'order_confirmation' | 'guarantee_issued';
-  timestamp: string;
-  htmlContent: string;
-  read: boolean;
-  referenceId: string;
 }
 
 export interface ChatMessage {
