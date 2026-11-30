@@ -9,10 +9,9 @@ import { BikeRentalShowcase } from './components/rental/BikeRentalShowcase';
 import { MobileVanFleet } from './components/van/MobileVanFleet';
 import { CartDrawer } from './components/checkout/CartDrawer';
 import { PaymentGatewayModal } from './components/checkout/PaymentGatewayModal';
-import { EmailNotificationDrawer } from './components/notifications/EmailNotificationDrawer';
 import { SupportChat } from './components/chat/SupportChat';
 import { SecurityModal } from './components/security/SecurityModal';
-import { Bell, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 
 const MainContent: React.FC = () => {
   const { activeTab, toastMessage } = useApp();
@@ -44,7 +43,6 @@ const MainContent: React.FC = () => {
       <ServiceBookingModal />
       <CartDrawer />
       <PaymentGatewayModal />
-      <EmailNotificationDrawer />
       <SecurityModal />
       <SupportChat />
 

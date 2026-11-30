@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SERVICE_PACKAGES, CUSTOM_REPAIR_ITEMS, VAN_PICKUP_ZONES, WORKSHOP_BRANCHES } from '../../data/mockData';
-import { VanRegion, ServicePackage, CustomRepairItem, MaintenanceJob, EmailNotification } from '../../types';
-import { sendInvoiceEmails, buildInvoiceHtml, InvoiceDispatchPayload, STORE_OFFICIAL_EMAIL } from '../../utils/invoiceEmail';
+import { VanRegion, ServicePackage, CustomRepairItem, MaintenanceJob } from '../../types';
+import { sendInvoiceEmails, InvoiceDispatchPayload, STORE_OFFICIAL_EMAIL } from '../../utils/invoiceEmail';
 import { 
   X, 
   Check, 
@@ -24,7 +24,6 @@ export const ServiceBookingModal: React.FC = () => {
     formatPrice, 
     currency, 
     addJob, 
-    addNotification, 
     showToast,
     openCheckout 
   } = useApp();
@@ -180,21 +179,6 @@ export const ServiceBookingModal: React.FC = () => {
         .join(' | '),
       kind: 'service',
     };
-
-    // Send automated email notification record in natural Latvian
-    const emailNotif: EmailNotification = {
-      id: `em_${Date.now()}`,
-      recipientEmail: customerEmail.trim() || STORE_OFFICIAL_EMAIL,
-      recipientName: customerName.trim() || 'Klients',
-      subject: `Serviss pieteikts: ${currentPkg.name} [${randomCode}]`,
-      previewText: `Paldies! Jūsu velosipēda ${bikeBrandModel || 'apkope'} ir veiksmīgi iekļauta darbnīcas grafikā.`,
-      category: 'service_booking',
-      timestamp: newJob.createdAt,
-      referenceId: randomCode,
-      read: false,
-      htmlContent: buildInvoiceHtml(serviceInvoicePayload),
-    };
-    addNotification(emailNotif);
 
     setIsBookingModalOpen(false);
 

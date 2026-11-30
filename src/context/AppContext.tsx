@@ -4,14 +4,12 @@ import {
   CartItem, 
   MaintenanceJob, 
   OrderRecord, 
-  EmailNotification, 
   AccessoryProduct 
 } from '../types';
 import { 
   CURRENCY_RATES, 
   INITIAL_MAINTENANCE_JOBS, 
   INITIAL_ORDERS, 
-  INITIAL_NOTIFICATIONS,
   ACCESSORY_INVENTORY 
 } from '../data/mockData';
 
@@ -38,14 +36,6 @@ interface AppContextType {
   // Orders
   orders: OrderRecord[];
   addOrder: (order: OrderRecord) => void;
-  
-  // Notifications & Emails
-  notifications: EmailNotification[];
-  unreadEmailCount: number;
-  addNotification: (notif: EmailNotification) => void;
-  markNotificationRead: (id: string) => void;
-  isEmailDrawerOpen: boolean;
-  setIsEmailDrawerOpen: (open: boolean) => void;
   
   // Service Booking Modal
   isBookingModalOpen: boolean;
@@ -86,8 +76,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [jobs, setJobs] = useState<MaintenanceJob[]>(INITIAL_MAINTENANCE_JOBS);
   const [orders, setOrders] = useState<OrderRecord[]>(INITIAL_ORDERS);
-  const [notifications, setNotifications] = useState<EmailNotification[]>(INITIAL_NOTIFICATIONS);
-  const [isEmailDrawerOpen, setIsEmailDrawerOpen] = useState(false);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [preselectedServiceId, setPreselectedServiceId] = useState<string | null>(null);
   const [isCheckoutModalOpen, setIsCheckoutModalOpen] = useState(false);
@@ -172,16 +160,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     showToast(`Pirkums #${order.orderNumber} veiksmīgi apstiprināts!`);
   };
 
-  const addNotification = (notif: EmailNotification) => {
-    setNotifications(prev => [notif, ...prev]);
-  };
-
-  const markNotificationRead = (id: string) => {
-    setNotifications(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
-  };
-
-  const unreadEmailCount = notifications.filter(n => !n.read).length;
-
   const openBookingWithService = (serviceId?: string) => {
     if (serviceId) {
       setPreselectedServiceId(serviceId);
@@ -214,12 +192,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       addJob,
       orders,
       addOrder,
-      notifications,
-      unreadEmailCount,
-      addNotification,
-      markNotificationRead,
-      isEmailDrawerOpen,
-      setIsEmailDrawerOpen,
       isBookingModalOpen,
       setIsBookingModalOpen,
       preselectedServiceId,

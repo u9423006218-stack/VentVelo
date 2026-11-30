@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { CartItem, EmailNotification, OrderRecord } from '../../types';
+import { CartItem, OrderRecord } from '../../types';
 import { BikeImage } from '../common/BikeImage';
 import {
-  buildInvoiceHtml,
   downloadInvoicePdf,
   InvoiceDispatchPayload,
   sendInvoiceEmails,
@@ -84,7 +83,6 @@ export const PaymentGatewayModal: React.FC = () => {
     currency,
     formatPrice,
     addOrder,
-    addNotification,
     clearCart,
     cart,
     setIsSecurityModalOpen,
@@ -512,20 +510,6 @@ export const PaymentGatewayModal: React.FC = () => {
 
       setLastInvoicePayload(invoicePayload);
       setEmailDispatchState('sending');
-
-      const email: EmailNotification = {
-        id: `em_${Date.now()}`,
-        recipientEmail: customerEmail.trim() || STORE_OFFICIAL_EMAIL,
-        recipientName: fullName,
-        subject: `VentVelo Rēķins #${orderNum} [${formatPrice(grandTotalEur)}]`,
-        previewText: `Pasūtījums ${orderNum} (${formatPrice(grandTotalEur)}) reģistrēts. Norēķinu veids: ${resolvedMethod}.`,
-        category: 'order_confirmation',
-        timestamp: newOrder.createdAt,
-        referenceId: orderNum,
-        read: false,
-        htmlContent: buildInvoiceHtml(invoicePayload),
-      };
-      addNotification(email);
 
       void sendInvoiceEmails(invoicePayload).then((res) => {
         if (res.ok) {

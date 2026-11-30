@@ -4,7 +4,6 @@ import { Currency } from '../../types';
 import { 
   Wrench, 
   ShoppingBag, 
-  Mail, 
   Menu, 
   X, 
   ShieldCheck, 
@@ -19,8 +18,6 @@ export const Header: React.FC = () => {
     setCurrency, 
     cartCount, 
     setIsCartOpen, 
-    unreadEmailCount, 
-    setIsEmailDrawerOpen,
     openBookingWithService,
     setIsSecurityModalOpen
   } = useApp();
@@ -161,19 +158,6 @@ export const Header: React.FC = () => {
               ))}
             </select>
           </div>
-
-          {/* Email Notifications Drawer Trigger */}
-          <button
-            onClick={() => setIsEmailDrawerOpen(true)}
-            className="relative p-1.5 sm:p-2 text-stone-600 hover:text-stone-900 rounded-lg hover:bg-stone-100 transition-colors cursor-pointer"
-            title="E-pastu un paziņojumu žurnāls"
-            aria-label="E-pastu un paziņojumu žurnāls"
-          >
-            <Mail className="w-5 h-5" />
-            {unreadEmailCount > 0 && (
-              <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-amber-500 rounded-full ring-2 ring-white" />
-            )}
-          </button>
 
           {/* Cart Trigger */}
           <button
