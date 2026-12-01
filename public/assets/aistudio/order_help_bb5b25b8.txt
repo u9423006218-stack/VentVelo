@@ -1,0 +1,39 @@
+------------ QUERY ------------------------------------------ 
+POST to URL https://orders.bap.lv:8448/api/o
+
+custno - BAO customer number                      (required)
+apikey - API KEY provided by BAO                  (required)
+oid - unique order number (Int32)                 (required)
+datetime - real time of order (UTC)               (required)
+           max allowed difference to real time 5 minutes
+           DATETIME(UTC), YYYY-MM-DDThh:mm:ssZ
+comment - free text                               (optional)
+trans - transport type                            (optional)
+code - product code of BAO                        (required)
+amount - quantity                                 (required)
+price - price (just for reference)                (optional)
+stock - warehouse identifier                      (required)
+
+* every order must have unique id (1...2147483647); not required to be sequential
+
+
+------------ RESPONSE ----------------------------------------
+
+Status - "ok" or some error message
+cust_oid - unique order number from customer's query
+bao_oid - order number assigned from BAO system
+item
+  code - product code of BAO
+  status - "ok" or some error
+  amount - amount ordered (available at the time of order)
+  price - price (at the time of order)
+
+* in case of unauthorized or malformed query, response will not be XML, but some short string:
+  IF - incorrect format of query XML
+  NA - not authorized, contact BAO
+  NE - type of query not enabled, contact BAO
+  QL - query limit reached
+  . - missing custno/apikey or malformed XML
+  NOID - missing unique order id
+  BADID - not unique/INT order id
+  TIM - incorrect time

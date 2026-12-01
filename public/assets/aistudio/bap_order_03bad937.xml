@@ -1,0 +1,34 @@
+------------ sample QUERY --------------------------------------------------
+<?xml version="1.0" encoding="iso-8859-4"?>
+<XML_BAO_API>
+<auth>
+  <custno>xxxxx</custno>
+  <apikey>xxxxxxxxx</apikey>
+</auth>
+<order>
+  <oid>123</oid>
+  <datetime>2020-01-01T12:34:56Z</datetime>
+  <comment></comment>
+  <trans></trans>
+</order>
+<orows>
+  <item>
+  <code>114-F101-1</code>
+  <amount>1</amount>
+  <price>1.92</price>
+  <stock>ee</stock>
+  </item>
+</orows>
+</XML_BAO_API>
+
+
+------------ sample RESPONSE -----------------------------------------------
+<?xml version="1.0"?>
+<XML_API_Response>
+<Status>ok</Status>
+<cust_oid>123</cust_oid>
+<bao_oid>12</bao_oid>
+<orows>
+<item><code>114-F101-1</code><status>ok</status><amount>1</amount><price>1.925</price></item>
+</orows>
+</XML_API_Response>
