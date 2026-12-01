@@ -1,0 +1,6695 @@
+[
+  {
+    "baoCode": "01-01000553",
+    "sku": "01000553",
+    "rawName": "Velo 26 C1 14,5 brūns",
+    "name": "Velosipēds DRAG 26 C1 14,5 brūns",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 446.28,
+    "custPriceNoVat": 334.71,
+    "priceEur": 540,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01000553_164293553d.jpg",
+    "frameMaterial": "DRAG C1 Alloy 6061 Dirt/Street pastiprināts",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano 8 ātrumi",
+    "brakes": "Mehāniskās disku bremzes",
+    "sizesAvailable": [
+      "14.5\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 8,
+      "color": "Brūns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01000553"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000553"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG C1 Alloy 6061 Dirt/Street pastiprināts"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano 8 ātrumi"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Mehāniskās disku bremzes"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Brūns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG C1 — leģendārais pump-track, dirt jump un ielas triku velosipēds ar īpaši izturīgu alumīnija rāmi.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01000634",
+    "sku": "01000634",
+    "rawName": "Velo Hacker Lady 26 15",
+    "name": "Velosipēds DRAG Hacker Lady 26 15",
+    "brand": "DRAG",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 235.54,
+    "custPriceNoVat": 176.66,
+    "priceEur": 285,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01000634_0bffdb3d4e.jpg",
+    "frameMaterial": "Tērauds Hi-Ten",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x6 (18 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "15\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 18,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01000634"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000634"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Tērauds Hi-Ten"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x6 (18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Hacker Lady 26\" — vienkāršs un izturīgs ikdienas velosipēds par draudzīgu cenu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01000833",
+    "sku": "01000833",
+    "rawName": "Velosipēds Decade BMX zils",
+    "name": "Velosipēds DRAG Decade BMX zils",
+    "brand": "DRAG",
+    "category": "BMX VELOSIPĒDI",
+    "retPriceNoVat": 322.31,
+    "custPriceNoVat": 241.73,
+    "priceEur": 390,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:BMX VELOSIPĒDI",
+    "frameMaterial": "Tērauds Hi-Ten / Cr-Mo BMX",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Šosejas / BMX bremzes",
+    "groupset": "1 ātrums (Single Speed BMX)",
+    "brakes": "U-brake BMX",
+    "sizesAvailable": [
+      "20\""
+    ],
+    "specs": {
+      "weightKg": 14,
+      "wheelSize": "20\"",
+      "wheelSizeCategory": "20\"",
+      "gears": 1,
+      "color": "Zils"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01000833"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000833"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Tērauds Hi-Ten / Cr-Mo BMX"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed BMX)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "U-brake BMX"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "20\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zils"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "14 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Decade BMX — izturīgs 20\" triku un skeitparka BMX velosipēds.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01000875",
+    "sku": "01000875",
+    "rawName": "Velo Hardy Jr 24 sarkans/meln",
+    "name": "Velosipēds DRAG Hardy Jr 24 sarkans/melns",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 301.65,
+    "custPriceNoVat": 226.24,
+    "priceEur": 365,
+    "inStockCount": 3,
+    "availRaw": "3",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01000634_0bffdb3d4e.jpg",
+    "frameMaterial": "DRAG KidFit Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 1x6 / 3x6 (6–18 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "24\""
+    ],
+    "specs": {
+      "weightKg": 11,
+      "wheelSize": "24\"",
+      "wheelSizeCategory": "24\"",
+      "gears": 18,
+      "color": "Sarkans / Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01000875"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000875"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG KidFit Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 1x6 / 3x6 (6–18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "24\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Sarkans / Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "11 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Viegls un drošs DRAG bērnu un pusaudžu velosipēds ar pielāgotu rāmja ģeometriju un Shimano pārnesumiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001091",
+    "sku": "01001091",
+    "rawName": "Velo.Streato 3.0 M 49cm. R",
+    "name": "Velosipēds DRAG Sterrato 3.0 M 49 cm",
+    "brand": "DRAG",
+    "category": "GRAVEL VELOSIPĒDI",
+    "retPriceNoVat": 818.18,
+    "custPriceNoVat": 613.64,
+    "priceEur": 990,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001091_795402a7da.jpg",
+    "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Claris R2000 2x8 (16 ātr.)",
+    "brakes": "Tektro MD-C550 mehāniskās disku",
+    "sizesAvailable": [
+      "M (49 cm)"
+    ],
+    "specs": {
+      "weightKg": 14,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 16,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001091"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001091"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Sterrato Alloy 6061 Triple-Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Claris R2000 2x8 (16 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Tektro MD-C550 mehāniskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "14 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Sterrato 3.0 — uzticams grants (gravel) un piedzīvojumu velosipēds ar vieglu 6061 alumīnija rāmi, Shimano Claris 2x8 pārnesumiem un disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001226",
+    "sku": "01001226",
+    "rawName": "N25-Velo GrandCanyonLady TE 1",
+    "name": "Velosipēds DRAG Grand Canyon Lady TE 1",
+    "brand": "DRAG",
+    "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
+    "retPriceNoVat": 557.85,
+    "custPriceNoVat": 418.39,
+    "priceEur": 675,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001226_fb4c35c06a.jpg",
+    "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Alivio 3x9 (27 ātr.)",
+    "brakes": "Shimano / Tektro hidrauliskās disku",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 27,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001226"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001226"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grand Canyon Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Alivio 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano / Tektro hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001249",
+    "sku": "01001249",
+    "rawName": "Velo.Streato 3.0 S 47cm. R",
+    "name": "Velosipēds DRAG Sterrato 3.0 S 47 cm",
+    "brand": "DRAG",
+    "category": "GRAVEL VELOSIPĒDI",
+    "retPriceNoVat": 818.18,
+    "custPriceNoVat": 613.64,
+    "priceEur": 990,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001091_795402a7da.jpg",
+    "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Claris R2000 2x8 (16 ātr.)",
+    "brakes": "Tektro MD-C550 mehāniskās disku",
+    "sizesAvailable": [
+      "S (47 cm)"
+    ],
+    "specs": {
+      "weightKg": 14,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 16,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001249"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001249"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Sterrato Alloy 6061 Triple-Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Claris R2000 2x8 (16 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Tektro MD-C550 mehāniskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "14 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Sterrato 3.0 — uzticams grants (gravel) un piedzīvojumu velosipēds ar vieglu 6061 alumīnija rāmi, Shimano Claris 2x8 pārnesumiem un disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001290",
+    "sku": "01001290",
+    "rawName": "Velosipēds Grand Canyon 1",
+    "name": "Velosipēds DRAG Grand Canyon 1",
+    "brand": "DRAG",
+    "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
+    "retPriceNoVat": 301.65,
+    "custPriceNoVat": 226.24,
+    "priceEur": 365,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
+    "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alhonga alumīnija V-brake",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001290"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001290"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grand Canyon Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alhonga alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001291",
+    "sku": "01001291",
+    "rawName": "Velosipēds Grand Canyon 19",
+    "name": "Velosipēds DRAG Grand Canyon 19",
+    "brand": "DRAG",
+    "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
+    "retPriceNoVat": 301.65,
+    "custPriceNoVat": 226.24,
+    "priceEur": 365,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
+    "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alhonga alumīnija V-brake",
+    "sizesAvailable": [
+      "19\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001291"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001291"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grand Canyon Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alhonga alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001531",
+    "sku": "01001531",
+    "rawName": "Velo GrandCanyonLady TE 1",
+    "name": "Velosipēds DRAG Grand Canyon Lady TE 1",
+    "brand": "DRAG",
+    "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
+    "retPriceNoVat": 557.85,
+    "custPriceNoVat": 418.39,
+    "priceEur": 675,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001226_fb4c35c06a.jpg",
+    "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Alivio 3x9 (27 ātr.)",
+    "brakes": "Shimano / Tektro hidrauliskās disku",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 27,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001531"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001531"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grand Canyon Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Alivio 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano / Tektro hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001539",
+    "sku": "01001539",
+    "rawName": "Velosipēds 29 HARDY 3.0  21.5",
+    "name": "Velosipēds DRAG 29 HARDY 3.0 21.5",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 404.96,
+    "custPriceNoVat": 303.72,
+    "priceEur": 490,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001539_8e1354818d.jpg",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Mehāniskās disku bremzes 160mm",
+    "sizesAvailable": [
+      "21.5\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001539"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001539"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Mehāniskās disku bremzes 160mm"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 3.0 — viegls alumīnija 29\" kalnu velosipēds ar amortizācijas dakšu un 21 ātruma Shimano pārnesumiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001580",
+    "sku": "01001580",
+    "rawName": "Velo.Streato 5.0 S 47cm. R",
+    "name": "Velosipēds DRAG Sterrato 5.0 S 47 cm",
+    "brand": "DRAG",
+    "category": "GRAVEL VELOSIPĒDI",
+    "retPriceNoVat": 1074.38,
+    "custPriceNoVat": 805.79,
+    "priceEur": 1300,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001580_eb96f3a0bd.jpg",
+    "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted · Karbona dakša",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Sora R3000 2x9 (18 ātr.)",
+    "brakes": "Shimano BR-RS305 mehāniskās disku",
+    "sizesAvailable": [
+      "S (47 cm)"
+    ],
+    "specs": {
+      "weightKg": 14,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 18,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001580"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001580"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Sterrato Alloy 6061 Triple-Butted · Karbona dakša"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Sora R3000 2x9 (18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-RS305 mehāniskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "14 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Sterrato 5.0 — universāls gravel velosipēds ar karbona dakšu, Shimano Sora 18 ātrumu sistēmu un plašu riepu klīrensu grants ceļiem un ikdienai.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001585",
+    "sku": "01001585",
+    "rawName": "Velo Sterrato 7.0 L 52cm.",
+    "name": "Velosipēds DRAG Sterrato 7.0 L 52 cm",
+    "brand": "DRAG",
+    "category": "GRAVEL VELOSIPĒDI",
+    "retPriceNoVat": 1528.93,
+    "custPriceNoVat": 1146.7,
+    "priceEur": 1850,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001585_6bcfd93756.jpg",
+    "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted · Karbona dakša",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano GRX RX400 2x10 (20 ātr.)",
+    "brakes": "Shimano GRX BR-RX400 hidrauliskās disku",
+    "sizesAvailable": [
+      "L (52 cm)"
+    ],
+    "specs": {
+      "weightKg": 12,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 20,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001585"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001585"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Sterrato Alloy 6061 Triple-Butted · Karbona dakša"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano GRX RX400 2x10 (20 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano GRX BR-RX400 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "12 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Sterrato 7.0 — augstas klases alumīnija gravel velosipēds ar karbona dakšu, Shimano GRX 2x10 transmisiju un hidrauliskajām disku bremzēm gariem grants un asfalta braucieniem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001586",
+    "sku": "01001586",
+    "rawName": "Velo Sterrato 7.0 M 47cm.",
+    "name": "Velosipēds DRAG Sterrato 7.0 M 47 cm",
+    "brand": "DRAG",
+    "category": "GRAVEL VELOSIPĒDI",
+    "retPriceNoVat": 1528.93,
+    "custPriceNoVat": 1146.7,
+    "priceEur": 1850,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001585_6bcfd93756.jpg",
+    "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted · Karbona dakša",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano GRX RX400 2x10 (20 ātr.)",
+    "brakes": "Shimano GRX BR-RX400 hidrauliskās disku",
+    "sizesAvailable": [
+      "M (47 cm)"
+    ],
+    "specs": {
+      "weightKg": 12,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 20,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001586"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001586"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Sterrato Alloy 6061 Triple-Butted · Karbona dakša"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano GRX RX400 2x10 (20 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano GRX BR-RX400 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "12 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Sterrato 7.0 — augstas klases alumīnija gravel velosipēds ar karbona dakšu, Shimano GRX 2x10 transmisiju un hidrauliskajām disku bremzēm gariem grants un asfalta braucieniem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001600",
+    "sku": "01001600",
+    "rawName": "Velo DRAG 26 C1 PUMP 13.5",
+    "name": "Velosipēds DRAG 26 C1 PUMP 13.5",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 487.6,
+    "custPriceNoVat": 365.7,
+    "priceEur": 590,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001600_7356af2f6b.jpg",
+    "frameMaterial": "DRAG C1 Alloy 6061 Dirt/Street pastiprināts",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "1 ātrums (Single Speed Dirt)",
+    "brakes": "Hidrauliskās disku bremzes",
+    "sizesAvailable": [
+      "13.5\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 1,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001600"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001600"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG C1 Alloy 6061 Dirt/Street pastiprināts"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed Dirt)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Hidrauliskās disku bremzes"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG C1 — leģendārais pump-track, dirt jump un ielas triku velosipēds ar īpaši izturīgu alumīnija rāmi.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001677",
+    "sku": "01001677",
+    "rawName": "Velo STORM 7,0 M 49cm.",
+    "name": "Velosipēds DRAG STORM 7,0 M 49 cm",
+    "brand": "DRAG",
+    "category": "ŠOSEJAS VELOSIPĒDI",
+    "retPriceNoVat": 636.36,
+    "custPriceNoVat": 477.27,
+    "priceEur": 770,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001677_75288c5d13.jpg",
+    "frameMaterial": "DRAG Storm Alloy / Karbona dakša",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano 105 / GRX 2x10 (20 ātr.)",
+    "brakes": "Shimano hidrauliskās disku",
+    "sizesAvailable": [
+      "M (49 cm)"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 20,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001677"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001677"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Storm Alloy / Karbona dakša"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano 105 / GRX 2x10 (20 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Storm 7.0 — dinamisks šosejas un all-road velosipēds ar vieglu alumīnija rāmi un hidrauliskajām disku bremzēm ātriem asfalta treniņiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001678",
+    "sku": "01001678",
+    "rawName": "Velo STORM 7,0 L 52cm.",
+    "name": "Velosipēds DRAG STORM 7,0 L 52 cm",
+    "brand": "DRAG",
+    "category": "ŠOSEJAS VELOSIPĒDI",
+    "retPriceNoVat": 636.36,
+    "custPriceNoVat": 477.27,
+    "priceEur": 770,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001677_75288c5d13.jpg",
+    "frameMaterial": "DRAG Storm Alloy / Karbona dakša",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano 105 / GRX 2x10 (20 ātr.)",
+    "brakes": "Shimano hidrauliskās disku",
+    "sizesAvailable": [
+      "L (52 cm)"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 20,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001678"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001678"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Storm Alloy / Karbona dakša"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano 105 / GRX 2x10 (20 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Storm 7.0 — dinamisks šosejas un all-road velosipēds ar vieglu alumīnija rāmi un hidrauliskajām disku bremzēm ātriem asfalta treniņiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001679",
+    "sku": "01001679",
+    "rawName": "Velo STORM 7,0 XL 55cm.",
+    "name": "Velosipēds DRAG STORM 7,0 XL 55 cm",
+    "brand": "DRAG",
+    "category": "ŠOSEJAS VELOSIPĒDI",
+    "retPriceNoVat": 636.36,
+    "custPriceNoVat": 477.27,
+    "priceEur": 770,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001677_75288c5d13.jpg",
+    "frameMaterial": "DRAG Storm Alloy / Karbona dakša",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano 105 / GRX 2x10 (20 ātr.)",
+    "brakes": "Shimano hidrauliskās disku",
+    "sizesAvailable": [
+      "XL (55 cm)"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 20,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001679"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001679"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Storm Alloy / Karbona dakša"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano 105 / GRX 2x10 (20 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Storm 7.0 — dinamisks šosejas un all-road velosipēds ar vieglu alumīnija rāmi un hidrauliskajām disku bremzēm ātriem asfalta treniņiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001738",
+    "sku": "01001738",
+    "rawName": "Velo Badger Lite Disc 26 pe/za",
+    "name": "Velosipēds DRAG Badger Lite Disc 26 pelēks/zaļš",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 454.54,
+    "custPriceNoVat": 340.9,
+    "priceEur": 550,
+    "inStockCount": 3,
+    "availRaw": "3",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001738_db84531365.jpg",
+    "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Tourney / Altus 1x7 (7 ātr.)",
+    "brakes": "Hidrauliskās disku bremzes (bērnu rokturi)",
+    "sizesAvailable": [
+      "26\""
+    ],
+    "specs": {
+      "weightKg": 12,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 7,
+      "color": "Pelēks / Zaļš"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001738"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001738"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Badger SL Ultra-Light Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney / Altus 1x7 (7 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Hidrauliskās disku bremzes (bērnu rokturi)"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Pelēks / Zaļš"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "12 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001739",
+    "sku": "01001739",
+    "rawName": "Velo Badger Lite V-br. 26 pe/z",
+    "name": "Velosipēds DRAG Badger Lite V-br. 26 pelēks/zaļš",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 371.07,
+    "custPriceNoVat": 278.3,
+    "priceEur": 449,
+    "inStockCount": 6,
+    "availRaw": "5+",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001738_db84531365.jpg",
+    "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney / Altus 1x7 (7 ātr.)",
+    "brakes": "KidFit alumīnija V-brake",
+    "sizesAvailable": [
+      "26\""
+    ],
+    "specs": {
+      "weightKg": 9.5,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 7,
+      "color": "Pelēks / Zaļš"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001739"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001739"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Badger SL Ultra-Light Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney / Altus 1x7 (7 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "KidFit alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Pelēks / Zaļš"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "9.5 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001740",
+    "sku": "01001740",
+    "rawName": "Velo DRAG 24 BADGER LITE Disc",
+    "name": "Velosipēds DRAG 24 BADGER LITE Disc",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 454.54,
+    "custPriceNoVat": 340.9,
+    "priceEur": 550,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001738_db84531365.jpg",
+    "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Tourney / Altus 1x7 (7 ātr.)",
+    "brakes": "Hidrauliskās disku bremzes (bērnu rokturi)",
+    "sizesAvailable": [
+      "24\""
+    ],
+    "specs": {
+      "weightKg": 11,
+      "wheelSize": "24\"",
+      "wheelSizeCategory": "24\"",
+      "gears": 7,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001740"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001740"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Badger SL Ultra-Light Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney / Altus 1x7 (7 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Hidrauliskās disku bremzes (bērnu rokturi)"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "24\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "11 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001749",
+    "sku": "01001749",
+    "rawName": "Velo GrandCanyon 7.0 19",
+    "name": "Velosipēds DRAG Grand Canyon 7.0 19",
+    "brand": "DRAG",
+    "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
+    "retPriceNoVat": 557.85,
+    "custPriceNoVat": 418.39,
+    "priceEur": 675,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001749_ac19d57a3f.jpg",
+    "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Alivio 3x9 (27 ātr.)",
+    "brakes": "Shimano / Tektro hidrauliskās disku",
+    "sizesAvailable": [
+      "19\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 27,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001749"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001749"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grand Canyon Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Alivio 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano / Tektro hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001778",
+    "sku": "01001778",
+    "rawName": "Velo Budger Lite 16 zaļš",
+    "name": "Velosipēds DRAG Badger Lite 16 zaļš",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 268.59,
+    "custPriceNoVat": 201.44,
+    "priceEur": 325,
+    "inStockCount": 4,
+    "availRaw": "4",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001778_b1c07bb4a0.jpg",
+    "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Single Speed KidFit)",
+    "brakes": "KidFit alumīnija V-brake",
+    "sizesAvailable": [
+      "16\""
+    ],
+    "specs": {
+      "weightKg": 7,
+      "wheelSize": "16\"",
+      "wheelSizeCategory": "12\" / 16\"",
+      "gears": 1,
+      "color": "Zaļš"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001778"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001778"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Badger SL Ultra-Light Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed KidFit)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "KidFit alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "16\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zaļš"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "7 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001908",
+    "sku": "01001908",
+    "rawName": "Velo 27,5 GRACE 1,0 M pel",
+    "name": "Velosipēds DRAG 27,5 GRACE 1,0 M pelēks",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 338.84,
+    "custPriceNoVat": 254.13,
+    "priceEur": 410,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001908_9187685ed9.jpg",
+    "frameMaterial": "DRAG Grace Lady Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "M"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "27.5\"",
+      "wheelSizeCategory": "27.5\"",
+      "gears": 21,
+      "color": "Pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001908"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001908"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grace Lady Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "27.5\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001912",
+    "sku": "01001912",
+    "rawName": "DRAG 27,5 GRACE 3.0 L  19",
+    "name": "DRAG 27,5 GRACE 3.0 L 19",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 429.75,
+    "custPriceNoVat": 322.31,
+    "priceEur": 520,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001908_9187685ed9.jpg",
+    "frameMaterial": "DRAG Grace Lady Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Mehāniskās disku bremzes",
+    "sizesAvailable": [
+      "19\" / L"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "27.5\"",
+      "wheelSizeCategory": "27.5\"",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001912"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001912"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grace Lady Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Mehāniskās disku bremzes"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "27.5\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01001917",
+    "sku": "01001917",
+    "rawName": "Velo 27,5 Grace 7,0  M zaļš",
+    "name": "Velosipēds DRAG 27,5 Grace 7,0 M zaļš",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 702.48,
+    "custPriceNoVat": 526.86,
+    "priceEur": 850,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001917_2dc133f7ed.jpg",
+    "frameMaterial": "DRAG Grace Lady Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Alivio / Altus 3x9 (27 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "M"
+    ],
+    "specs": {
+      "weightKg": 14,
+      "wheelSize": "27.5\"",
+      "wheelSizeCategory": "27.5\"",
+      "gears": 27,
+      "color": "Zaļš"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01001917"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001917"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grace Lady Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Alivio / Altus 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "27.5\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zaļš"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "14 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grace 7.0 — sieviešu ģeometrijas kalnu velosipēds ar 27.5\" ratiem, ērtu sēdpozīciju un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002047",
+    "sku": "01002047",
+    "rawName": "Velo 26 GRACE 1,0 S sark",
+    "name": "Velosipēds DRAG 26 GRACE 1,0 S sarkans",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 338.84,
+    "custPriceNoVat": 254.13,
+    "priceEur": 410,
+    "inStockCount": 6,
+    "availRaw": "5+",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001908_9187685ed9.jpg",
+    "frameMaterial": "DRAG Grace Lady Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "S"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 21,
+      "color": "Sarkans"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002047"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002047"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grace Lady Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Sarkans"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002048",
+    "sku": "01002048",
+    "rawName": "Velo 27,5 GRACE 1,0 M sark",
+    "name": "Velosipēds DRAG 27,5 GRACE 1,0 M sarkans",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 338.84,
+    "custPriceNoVat": 254.13,
+    "priceEur": 410,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001908_9187685ed9.jpg",
+    "frameMaterial": "DRAG Grace Lady Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "M"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "27.5\"",
+      "wheelSizeCategory": "27.5\"",
+      "gears": 21,
+      "color": "Sarkans"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002048"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002048"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grace Lady Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "27.5\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Sarkans"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002049",
+    "sku": "01002049",
+    "rawName": "Velo 27,5 GRACE 1,0 L sark",
+    "name": "Velosipēds DRAG 27,5 GRACE 1,0 L sarkans",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 338.84,
+    "custPriceNoVat": 254.13,
+    "priceEur": 410,
+    "inStockCount": 3,
+    "availRaw": "3",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001908_9187685ed9.jpg",
+    "frameMaterial": "DRAG Grace Lady Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "L"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "27.5\"",
+      "wheelSizeCategory": "27.5\"",
+      "gears": 21,
+      "color": "Sarkans"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002049"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002049"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grace Lady Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "27.5\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Sarkans"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002052",
+    "sku": "01002052",
+    "rawName": "Velo GRACE 3,0 27,5  L 19",
+    "name": "Velosipēds DRAG GRACE 3,0 27,5 L 19",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 404.96,
+    "custPriceNoVat": 303.72,
+    "priceEur": 490,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001908_9187685ed9.jpg",
+    "frameMaterial": "DRAG Grace Lady Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Mehāniskās disku bremzes",
+    "sizesAvailable": [
+      "19\" / L"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "27.5\"",
+      "wheelSizeCategory": "27.5\"",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002052"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002052"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grace Lady Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Mehāniskās disku bremzes"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "27.5\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002267",
+    "sku": "01002267",
+    "rawName": "Velo TRIGGER 3,1 L 19",
+    "name": "Velosipēds DRAG TRIGGER 3,1 L 19",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 710.74,
+    "custPriceNoVat": 533.06,
+    "priceEur": 860,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01002267_eb53e8536c.jpg",
+    "frameMaterial": "DRAG Trigger Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Alivio / Altus 2x9 (18 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "19\" / L"
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 18,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002267"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002267"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Trigger Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Alivio / Altus 2x9 (18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Trigger — moderns 29\" MTB kalnu velosipēds ar amortizācijas dakšu un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002272",
+    "sku": "01002272",
+    "rawName": "Velo Trigger 5.1 L (19)",
+    "name": "Velosipēds DRAG Trigger 5.1 L (19)",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 825.62,
+    "custPriceNoVat": 619.22,
+    "priceEur": 999,
+    "inStockCount": 3,
+    "availRaw": "3",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01002272_7578f38bca.jpg",
+    "frameMaterial": "DRAG Trigger Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Alivio / Altus 2x9 (18 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "19\" / L"
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 18,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002272"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002272"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Trigger Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Alivio / Altus 2x9 (18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Trigger — moderns 29\" MTB kalnu velosipēds ar amortizācijas dakšu un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002273",
+    "sku": "01002273",
+    "rawName": "Velo Trigger 5.1 M (17)",
+    "name": "Velosipēds DRAG Trigger 5.1 M (17)",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 825.62,
+    "custPriceNoVat": 619.22,
+    "priceEur": 999,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01002272_7578f38bca.jpg",
+    "frameMaterial": "DRAG Trigger Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Alivio / Altus 2x9 (18 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "17\" / M"
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 18,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002273"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002273"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Trigger Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Alivio / Altus 2x9 (18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Trigger — moderns 29\" MTB kalnu velosipēds ar amortizācijas dakšu un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002275",
+    "sku": "01002275",
+    "rawName": "Velo Trigger 7.1 L (19)",
+    "name": "Velosipēds DRAG Trigger 7.1 L (19)",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 950.41,
+    "custPriceNoVat": 712.81,
+    "priceEur": 1150,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01002275_17fe774439.png",
+    "frameMaterial": "DRAG Trigger Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Deore 1x11 / 2x11 (11 ātr.)",
+    "brakes": "Shimano MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "19\" / L"
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 11,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002275"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002275"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Trigger Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Deore 1x11 / 2x11 (11 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Trigger 7.1 — sportisks 29\" MTB kalnu velosipēds ar gaisa/hidraulisko amortizāciju un Shimano Deore transmisiju meža takām un sacensībām.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002294",
+    "sku": "01002294",
+    "rawName": "Velo Grace 5.0 29 19 gray",
+    "name": "Velosipēds DRAG Grace 5.0 29 19 gray",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 570.25,
+    "custPriceNoVat": 427.69,
+    "priceEur": 690,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001917_2dc133f7ed.jpg",
+    "frameMaterial": "DRAG Grace Lady Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus 3x8 (24 ātr.)",
+    "brakes": "Shimano hidrauliskās disku",
+    "sizesAvailable": [
+      "19\""
+    ],
+    "specs": {
+      "weightKg": 14,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 24,
+      "color": "Pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002294"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002294"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grace Lady Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus 3x8 (24 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "14 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grace 5.0 — komfortabls sieviešu MTB velosipēds ar pielāgotu rāmja ģeometriju un hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002295",
+    "sku": "01002295",
+    "rawName": "Velo Grace 5.0 27.5 17 gray",
+    "name": "Velosipēds DRAG Grace 5.0 27.5 17 gray",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 570.25,
+    "custPriceNoVat": 427.69,
+    "priceEur": 690,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001917_2dc133f7ed.jpg",
+    "frameMaterial": "DRAG Grace Lady Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus 3x8 (24 ātr.)",
+    "brakes": "Shimano hidrauliskās disku",
+    "sizesAvailable": [
+      "17\""
+    ],
+    "specs": {
+      "weightKg": 14,
+      "wheelSize": "27.5\"",
+      "wheelSizeCategory": "27.5\"",
+      "gears": 24,
+      "color": "Pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002295"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002295"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grace Lady Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus 3x8 (24 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "27.5\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "14 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grace 5.0 — komfortabls sieviešu MTB velosipēds ar pielāgotu rāmja ģeometriju un hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002487",
+    "sku": "01002487",
+    "rawName": "Velo 27,5 Grace 7,0 V2 S zaļš",
+    "name": "Velosipēds DRAG 27,5 Grace 7,0 V2 S zaļš",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 636.36,
+    "custPriceNoVat": 477.27,
+    "priceEur": 770,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001917_2dc133f7ed.jpg",
+    "frameMaterial": "DRAG Grace Lady Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Alivio / Altus 3x9 (27 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "S"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "27.5\"",
+      "wheelSizeCategory": "27.5\"",
+      "gears": 27,
+      "color": "Zaļš"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002487"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002487"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grace Lady Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Alivio / Altus 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "27.5\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zaļš"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grace 7.0 — sieviešu ģeometrijas kalnu velosipēds ar 27.5\" ratiem, ērtu sēdpozīciju un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01002716",
+    "sku": "01002716",
+    "rawName": "Velo Caprice 28 I-3 17",
+    "name": "Velosipēds DRAG Caprice 28 I-3 17",
+    "brand": "DRAG",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 271.9,
+    "custPriceNoVat": 203.92,
+    "priceEur": 329,
+    "inStockCount": 4,
+    "availRaw": "4",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001226_fb4c35c06a.jpg",
+    "frameMaterial": "DRAG Caprice Alumīnijs",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Nexus 3 ātrumi rumbā (I-3)",
+    "brakes": "V-brake + kājas bremze",
+    "sizesAvailable": [
+      "17\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 3,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01002716"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002716"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Caprice Alumīnijs"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Nexus 3 ātrumi rumbā (I-3)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "V-brake + kājas bremze"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Caprice 28\" — elegants pilsētas velosipēds ar Shimano Nexus 3 iekšējiem ātrumiem rumbā un zemu rāmi.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01BBIP0006BBY",
+    "sku": "01BBIP0006BBY",
+    "rawName": "B-BIP Skrejritenis (zaļš/t.pel",
+    "name": "Bellelli B-BIP Skrejritenis (zaļš/tumši pelēks)",
+    "brand": "Bellelli",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 56.2,
+    "custPriceNoVat": 42.15,
+    "priceEur": 68,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:BĒRNU VELOSIPĒDI",
+    "frameMaterial": "Triecienizturīgs polimērs / kompozīts",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Balansa / Līdzsvara)",
+    "brakes": "Kāju bremzēšana (balansa)",
+    "sizesAvailable": [
+      "One Size (2–5 gadi)"
+    ],
+    "specs": {
+      "weightKg": 1,
+      "wheelSize": "12\" EVA / Pneimatiskie rati",
+      "wheelSizeCategory": "12\" / 16\"",
+      "gears": 1,
+      "color": "Tumši pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01BBIP0006BBY"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01BBIP0006BBY"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Triecienizturīgs polimērs / kompozīts"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Balansa / Līdzsvara)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Kāju bremzēšana (balansa)"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "12\" EVA / Pneimatiskie rati"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Tumši pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "1 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Bellelli līdzsvara velosipēds mazākajiem braucējiem (2–5 gadi) — palīdz viegli un droši apgūt līdzsvaru pirms pirmā pedāļu velosipēda.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01BBIP0016Y",
+    "sku": "01BBIP0016Y",
+    "rawName": "B-BIP Skrejritenis (zdeltens/t",
+    "name": "Bellelli B-BIP Skrejritenis (dzeltens/tumši pelēks)",
+    "brand": "Bellelli",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 56.2,
+    "custPriceNoVat": 42.15,
+    "priceEur": 68,
+    "inStockCount": 3,
+    "availRaw": "3",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:BĒRNU VELOSIPĒDI",
+    "frameMaterial": "Triecienizturīgs polimērs / kompozīts",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Balansa / Līdzsvara)",
+    "brakes": "Kāju bremzēšana (balansa)",
+    "sizesAvailable": [
+      "One Size (2–5 gadi)"
+    ],
+    "specs": {
+      "weightKg": 1,
+      "wheelSize": "12\" EVA / Pneimatiskie rati",
+      "wheelSizeCategory": "12\" / 16\"",
+      "gears": 1,
+      "color": "Tumši pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01BBIP0016Y"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01BBIP0016Y"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Triecienizturīgs polimērs / kompozīts"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Balansa / Līdzsvara)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Kāju bremzēšana (balansa)"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "12\" EVA / Pneimatiskie rati"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Tumši pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "1 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Bellelli līdzsvara velosipēds mazākajiem braucējiem (2–5 gadi) — palīdz viegli un droši apgūt līdzsvaru pirms pirmā pedāļu velosipēda.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01BBIP0028G",
+    "sku": "01BBIP0028G",
+    "rawName": "B-BIP Skrejritenis (zaļš/g.pel",
+    "name": "Bellelli B-BIP Skrejritenis (zaļš/gaiši pelēks)",
+    "brand": "Bellelli",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 56.2,
+    "custPriceNoVat": 42.15,
+    "priceEur": 68,
+    "inStockCount": 3,
+    "availRaw": "3",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:BĒRNU VELOSIPĒDI",
+    "frameMaterial": "Triecienizturīgs polimērs / kompozīts",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Balansa / Līdzsvara)",
+    "brakes": "Kāju bremzēšana (balansa)",
+    "sizesAvailable": [
+      "One Size (2–5 gadi)"
+    ],
+    "specs": {
+      "weightKg": 1,
+      "wheelSize": "12\" EVA / Pneimatiskie rati",
+      "wheelSizeCategory": "12\" / 16\"",
+      "gears": 1,
+      "color": "Gaiši pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01BBIP0028G"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01BBIP0028G"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Triecienizturīgs polimērs / kompozīts"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Balansa / Līdzsvara)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Kāju bremzēšana (balansa)"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "12\" EVA / Pneimatiskie rati"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Gaiši pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "1 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Bellelli līdzsvara velosipēds mazākajiem braucējiem (2–5 gadi) — palīdz viegli un droši apgūt līdzsvaru pirms pirmā pedāļu velosipēda.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-01BBIP0028Y",
+    "sku": "01BBIP0028Y",
+    "rawName": "B-BIP Skrejritenis (zdeltens/g",
+    "name": "Bellelli B-BIP Skrejritenis (dzeltens/gaiši pelēks)",
+    "brand": "Bellelli",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 56.2,
+    "custPriceNoVat": 42.15,
+    "priceEur": 68,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:BĒRNU VELOSIPĒDI",
+    "frameMaterial": "Triecienizturīgs polimērs / kompozīts",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Balansa / Līdzsvara)",
+    "brakes": "Kāju bremzēšana (balansa)",
+    "sizesAvailable": [
+      "One Size (2–5 gadi)"
+    ],
+    "specs": {
+      "weightKg": 1,
+      "wheelSize": "12\" EVA / Pneimatiskie rati",
+      "wheelSizeCategory": "12\" / 16\"",
+      "gears": 1,
+      "color": "Gaiši pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-01BBIP0028Y"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01BBIP0028Y"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Triecienizturīgs polimērs / kompozīts"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Balansa / Līdzsvara)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Kāju bremzēšana (balansa)"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "12\" EVA / Pneimatiskie rati"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Gaiši pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "1 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Bellelli līdzsvara velosipēds mazākajiem braucējiem (2–5 gadi) — palīdz viegli un droši apgūt līdzsvaru pirms pirmā pedāļu velosipēda.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-030312150117",
+    "sku": "01000499",
+    "rawName": "Velo 29ZX Base 21.5 mel",
+    "name": "Velosipēds DRAG 29ZX Base 21.5 melns",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 305.79,
+    "custPriceNoVat": 229.34,
+    "priceEur": 370,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001539_8e1354818d.jpg",
+    "frameMaterial": "DRAG ZX Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "21.5\""
+    ],
+    "specs": {
+      "weightKg": 18,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 21,
+      "color": "Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-030312150117"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000499"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG ZX Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "18 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG ZX — pārbaudīts ikdienas un meža taku kalnu velosipēds ar vieglu alumīnija rāmi un 21 ātruma Shimano sistēmu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-030751400218",
+    "sku": "01002916",
+    "rawName": "Velosipēds RUSH 14 zils",
+    "name": "Velosipēds DRAG RUSH 14 zils",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 169.42,
+    "custPriceNoVat": 127.06,
+    "priceEur": 205,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-030751400218_83e009284a.jpg",
+    "frameMaterial": "Tērauds Hi-Ten ar pazeminātu rāmi",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Single Speed)",
+    "brakes": "Priekšējā V-brake + aizmugurējā kājas bremze",
+    "sizesAvailable": [
+      "14\""
+    ],
+    "specs": {
+      "weightKg": 8,
+      "wheelSize": "14\"",
+      "wheelSizeCategory": "12\" / 16\"",
+      "gears": 1,
+      "color": "Zils"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-030751400218"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002916"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Tērauds Hi-Ten ar pazeminātu rāmi"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Priekšējā V-brake + aizmugurējā kājas bremze"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "14\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zils"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "8 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG bērnu velosipēds ar ķēdes sargu, ērtiem bremžu rokturiem un izturīgu rāmi drošai braukšanai.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-030761600118",
+    "sku": "01000927",
+    "rawName": "Velosipēds RUSH 16 sarkans/zi",
+    "name": "Velosipēds DRAG RUSH 16 sarkans/zils",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 172.73,
+    "custPriceNoVat": 129.55,
+    "priceEur": 209,
+    "inStockCount": 6,
+    "availRaw": "5+",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-030761600118_0efc23a812.jpg",
+    "frameMaterial": "Tērauds Hi-Ten ar pazeminātu rāmi",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Single Speed)",
+    "brakes": "Priekšējā V-brake + aizmugurējā kājas bremze",
+    "sizesAvailable": [
+      "16\""
+    ],
+    "specs": {
+      "weightKg": 8,
+      "wheelSize": "16\"",
+      "wheelSizeCategory": "12\" / 16\"",
+      "gears": 1,
+      "color": "Sarkans / Zils"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-030761600118"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000927"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Tērauds Hi-Ten ar pazeminātu rāmi"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Priekšējā V-brake + aizmugurējā kājas bremze"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "16\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Sarkans / Zils"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "8 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG bērnu velosipēds ar ķēdes sargu, ērtiem bremžu rokturiem un izturīgu rāmi drošai braukšanai.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-030761600218",
+    "sku": "01000926",
+    "rawName": "Velosipēds RUSH 16 zils/zaļš",
+    "name": "Velosipēds DRAG RUSH 16 zils/zaļš",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 172.73,
+    "custPriceNoVat": 129.55,
+    "priceEur": 209,
+    "inStockCount": 5,
+    "availRaw": "5",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-030761600118_0efc23a812.jpg",
+    "frameMaterial": "Tērauds Hi-Ten ar pazeminātu rāmi",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Single Speed)",
+    "brakes": "Priekšējā V-brake + aizmugurējā kājas bremze",
+    "sizesAvailable": [
+      "16\""
+    ],
+    "specs": {
+      "weightKg": 8,
+      "wheelSize": "16\"",
+      "wheelSizeCategory": "12\" / 16\"",
+      "gears": 1,
+      "color": "Zils / Zaļš"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-030761600218"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000926"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Tērauds Hi-Ten ar pazeminātu rāmi"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Priekšējā V-brake + aizmugurējā kājas bremze"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "16\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zils / Zaļš"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "8 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG bērnu velosipēds ar ķēdes sargu, ērtiem bremžu rokturiem un izturīgu rāmi drošai braukšanai.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-030971600618",
+    "sku": "01000897",
+    "rawName": "Velosiēds ALPHA 16 zils/rozā",
+    "name": "Velosipēds DRAG ALPHA 16 zils/rozā",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 198.35,
+    "custPriceNoVat": 148.76,
+    "priceEur": 240,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-030971600618_b1326e6c1f.jpg",
+    "frameMaterial": "Tērauds Hi-Ten ar pazeminātu rāmi",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Single Speed)",
+    "brakes": "Priekšējā V-brake + aizmugurējā kājas bremze",
+    "sizesAvailable": [
+      "16\""
+    ],
+    "specs": {
+      "weightKg": 7,
+      "wheelSize": "16\"",
+      "wheelSizeCategory": "12\" / 16\"",
+      "gears": 1,
+      "color": "Zils / Rozā"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-030971600618"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000897"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Tērauds Hi-Ten ar pazeminātu rāmi"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Priekšējā V-brake + aizmugurējā kājas bremze"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "16\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zils / Rozā"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "7 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG bērnu velosipēds ar ķēdes sargu, ērtiem bremžu rokturiem un izturīgu rāmi drošai braukšanai.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-30402000219",
+    "sku": "01000841",
+    "rawName": "N25-Velo CUB zaļš/neon",
+    "name": "Velosipēds DRAG CUB zaļš/neon",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 371.9,
+    "custPriceNoVat": 278.92,
+    "priceEur": 450,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-30402000219_a9e238db75.jpg",
+    "frameMaterial": "DRAG KidFit Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 1x6 / 3x6 (6–18 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "20\""
+    ],
+    "specs": {
+      "weightKg": 12,
+      "wheelSize": "20\"",
+      "wheelSizeCategory": "20\"",
+      "gears": 6,
+      "color": "Zaļš / Neona"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-30402000219"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000841"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG KidFit Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 1x6 / 3x6 (6–18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "20\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zaļš / Neona"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "12 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Viegls un drošs DRAG bērnu un pusaudžu velosipēds ar pielāgotu rāmja ģeometriju un Shimano pārnesumiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-30432400117",
+    "sku": "01000876",
+    "rawName": "Velo Hardy Jr 24 melns/zils",
+    "name": "Velosipēds DRAG Hardy Jr 24 melns/zils",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 301.65,
+    "custPriceNoVat": 226.24,
+    "priceEur": 365,
+    "inStockCount": 4,
+    "availRaw": "4",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01000634_0bffdb3d4e.jpg",
+    "frameMaterial": "DRAG KidFit Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 1x6 / 3x6 (6–18 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "24\""
+    ],
+    "specs": {
+      "weightKg": 11,
+      "wheelSize": "24\"",
+      "wheelSizeCategory": "24\"",
+      "gears": 18,
+      "color": "Melns / Zils"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-30432400117"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000876"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG KidFit Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 1x6 / 3x6 (6–18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "24\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns / Zils"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "11 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Viegls un drošs DRAG bērnu un pusaudžu velosipēds ar pielāgotu rāmja ģeometriju un Shimano pārnesumiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990004230",
+    "sku": "01001092",
+    "rawName": "Velo.Streato 3.0 L 52cm. R",
+    "name": "Velosipēds DRAG Sterrato 3.0 L 52 cm",
+    "brand": "DRAG",
+    "category": "GRAVEL VELOSIPĒDI",
+    "retPriceNoVat": 818.18,
+    "custPriceNoVat": 613.64,
+    "priceEur": 990,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001091_795402a7da.jpg",
+    "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Claris R2000 2x8 (16 ātr.)",
+    "brakes": "Tektro MD-C550 mehāniskās disku",
+    "sizesAvailable": [
+      "L (52 cm)"
+    ],
+    "specs": {
+      "weightKg": 10,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 16,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990004230"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001092"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Sterrato Alloy 6061 Triple-Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Claris R2000 2x8 (16 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Tektro MD-C550 mehāniskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "10 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Sterrato 3.0 — uzticams grants (gravel) un piedzīvojumu velosipēds ar vieglu 6061 alumīnija rāmi, Shimano Claris 2x8 pārnesumiem un disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990004921",
+    "sku": "01001214",
+    "rawName": "Velo DRAG 28 GLIDE LADY 19",
+    "name": "Velosipēds DRAG 28 GLIDE LADY 19",
+    "brand": "DRAG",
+    "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
+    "retPriceNoVat": 329.75,
+    "custPriceNoVat": 247.31,
+    "priceEur": 399,
+    "inStockCount": 4,
+    "availRaw": "4",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
+    "frameMaterial": "DRAG Glide Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "19\""
+    ],
+    "specs": {
+      "weightKg": 18,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990004921"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001214"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Glide Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "18 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Glide Lady — ērts sieviešu tūrisma un pilsētas hibrīda velosipēds ar 28\" ratiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990004957",
+    "sku": "01001250",
+    "rawName": "Velo Sterato 3.0 55cm. ( XL)",
+    "name": "Velosipēds DRAG Sterrato 3.0 55 cm ( XL)",
+    "brand": "DRAG",
+    "category": "GRAVEL VELOSIPĒDI",
+    "retPriceNoVat": 818.18,
+    "custPriceNoVat": 613.64,
+    "priceEur": 990,
+    "inStockCount": 3,
+    "availRaw": "3",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001091_795402a7da.jpg",
+    "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Claris R2000 2x8 (16 ātr.)",
+    "brakes": "Tektro MD-C550 mehāniskās disku",
+    "sizesAvailable": [
+      "XL (55 cm)"
+    ],
+    "specs": {
+      "weightKg": 11,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 16,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990004957"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001250"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Sterrato Alloy 6061 Triple-Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Claris R2000 2x8 (16 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Tektro MD-C550 mehāniskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "11 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Sterrato 3.0 — uzticams grants (gravel) un piedzīvojumu velosipēds ar vieglu 6061 alumīnija rāmi, Shimano Claris 2x8 pārnesumiem un disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990005000",
+    "sku": "01001288",
+    "rawName": "Velo GrandCanyon 1.0 Lady 17",
+    "name": "Velosipēds DRAG Grand Canyon 1.0 Lady 17",
+    "brand": "DRAG",
+    "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
+    "retPriceNoVat": 301.65,
+    "custPriceNoVat": 226.24,
+    "priceEur": 365,
+    "inStockCount": 4,
+    "availRaw": "4",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
+    "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alhonga alumīnija V-brake",
+    "sizesAvailable": [
+      "17\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990005000"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001288"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grand Canyon Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alhonga alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990005001",
+    "sku": "01001289",
+    "rawName": "Velo Grand Canyon Lady 19",
+    "name": "Velosipēds DRAG Grand Canyon Lady 19",
+    "brand": "DRAG",
+    "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
+    "retPriceNoVat": 301.65,
+    "custPriceNoVat": 226.24,
+    "priceEur": 365,
+    "inStockCount": 3,
+    "availRaw": "3",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
+    "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alhonga alumīnija V-brake",
+    "sizesAvailable": [
+      "19\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990005001"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001289"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grand Canyon Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alhonga alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990005017",
+    "sku": "01001305",
+    "rawName": "Velo Badger Lite 24",
+    "name": "Velosipēds DRAG Badger Lite 24",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 371.07,
+    "custPriceNoVat": 278.3,
+    "priceEur": 449,
+    "inStockCount": 6,
+    "availRaw": "5+",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001738_db84531365.jpg",
+    "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney / Altus 1x7 (7 ātr.)",
+    "brakes": "KidFit alumīnija V-brake",
+    "sizesAvailable": [
+      "24\""
+    ],
+    "specs": {
+      "weightKg": 10,
+      "wheelSize": "24\"",
+      "wheelSizeCategory": "24\"",
+      "gears": 7,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990005017"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001305"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Badger SL Ultra-Light Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney / Altus 1x7 (7 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "KidFit alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "24\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "10 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990005020",
+    "sku": "01001308",
+    "rawName": "Velo Badger Lite 20",
+    "name": "Velosipēds DRAG Badger Lite 20",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 338.84,
+    "custPriceNoVat": 254.13,
+    "priceEur": 410,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001778_b1c07bb4a0.jpg",
+    "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney / Altus 1x7 (7 ātr.)",
+    "brakes": "KidFit alumīnija V-brake",
+    "sizesAvailable": [
+      "20\""
+    ],
+    "specs": {
+      "weightKg": 10,
+      "wheelSize": "20\"",
+      "wheelSizeCategory": "20\"",
+      "gears": 7,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990005020"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001308"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Badger SL Ultra-Light Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney / Altus 1x7 (7 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "KidFit alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "20\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "10 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990007464",
+    "sku": "01001533",
+    "rawName": "Velosipēds 29 HARDY 3.0  17",
+    "name": "Velosipēds DRAG 29 HARDY 3.0 17",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 404.96,
+    "custPriceNoVat": 303.72,
+    "priceEur": 490,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001539_8e1354818d.jpg",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Mehāniskās disku bremzes 160mm",
+    "sizesAvailable": [
+      "17\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990007464"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001533"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Mehāniskās disku bremzes 160mm"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 3.0 — viegls alumīnija 29\" kalnu velosipēds ar amortizācijas dakšu un 21 ātruma Shimano pārnesumiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990007469",
+    "sku": "01001538",
+    "rawName": "Velo 29 HARDY 3.0  19 orange",
+    "name": "Velosipēds DRAG 29 HARDY 3.0 19 orange",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 404.96,
+    "custPriceNoVat": 303.72,
+    "priceEur": 490,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001539_8e1354818d.jpg",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Mehāniskās disku bremzes 160mm",
+    "sizesAvailable": [
+      "19\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 21,
+      "color": "Oranžs"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990007469"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001538"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Mehāniskās disku bremzes 160mm"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Oranžs"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 3.0 — viegls alumīnija 29\" kalnu velosipēds ar amortizācijas dakšu un 21 ātruma Shimano pārnesumiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990007472",
+    "sku": "01001541",
+    "rawName": "Velo 29 Hardy 5.0 M-17 zils",
+    "name": "Velosipēds DRAG 29 Hardy 5.0 M-17 zils",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 471.07,
+    "custPriceNoVat": 353.3,
+    "priceEur": 570,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-990007472_a1b281c40f.jpg",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Tourney / Altus 3x8 (24 ātr.)",
+    "brakes": "Shimano / Tektro hidrauliskās disku",
+    "sizesAvailable": [
+      "17\" / M"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 24,
+      "color": "Zils"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990007472"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001541"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney / Altus 3x8 (24 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano / Tektro hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zils"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 5.0 — universāls 29\" kalnu velosipēds ikdienas braukšanai pa meža takām un grants ceļiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990007476",
+    "sku": "01001545",
+    "rawName": "N25-Velo Hardy 7.0 17 sarka",
+    "name": "Velosipēds DRAG Hardy 7.0 17 sarkans",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 520.66,
+    "custPriceNoVat": 390.5,
+    "priceEur": 630,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-990007476_b28a718191.png",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Alivio 3x9 (27 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "17\""
+    ],
+    "specs": {
+      "weightKg": 14,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 27,
+      "color": "Sarkans"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990007476"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001545"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Double Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Alivio 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Sarkans"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "14 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990007477",
+    "sku": "01001546",
+    "rawName": "Velo Hardy 29 7.0 19 sarkans",
+    "name": "Velosipēds DRAG Hardy 29 7.0 19 sarkans",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 520.66,
+    "custPriceNoVat": 390.5,
+    "priceEur": 630,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-990007476_b28a718191.png",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Alivio 3x9 (27 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "19\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 27,
+      "color": "Sarkans"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990007477"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001546"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Double Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Alivio 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Sarkans"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990007478",
+    "sku": "01001547",
+    "rawName": "N25-Velo Hardy 29 7.0 21.5",
+    "name": "Velosipēds DRAG Hardy 29 7.0 21.5",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 520.66,
+    "custPriceNoVat": 390.5,
+    "priceEur": 630,
+    "inStockCount": 4,
+    "availRaw": "4",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-990007476_b28a718191.png",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Alivio 3x9 (27 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "21.5\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 27,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990007478"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001547"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Double Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Alivio 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990007484",
+    "sku": "01001553",
+    "rawName": "Velo 29 Hardy 9.0 17 melns",
+    "name": "Velosipēds DRAG 29 Hardy 9.0 17 melns",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 570.25,
+    "custPriceNoVat": 427.69,
+    "priceEur": 690,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-990007484_f1c816410e.jpg",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Deore / Alivio 2x9 (18 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "17\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 18,
+      "color": "Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990007484"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001553"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Double Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Deore / Alivio 2x9 (18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 9.0 — izturīgs 29\" kalnu velosipēds ar dubulto butēto alumīnija rāmi, slēdzamu dakšu un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990007489",
+    "sku": "01001558",
+    "rawName": "N25-Velo Hardy 9.0 19 zaļ/o",
+    "name": "Velosipēds DRAG Hardy 9.0 19 zaļš/oranžs",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 570.25,
+    "custPriceNoVat": 427.69,
+    "priceEur": 690,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-990007489_d8351b7a9b.jpg",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Deore / Alivio 2x9 (18 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "19\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 18,
+      "color": "Oranžs"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990007489"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001558"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Double Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Deore / Alivio 2x9 (18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Oranžs"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 9.0 — izturīgs 29\" kalnu velosipēds ar dubulto butēto alumīnija rāmi, slēdzamu dakšu un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990007496",
+    "sku": "01001565",
+    "rawName": "Velo 29 ZX2 L-20 pelēls",
+    "name": "Velosipēds DRAG 29 ZX2 L-20 pelēks",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 351.24,
+    "custPriceNoVat": 263.43,
+    "priceEur": 425,
+    "inStockCount": 6,
+    "availRaw": "5+",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001539_8e1354818d.jpg",
+    "frameMaterial": "DRAG ZX Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Mehāniskās disku bremzes",
+    "sizesAvailable": [
+      "20\" / L"
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 21,
+      "color": "Pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990007496"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001565"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG ZX Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Mehāniskās disku bremzes"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG ZX — pārbaudīts ikdienas un meža taku kalnu velosipēds ar vieglu alumīnija rāmi un 21 ātruma Shimano sistēmu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990007987",
+    "sku": "01001664",
+    "rawName": "Velo 27,5 ZX1 pelēks L",
+    "name": "Velosipēds DRAG 27,5 ZX1 pelēks L",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 276.83,
+    "custPriceNoVat": 207.62,
+    "priceEur": 335,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001539_8e1354818d.jpg",
+    "frameMaterial": "DRAG ZX Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "L"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "27.5\"",
+      "wheelSizeCategory": "27.5\"",
+      "gears": 21,
+      "color": "Pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990007987"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001664"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG ZX Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "27.5\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG ZX — pārbaudīts ikdienas un meža taku kalnu velosipēds ar vieglu alumīnija rāmi un 21 ātruma Shimano sistēmu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990008267",
+    "sku": "01001752",
+    "rawName": "Velo GrandCanyon 3.0 Comp",
+    "name": "Velosipēds DRAG Grand Canyon 3.0 Comp",
+    "brand": "DRAG",
+    "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
+    "retPriceNoVat": 347.11,
+    "custPriceNoVat": 260.33,
+    "priceEur": 420,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
+    "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alhonga alumīnija V-brake",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990008267"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001752"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grand Canyon Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alhonga alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990008268",
+    "sku": "01001753",
+    "rawName": "Velo GrandCanyon 3.0 Comp",
+    "name": "Velosipēds DRAG Grand Canyon 3.0 Comp",
+    "brand": "DRAG",
+    "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
+    "retPriceNoVat": 347.11,
+    "custPriceNoVat": 260.33,
+    "priceEur": 420,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
+    "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Alhonga alumīnija V-brake",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 21,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990008268"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001753"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Grand Canyon Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alhonga alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990008767",
+    "sku": "01001823",
+    "rawName": "N24-Velo ZX 2.5 29 20 zils/",
+    "name": "Velosipēds DRAG ZX 2.5 29 20 zils",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 285.12,
+    "custPriceNoVat": 213.84,
+    "priceEur": 345,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-01001539_8e1354818d.jpg",
+    "frameMaterial": "DRAG ZX Alloy 6061",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Mehāniskās disku bremzes",
+    "sizesAvailable": [
+      "20\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 21,
+      "color": "Zils"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990008767"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001823"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG ZX Alloy 6061"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Mehāniskās disku bremzes"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zils"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2024",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG ZX — pārbaudīts ikdienas un meža taku kalnu velosipēds ar vieglu alumīnija rāmi un 21 ātruma Shimano sistēmu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990011574",
+    "sku": "01001550",
+    "rawName": "Velo 29 Hardy 7.0 L-19 melns",
+    "name": "Velosipēds DRAG 29 Hardy 7.0 L-19 melns",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 520.66,
+    "custPriceNoVat": 390.5,
+    "priceEur": 630,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-990007476_b28a718191.png",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Alivio 3x9 (27 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "19\" / L"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 27,
+      "color": "Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990011574"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001550"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Double Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Alivio 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990011575",
+    "sku": "01001551",
+    "rawName": "Velo 29 Hardy 7.0 XL-21 melns",
+    "name": "Velosipēds DRAG 29 Hardy 7.0 XL-21 melns",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 520.66,
+    "custPriceNoVat": 390.5,
+    "priceEur": 630,
+    "inStockCount": 3,
+    "availRaw": "3",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-990007476_b28a718191.png",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Alivio 3x9 (27 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "21\" / XL"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 27,
+      "color": "Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990011575"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01001551"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Double Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Alivio 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990011769",
+    "sku": "01002236",
+    "rawName": "N25-Velo 29 HARDY 7.0 V6 19",
+    "name": "Velosipēds DRAG 29 HARDY 7.0 V6 19",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 520.66,
+    "custPriceNoVat": 390.5,
+    "priceEur": 630,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-990007476_b28a718191.png",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Alivio 3x9 (27 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "19\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 27,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990011769"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002236"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Double Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Alivio 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-990011770",
+    "sku": "01002235",
+    "rawName": "N25-Velo 29 HARDY 7.0 V6 17",
+    "name": "Velosipēds DRAG 29 HARDY 7.0 V6 17",
+    "brand": "DRAG",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 520.66,
+    "custPriceNoVat": 390.5,
+    "priceEur": 630,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-990007476_b28a718191.png",
+    "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Alivio 3x9 (27 ātr.)",
+    "brakes": "Shimano BR-MT200 hidrauliskās disku",
+    "sizesAvailable": [
+      "17\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 27,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-990011770"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01002235"
+      },
+      {
+        "label": "Rāmis",
+        "value": "DRAG Hardy Alloy 6061 Double Butted"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Alivio 3x9 (27 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano BR-MT200 hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BBEV16N01DY-V",
+    "sku": "BBEV16N01DY/V",
+    "rawName": "Velo Cruiser Lady 26 6ātr zaļ",
+    "name": "Velosipēds Cicli Adriatica Cruiser Lady 26 6ātr zaļš",
+    "brand": "Cicli Adriatica",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 285.12,
+    "custPriceNoVat": 213.84,
+    "priceEur": 345,
+    "inStockCount": 4,
+    "availRaw": "4",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:PILSĒTAS VELOSIPĒDI",
+    "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 6 ātrumi",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "26\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 6,
+      "color": "Zaļš"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BBEV16N01DY-V"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BBEV16N01DY/V"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Hi-Ten Tērauds"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 6 ātrumi"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zaļš"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BELEN035DY-G",
+    "sku": "BELEN035DY/G",
+    "rawName": "Velo. NewAge Lady pelēks",
+    "name": "Velosipēds Cicli Adriatica New Age Lady pelēks",
+    "brand": "Cicli Adriatica",
+    "category": "E-Velosipēdi",
+    "retPriceNoVat": 1471.07,
+    "custPriceNoVat": 1103.3,
+    "priceEur": 1780,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-BELEN035DY-G_8f2e67ae9c.jpg",
+    "frameMaterial": "Cicli Adriatica Alloy 6061 E-City",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Bafang / Shimano 7–8 ātrumi · Litija baterija",
+    "brakes": "Hidrauliskās disku bremzes",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 25,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 8,
+      "color": "Pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BELEN035DY-G"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BELEN035DY/G"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alloy 6061 E-City"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Bafang / Shimano 7–8 ātrumi · Litija baterija"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Hidrauliskās disku bremzes"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "25 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Cicli Adriatica New Age Lady — elegants Itālijā ražots elektrovelosipēds pilsētai un tūrismam ar ērtu zemu rāmi, dubļusargiem un bagāžnieku.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BELEN035DY-N",
+    "sku": "BELEN035DY/N",
+    "rawName": "Velo. NewAge Lady melns",
+    "name": "Velosipēds Cicli Adriatica New Age Lady melns",
+    "brand": "Cicli Adriatica",
+    "category": "E-Velosipēdi",
+    "retPriceNoVat": 1471.07,
+    "custPriceNoVat": 1103.3,
+    "priceEur": 1780,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-BELEN035DY-N_24eae50f50.jpg",
+    "frameMaterial": "Cicli Adriatica Alloy 6061 E-City",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Bafang / Shimano 7–8 ātrumi · Litija baterija",
+    "brakes": "Hidrauliskās disku bremzes",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 25,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 8,
+      "color": "Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BELEN035DY-N"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BELEN035DY/N"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alloy 6061 E-City"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Bafang / Shimano 7–8 ātrumi · Litija baterija"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Hidrauliskās disku bremzes"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "25 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Cicli Adriatica New Age Lady — elegants Itālijā ražots elektrovelosipēds pilsētai un tūrismam ar ērtu zemu rāmi, dubļusargiem un bagāžnieku.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BELEN078DY-G",
+    "sku": "BELEN078DY/G",
+    "rawName": "Velo. E-Retro 28 Lady pelēks",
+    "name": "Velosipēds Cicli Adriatica E-Retro 28 Lady pelēks",
+    "brand": "Cicli Adriatica",
+    "category": "E-Velosipēdi",
+    "retPriceNoVat": 1140.5,
+    "custPriceNoVat": 855.38,
+    "priceEur": 1380,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-BELEN078DY-G_5af1f390e4.jpg",
+    "frameMaterial": "Cicli Adriatica Alloy 6061 Vintage E-City",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Elektropiedziņa + Shimano Tourney 7 ātr.",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 25,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 7,
+      "color": "Pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BELEN078DY-G"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BELEN078DY/G"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alloy 6061 Vintage E-City"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Elektropiedziņa + Shimano Tourney 7 ātr."
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "25 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Cicli Adriatica E-Retrò 28\" Lady — klasiskā itāļu dizaina elektriskais pilsētas velosipēds ar pilnu aprīkojumu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BELEN078DY-V",
+    "sku": "BELEN078DY/V",
+    "rawName": "Velo. E-Retro 28 Lady zaļš",
+    "name": "Velosipēds Cicli Adriatica E-Retro 28 Lady zaļš",
+    "brand": "Cicli Adriatica",
+    "category": "E-Velosipēdi",
+    "retPriceNoVat": 1140.5,
+    "custPriceNoVat": 855.38,
+    "priceEur": 1380,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-BELEN078DY-V_bd111495af.jpg",
+    "frameMaterial": "Cicli Adriatica Alloy 6061 Vintage E-City",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Elektropiedziņa + Shimano Tourney 7 ātr.",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 25,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 7,
+      "color": "Zaļš"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BELEN078DY-V"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BELEN078DY/V"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alloy 6061 Vintage E-City"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Elektropiedziņa + Shimano Tourney 7 ātr."
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zaļš"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "25 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Cicli Adriatica E-Retrò 28\" Lady — klasiskā itāļu dizaina elektriskais pilsētas velosipēds ar pilnu aprīkojumu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BGIR21B020DY-N",
+    "sku": "BGIR21B020DY/N",
+    "rawName": "Velo Bimba 20 melns",
+    "name": "Velosipēds Cicli Adriatica Bimba 20 melns",
+    "brand": "Cicli Adriatica",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 194.21,
+    "custPriceNoVat": 145.66,
+    "priceEur": 235,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:BĒRNU VELOSIPĒDI",
+    "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Single Speed)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "20\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "20\"",
+      "wheelSizeCategory": "20\"",
+      "gears": 1,
+      "color": "Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BGIR21B020DY-N"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BGIR21B020DY/N"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Hi-Ten Tērauds"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "20\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BPAN18N01DY-ARO",
+    "sku": "BPAN18N01DY/ARO",
+    "rawName": "Velo Panda 26 6ātr. sarkans",
+    "name": "Velosipēds Cicli Adriatica Panda 26 6ātr. sarkans",
+    "brand": "Cicli Adriatica",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 289.25,
+    "custPriceNoVat": 216.94,
+    "priceEur": 350,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-BPAN18N01DY-ARO_74881439a7.jpg",
+    "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 6 ātrumi",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "26\""
+    ],
+    "specs": {
+      "weightKg": 18,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 6,
+      "color": "Sarkans"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BPAN18N01DY-ARO"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BPAN18N01DY/ARO"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Hi-Ten Tērauds"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 6 ātrumi"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Sarkans"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "18 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BPAN18N01DY-LO",
+    "sku": "BPAN18N01DY/LO",
+    "rawName": "Velo Panda Lady 26 violets",
+    "name": "Velosipēds Cicli Adriatica Panda Lady 26 violets",
+    "brand": "Cicli Adriatica",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 289.25,
+    "custPriceNoVat": 216.94,
+    "priceEur": 350,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-BPAN18N01DY-LO_a477a02d47.jpg",
+    "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 6 ātrumi",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "26\""
+    ],
+    "specs": {
+      "weightKg": 20,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 6,
+      "color": "Violets"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BPAN18N01DY-LO"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BPAN18N01DY/LO"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Hi-Ten Tērauds"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 6 ātrumi"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Violets"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "20 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BPAN18N01DY-NO",
+    "sku": "BPAN18N01DY/NO",
+    "rawName": "Velo Panda Lady 26 melns",
+    "name": "Velosipēds Cicli Adriatica Panda Lady 26 melns",
+    "brand": "Cicli Adriatica",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 289.25,
+    "custPriceNoVat": 216.94,
+    "priceEur": 350,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:PILSĒTAS VELOSIPĒDI",
+    "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 6 ātrumi",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "26\""
+    ],
+    "specs": {
+      "weightKg": 20,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 6,
+      "color": "Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BPAN18N01DY-NO"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BPAN18N01DY/NO"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Hi-Ten Tērauds"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 6 ātrumi"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "20 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BPAN21N01DY-N",
+    "sku": "BPAN21N01DY/N",
+    "rawName": "Velo CTB 24 MELNS",
+    "name": "Velosipēds Cicli Adriatica CTB 24 MELNS",
+    "brand": "Cicli Adriatica",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 247.11,
+    "custPriceNoVat": 185.33,
+    "priceEur": 299,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:BĒRNU VELOSIPĒDI",
+    "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Single Speed)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "24\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "24\"",
+      "wheelSizeCategory": "24\"",
+      "gears": 1,
+      "color": "Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BPAN21N01DY-N"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BPAN21N01DY/N"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Hi-Ten Tērauds"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "24\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BPUN19N01DY-BAV",
+    "sku": "BPUN19N01DY/BAV",
+    "rawName": "N25-Velo Panarea 28 zils",
+    "name": "Velosipēds Cicli Adriatica Panarea 28 zils",
+    "brand": "Cicli Adriatica",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 322.31,
+    "custPriceNoVat": 241.73,
+    "priceEur": 390,
+    "inStockCount": 2,
+    "availRaw": "2",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:PILSĒTAS VELOSIPĒDI",
+    "frameMaterial": "Cicli Adriatica Alumīnijs",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 6 ātrumi",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 6,
+      "color": "Zils"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BPUN19N01DY-BAV"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BPUN19N01DY/BAV"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alumīnijs"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 6 ātrumi"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zils"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BPUN19N01DY-VA",
+    "sku": "BPUN19N01DY/VA",
+    "rawName": "Velo Panarea 28 aqua zaļš",
+    "name": "Velosipēds Cicli Adriatica Panarea 28 aqua zaļš",
+    "brand": "Cicli Adriatica",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 322.31,
+    "custPriceNoVat": 241.73,
+    "priceEur": 390,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:PILSĒTAS VELOSIPĒDI",
+    "frameMaterial": "Cicli Adriatica Alumīnijs",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 6 ātrumi",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 20,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 6,
+      "color": "Aqua zaļš"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BPUN19N01DY-VA"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BPUN19N01DY/VA"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alumīnijs"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 6 ātrumi"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Aqua zaļš"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "20 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BROC18M024UY-NA",
+    "sku": "BROC18M024UY/NA",
+    "rawName": "Velo ROCK 24 melns/oran",
+    "name": "Velosipēds Cicli Adriatica ROCK 24 melns/oranžs",
+    "brand": "Cicli Adriatica",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 239.67,
+    "custPriceNoVat": 179.75,
+    "priceEur": 290,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-BROC18M024UY-NA_eb34673a6c.jpg",
+    "frameMaterial": "Cicli Adriatica Alloy / Steel MTB 24\"",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x6 (18 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "24\""
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "24\"",
+      "wheelSizeCategory": "24\"",
+      "gears": 18,
+      "color": "Melns / Oranžs"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BROC18M024UY-NA"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BROC18M024UY/NA"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alloy / Steel MTB 24\""
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x6 (18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "24\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns / Oranžs"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Cicli Adriatica Rock 24\" — pusaudžu MTB velosipēds ar 18 Shimano ātrumiem un priekšējo amortizatoru.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BROC18M024UY-NG",
+    "sku": "BROC18M024UY/NG",
+    "rawName": "Velo Rock 24 melns 18ātr.",
+    "name": "Velosipēds Cicli Adriatica Rock 24 melns 18ātr.",
+    "brand": "Cicli Adriatica",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 239.67,
+    "custPriceNoVat": 179.75,
+    "priceEur": 290,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-BROC18M024UY-NA_eb34673a6c.jpg",
+    "frameMaterial": "Cicli Adriatica Alloy / Steel MTB 24\"",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 3x6 (18 ātr.)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "24\""
+    ],
+    "specs": {
+      "weightKg": 12,
+      "wheelSize": "24\"",
+      "wheelSizeCategory": "24\"",
+      "gears": 18,
+      "color": "Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BROC18M024UY-NG"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BROC18M024UY/NG"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alloy / Steel MTB 24\""
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x6 (18 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "24\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "12 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Cicli Adriatica Rock 24\" — pusaudžu MTB velosipēds ar 18 Shimano ātrumiem un priekšējo amortizatoru.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BROC22M01UY-V",
+    "sku": "BROC22M01UY/V",
+    "rawName": "N25-Velo RC-K 29 18,5 zaļš",
+    "name": "Velosipēds Cicli Adriatica RC-K 29 18,5 zaļš",
+    "brand": "Cicli Adriatica",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 359.5,
+    "custPriceNoVat": 269.62,
+    "priceEur": 435,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:KALNU VELOSIPĒDI (MTB)",
+    "frameMaterial": "Cicli Adriatica Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Mehāniskās disku",
+    "groupset": "Shimano Tourney 3x7 (21 ātr.)",
+    "brakes": "Mehāniskās disku bremzes",
+    "sizesAvailable": [
+      "18.5\""
+    ],
+    "specs": {
+      "weightKg": 18,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 21,
+      "color": "Zaļš"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BROC22M01UY-V"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BROC22M01UY/V"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 3x7 (21 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Mehāniskās disku bremzes"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zaļš"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "18 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "Cicli Adriatica 29\" kalnu velosipēds ar Itālijā komplektētu alumīnija rāmi, amortizācijas dakšu un disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BSIT17N03DY-R",
+    "sku": "BSIT17N03DY/R",
+    "rawName": "Velo SITY 3 pink",
+    "name": "Velosipēds Cicli Adriatica SITY 3 pink",
+    "brand": "Cicli Adriatica",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 371.9,
+    "custPriceNoVat": 278.92,
+    "priceEur": 450,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:PILSĒTAS VELOSIPĒDI",
+    "frameMaterial": "Cicli Adriatica Alumīnijs",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Nexus 3 ātrumi rumbā",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 20,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 3,
+      "color": "Rozā"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BSIT17N03DY-R"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BSIT17N03DY/R"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alumīnijs"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Nexus 3 ātrumi rumbā"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Rozā"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "20 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BSIT18N010DY-P",
+    "sku": "BSIT18N010DY/P",
+    "rawName": "Velo Sity Retro 28 cream",
+    "name": "Velosipēds Cicli Adriatica Sity Retro 28 cream",
+    "brand": "Cicli Adriatica",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 363.63,
+    "custPriceNoVat": 272.72,
+    "priceEur": 440,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-BSIT18N010DY-P_4d76d99f09.jpg",
+    "frameMaterial": "Cicli Adriatica Alumīnijs",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Single Speed)",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 15,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 1,
+      "color": "Krēmkrāsas"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BSIT18N010DY-P"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BSIT18N010DY/P"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alumīnijs"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Krēmkrāsas"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "15 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BWEN21N01DY-AZ",
+    "sku": "BWEN21N01DY/AZ",
+    "rawName": "Velo WeekEnd 26 Lady zils",
+    "name": "Velosipēds Cicli Adriatica WeekEnd 26 Lady zils",
+    "brand": "Cicli Adriatica",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 238.84,
+    "custPriceNoVat": 179.13,
+    "priceEur": 289,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:PILSĒTAS VELOSIPĒDI",
+    "frameMaterial": "Cicli Adriatica Alumīnijs",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 6 ātrumi",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "26\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 6,
+      "color": "Zils"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BWEN21N01DY-AZ"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BWEN21N01DY/AZ"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alumīnijs"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 6 ātrumi"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zils"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BWEN21N01DY-P",
+    "sku": "BWEN21N01DY/P",
+    "rawName": "Velo WeekEnd 26 Lady bēšs",
+    "name": "Velosipēds Cicli Adriatica WeekEnd 26 Lady bēšs",
+    "brand": "Cicli Adriatica",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 238.84,
+    "custPriceNoVat": 179.13,
+    "priceEur": 289,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:PILSĒTAS VELOSIPĒDI",
+    "frameMaterial": "Cicli Adriatica Alumīnijs",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "Shimano Tourney 6 ātrumi",
+    "brakes": "Alumīnija V-brake",
+    "sizesAvailable": [
+      "26\""
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 6,
+      "color": "Bēšs"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BWEN21N01DY-P"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BWEN21N01DY/P"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alumīnijs"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Tourney 6 ātrumi"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Alumīnija V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Bēšs"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Sieviešu",
+    "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BWIN21M04UZ-NR",
+    "sku": "BWIN21M04UZ/NR",
+    "rawName": "N25-Velo WING RS 29 L 46cm. me",
+    "name": "Velosipēds Cicli Adriatica WING RS 29 L 46cm melns",
+    "brand": "Cicli Adriatica",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 404.96,
+    "custPriceNoVat": 303.72,
+    "priceEur": 490,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-BWIN21M04UZ-NR_5e728d5964.jpg",
+    "frameMaterial": "Cicli Adriatica Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Acera 3x8 (24 ātr.)",
+    "brakes": "Shimano hidrauliskās disku",
+    "sizesAvailable": [
+      "L (46 cm)"
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 24,
+      "color": "Melns"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BWIN21M04UZ-NR"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BWIN21M04UZ/NR"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Acera 3x8 (24 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Melns"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "Cicli Adriatica 29\" kalnu velosipēds ar Itālijā komplektētu alumīnija rāmi, amortizācijas dakšu un disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-BWIN21M04UZZ-GG",
+    "sku": "BWIN21M04UZZ/GG",
+    "rawName": "Velo WING RS 29 L 52cm. pel.",
+    "name": "Velosipēds Cicli Adriatica WING RS 29 L 52 cm pelēks",
+    "brand": "Cicli Adriatica",
+    "category": "KALNU VELOSIPĒDI (MTB)",
+    "retPriceNoVat": 404.96,
+    "custPriceNoVat": 303.72,
+    "priceEur": 490,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:KALNU VELOSIPĒDI (MTB)",
+    "frameMaterial": "Cicli Adriatica Alloy 6061 Hydroformed",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Priekšējais amortizators (Hardtail)",
+    "brakeType": "Hidrauliskās disku",
+    "groupset": "Shimano Altus / Acera 3x8 (24 ātr.)",
+    "brakes": "Shimano hidrauliskās disku",
+    "sizesAvailable": [
+      "L (52 cm)"
+    ],
+    "specs": {
+      "weightKg": 16,
+      "wheelSize": "29\"",
+      "wheelSizeCategory": "29\"",
+      "gears": 24,
+      "color": "Pelēks"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-BWIN21M04UZZ-GG"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "BWIN21M04UZZ/GG"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Cicli Adriatica Alloy 6061 Hydroformed"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Altus / Acera 3x8 (24 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano hidrauliskās disku"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "29\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Pelēks"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "16 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Vīriešu",
+    "descriptionText": "Cicli Adriatica 29\" kalnu velosipēds ar Itālijā komplektētu alumīnija rāmi, amortizācijas dakšu un disku bremzēm.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-KICK-O",
+    "sku": "01000950",
+    "rawName": "N24-Skrejritenis DRAG Kick ORA",
+    "name": "Skrejritenis DRAG Kick oranžs",
+    "brand": "DRAG",
+    "category": "BĒRNU VELOSIPĒDI",
+    "retPriceNoVat": 81.82,
+    "custPriceNoVat": 61.36,
+    "priceEur": 99,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "bikes/bap/01-KICK-O_fe7d7441fd.jpg",
+    "frameMaterial": "Viegls alumīnijs / Tērauds",
+    "frameMaterialShort": "Alumīnijs",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Balansa / Līdzsvara)",
+    "brakes": "Kāju bremzēšana (balansa)",
+    "sizesAvailable": [
+      "One Size (2–5 gadi)"
+    ],
+    "specs": {
+      "weightKg": 3,
+      "wheelSize": "12\" EVA / Pneimatiskie rati",
+      "wheelSizeCategory": "12\" / 16\"",
+      "gears": 1,
+      "color": "Oranžs"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-KICK-O"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "01000950"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Viegls alumīnijs / Tērauds"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Balansa / Līdzsvara)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Kāju bremzēšana (balansa)"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "12\" EVA / Pneimatiskie rati"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Oranžs"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "3 kg"
+      }
+    ],
+    "year": "2024",
+    "riderType": "Unisex",
+    "descriptionText": "DRAG līdzsvara velosipēds mazākajiem braucējiem (2–5 gadi) — palīdz viegli un droši apgūt līdzsvaru pirms pirmā pedāļu velosipēda.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-N26-45SH",
+    "sku": "N2645SH",
+    "rawName": "N25-Velosipeds ABENI 1-atr z",
+    "name": "Velosipēds ABENI 1-ātr. zils",
+    "brand": "Abeni",
+    "category": "PILSĒTAS VELOSIPĒDI",
+    "retPriceNoVat": 92.56,
+    "custPriceNoVat": 75.79,
+    "priceEur": 112,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:PILSĒTAS VELOSIPĒDI",
+    "frameMaterial": "Tērauds Hi-Ten",
+    "frameMaterialShort": "Tērauds (Hi-Ten / Cr-Mo)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "V-veida un kājas bremze",
+    "groupset": "1 ātrums (Single Speed)",
+    "brakes": "Kājas bremze + priekšējā V-brake",
+    "sizesAvailable": [
+      "26\""
+    ],
+    "specs": {
+      "weightKg": 8,
+      "wheelSize": "26\"",
+      "wheelSizeCategory": "26\"",
+      "gears": 1,
+      "color": "Zils"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-N26-45SH"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "N2645SH"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Tērauds Hi-Ten"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "1 ātrums (Single Speed)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Kājas bremze + priekšējā V-brake"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "26\""
+      },
+      {
+        "label": "Krāsa",
+        "value": "Zils"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "8 kg"
+      }
+    ],
+    "year": "2025",
+    "riderType": "Unisex",
+    "descriptionText": "Abeni klasiskais 1-ātruma velosipēds vienkāršiem ikdienas pārbraucieniem.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  },
+  {
+    "baoCode": "01-YMB07I571J",
+    "sku": "YMB07I571J",
+    "rawName": "N24-Velo.SEMPRE ULTEGRA 11SP C",
+    "name": "Velosipēds Bianchi Sempre Pro ULTEGRA 11SP Carbon",
+    "brand": "Bianchi",
+    "category": "ŠOSEJAS VELOSIPĒDI",
+    "retPriceNoVat": 2230.58,
+    "custPriceNoVat": 1537.19,
+    "priceEur": 2699,
+    "inStockCount": 1,
+    "availRaw": "1",
+    "availabilityStatus": "Piegāde 2–3 d.d.",
+    "image": "cat:ŠOSEJAS VELOSIPĒDI",
+    "frameMaterial": "Bianchi Sempre Pro Carbon Monocoque",
+    "frameMaterialShort": "Oglekļa šķiedra (Carbon)",
+    "suspension": "Cietā dakša (Rigid)",
+    "brakeType": "Šosejas / BMX bremzes",
+    "groupset": "Shimano Ultegra 2x11 (22 ātr.)",
+    "brakes": "Shimano Ultegra / Reparto Corse šosejas",
+    "sizesAvailable": [
+      "M / L (Universāls)"
+    ],
+    "specs": {
+      "weightKg": 13.5,
+      "wheelSize": "28\" / 700c",
+      "wheelSizeCategory": "28\" / 700c",
+      "gears": 22,
+      "color": "Standarta"
+    },
+    "specsList": [
+      {
+        "label": "BAO kods",
+        "value": "01-YMB07I571J"
+      },
+      {
+        "label": "Ražotāja artikuls",
+        "value": "YMB07I571J"
+      },
+      {
+        "label": "Rāmis",
+        "value": "Bianchi Sempre Pro Carbon Monocoque"
+      },
+      {
+        "label": "Pārnesumu sistēma",
+        "value": "Shimano Ultegra 2x11 (22 ātr.)"
+      },
+      {
+        "label": "Bremzes",
+        "value": "Shimano Ultegra / Reparto Corse šosejas"
+      },
+      {
+        "label": "Ratu izmērs",
+        "value": "28\" / 700c"
+      },
+      {
+        "label": "Krāsa",
+        "value": "Standarta"
+      },
+      {
+        "label": "Svars (iepakojumā)",
+        "value": "13.5 kg"
+      }
+    ],
+    "year": "2024",
+    "riderType": "Vīriešu",
+    "descriptionText": "Bianchi Sempre Pro Ultegra — sacīkšu līmeņa karbona šosejas velosipēds no leģendārā itāļu ražotāja Bianchi ar Shimano Ultegra 11-speed grupu.",
+    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+  }
+]

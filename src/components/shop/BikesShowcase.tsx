@@ -193,37 +193,37 @@ export const BikesShowcase: React.FC = () => {
     {
       id: 'KALNU VELOSIPĒDI (MTB)',
       title: 'Kalnu (MTB)',
-      subtitle: 'Raymon, Unibike, Tabou, Romet · 26"–29"',
+      subtitle: 'DRAG, Raymon, Unibike, Tabou, Romet · 26"–29"',
       fallbackImage: catMtbImg,
     },
     {
       id: 'GRAVEL VELOSIPĒDI',
       title: 'Gravel',
-      subtitle: 'Raymon Territ / Soreno, Tabou Gravo',
+      subtitle: 'DRAG Sterrato, Raymon Territ / Soreno, Tabou Gravo',
       fallbackImage: catGravelImg,
     },
     {
       id: 'HIBRĪDA UN TŪRISMA VELOSIPĒDI',
       title: 'Hibrīda un tūrisma',
-      subtitle: 'Unibike, Raymon, Tabou, Romet',
+      subtitle: 'DRAG Grand Canyon, Unibike, Raymon, Romet',
       fallbackImage: catCityImg,
     },
     {
       id: 'PILSĒTAS VELOSIPĒDI',
       title: 'Pilsētas',
-      subtitle: 'Tabou, Romet, Azimut · Komforts un grozi',
+      subtitle: 'Cicli Adriatica, DRAG, Tabou, Romet, Azimut',
       fallbackImage: catCityImg,
     },
     {
       id: 'E-Velosipēdi',
       title: 'E-Velosipēdi',
-      subtitle: 'Raymon Bosch, Ecobike, Tabou UP',
+      subtitle: 'Raymon Bosch, Cicli Adriatica, Ecobike, Tabou UP',
       fallbackImage: storeGravelImg,
     },
     {
       id: 'BĒRNU VELOSIPĒDI',
       title: 'Bērnu un līdzsvara',
-      subtitle: 'PUKY, Tabou, Karbon, S\'COOL, Royal Baby',
+      subtitle: 'DRAG Badger/Rush, PUKY, Tabou, Bellelli, S\'COOL',
       fallbackImage: catKidsImg,
     },
     {
@@ -235,13 +235,13 @@ export const BikesShowcase: React.FC = () => {
     {
       id: 'BMX VELOSIPĒDI',
       title: 'BMX',
-      subtitle: 'Tabou Gravity · 20" triku modeļi',
+      subtitle: 'DRAG Decade, Tabou Gravity · 20" triku modeļi',
       fallbackImage: heroWorkshopImg,
     },
     {
       id: 'ŠOSEJAS VELOSIPĒDI',
       title: 'Šosejas',
-      subtitle: 'Vieglie asfalta modeļi',
+      subtitle: 'Bianchi Sempre Pro, DRAG Storm · asfalta modeļi',
       fallbackImage: storeGravelImg,
     },
     {
@@ -614,7 +614,7 @@ export const BikesShowcase: React.FC = () => {
               Velosipēdu salons un katalogs ar garantiju
             </h2>
             <p className="text-stone-300 text-sm leading-relaxed">
-              Pieejamie Raymon, Unibike, Romet, Tabou, Ecobike, PUKY, S&apos;COOL un Karbon modeļi ar tiešo noliktavas uzskaiti. Izvēlies pasūtīt riteni oriģinālajā kastē vai uztici meistaram pilnu montāžu ar oficiālu garantiju par €35.
+              Pieejamie DRAG, Cicli Adriatica, Bianchi, Raymon, Unibike, Romet, Tabou, Ecobike, PUKY, S&apos;COOL un Karbon modeļi ar tiešo noliktavas uzskaiti. Izvēlies pasūtīt riteni oriģinālajā kastē vai uztici meistaram pilnu montāžu ar oficiālu garantiju par €35.
             </p>
           </div>
 
