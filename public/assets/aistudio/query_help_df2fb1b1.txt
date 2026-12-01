@@ -1,0 +1,33 @@
+------------ QUERY ------------------------------------------ 
+POST URL https://orders.bap.lv:8448/api/q
+
+custno - BAO customer number                      (required)
+apikey - API KEY provided by BAO                  (required)
+code - BAO product code                           (required)
+amount - desired required                         (optional)
+
+* limit of items per query - 100
+* limit of items per day - 10000
+
+
+------------ RESPONSE ----------------------------------------
+
+Status - "ok" or some error message
+code - BAO product code
+ret_price - retail price w/o VAT
+min_amount - minimum amount to order(e.g. in case of 10, ordered amount must be 10/20/..)
+stock
+  id - identifier of stock
+  avail - amount available
+  price - price for customer w/o VAT
+  date - date of arrival to BAO main stock
+
+* in case product code is not found, response has <notfound/> tag, e.g.:
+<item><code>NONONONO</code><notfound/></item>
+
+* in case of unauthorized or malformed query, response will not be XML, but some short string:
+  IF - incorrect format of query XML
+  NA - not authorized, contact BAO
+  NE - type of query not enabled, contact BAO
+  QL - query limit reached
+  . - missing custno/apikey or malformed XML

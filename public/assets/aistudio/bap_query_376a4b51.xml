@@ -1,0 +1,60 @@
+------------ sample QUERY --------------------------------------------------
+<?xml version="1.0" encoding="iso-8859-4"?>
+<XML_BAO_API>
+<auth>
+  <custno>xxxxx</custno>
+  <apikey>xxxxxxxxx</apikey>
+</auth>
+<qrows>
+  <item>
+  <code>114-F101-1</code>
+  <amount>1.00</amount>
+  </item>
+  <item>
+  <code>590-292</code>
+  <amount>1</amount>
+  </item>
+  <item>
+  <code>040-A10-16</code>
+  <amount>1</amount>
+  </item>
+  <item>
+  <code>NONONONO</code>
+  <amount>1</amount>
+  </item>
+</qrows>
+</XML_BAO_API>
+
+------------ sample RESPONSE ------------------------------------------------
+
+<?xml version="1.0"?>
+<XML_API_Response>
+<Status>ok</Status>
+<qrows>
+<item>
+<code>114-F101-1</code>
+<ret_price>2.75</ret_price>
+<min_amount>1</min_amount>
+<stock><id>ri</id><avail>66</avail><price>1.93</price><date>01/12/2019</date></stock>
+<stock><id>fi</id><avail>0</avail><price>1.93</price><date>01/12/2019</date></stock>
+<stock><id>ee</id><avail>0</avail><price>1.93</price><date>01/12/2019</date></stock>
+</item>
+<item>
+<code>590-292</code>
+<ret_price>14.08</ret_price>
+<min_amount>1</min_amount>
+<stock><id>ri</id><avail>5+</avail><price>9.86</price><date>01/12/2019</date></stock>
+<stock><id>fi</id><avail>5+</avail><price>10.85</price><date>01/12/2019</date></stock>
+<stock><id>ee</id><avail>0</avail><price>9.86</price><date>01/12/2019</date></stock>
+</item>
+<item>
+<code>040-A10-16</code>
+<ret_price>0.03</ret_price>
+<min_amount>50</min_amount>
+<stock><id>ri</id><avail>0</avail><price>0.02</price><date>01/12/2019</date></stock>
+<stock><id>fi</id><avail>550</avail><price>0.02</price><date>01/12/2019</date></stock>
+<stock><id>ee</id><avail>0</avail><price>0.02</price><date>01/12/2019</date></stock>
+</item>
+<item><code>NONONONO</code><notfound/></item>
+</qrows>
+</XML_API_Response>

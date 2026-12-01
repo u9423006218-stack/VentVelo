@@ -1,0 +1,70 @@
+name: Daily XML Catalog Sync
+
+on:
+  schedule:
+    # Runs every day at 04:00 UTC (06:00/07:00 Latvia time)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "catalog-sync"
+  cancel-in-progress: true
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync catalog from XML feed
+        env:
+          PARTNER_XML_URL: ${{ secrets.PARTNER_XML_URL }}
+        run: node scripts/sync-catalog.mjs
+
+      - name: Check for catalog changes
+        id: git_check
+        run: |
+          if [ -n "$(git status --porcelain src/data/partnerCatalog*.ts public/bikes)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit updated catalog
+        if: steps.git_check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/partnerCatalog*.ts public/bikes
+          git commit -m "chore: daily XML catalog price & stock sync ($(date -u +'%Y-%m-%d'))"
+          git push
+
+      - name: Install dependencies
+        if: steps.git_check.outputs.changed == 'true'
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+
+      - name: Build production app
+        if: steps.git_check.outputs.changed == 'true'
+        run: npm run build
+
+      - name: Upload GitHub Pages artifact
+        if: steps.git_check.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.git_check.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4
