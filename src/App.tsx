@@ -5,7 +5,6 @@ import { Footer } from './components/layout/Footer';
 import { ServiceCatalog } from './components/services/ServiceCatalog';
 import { ServiceBookingModal } from './components/services/ServiceBookingModal';
 import { BikesShowcase } from './components/shop/BikesShowcase';
-import { BikeRentalShowcase } from './components/rental/BikeRentalShowcase';
 import { MobileVanFleet } from './components/van/MobileVanFleet';
 import { CartDrawer } from './components/checkout/CartDrawer';
 import { PaymentGatewayModal } from './components/checkout/PaymentGatewayModal';
@@ -35,7 +34,6 @@ const MainContent: React.FC = () => {
       <main className="flex-1">
         {activeTab === 'services' && <ServiceCatalog />}
         {activeTab === 'bikes' && <BikesShowcase />}
-        {activeTab === 'rental' && <BikeRentalShowcase />}
         {activeTab === 'van_fleet' && <MobileVanFleet />}
       </main>
 

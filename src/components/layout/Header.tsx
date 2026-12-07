@@ -58,10 +58,6 @@ export const Header: React.FC = () => {
                   </span>
                   <span className="text-amber-500">•</span>
                   <span>
-                    <strong className="text-amber-300">Velosipēdu noma no €5</strong> (ķivere un slēdzene bez maksas)
-                  </span>
-                  <span className="text-amber-500">•</span>
-                  <span>
                     Meistars <strong className="text-amber-300">Raivis</strong>:{' '}
                     <a href="tel:+37127583888" className="hover:text-amber-300 underline">+371 27 583 888</a> ·{' '}
                     <a href="mailto:ventspilsvelo@gmail.com" className="hover:text-amber-300 underline">ventspilsvelo@gmail.com</a>
@@ -116,17 +112,6 @@ export const Header: React.FC = () => {
             }`}
           >
             Velosipēdi pārdošanā
-          </button>
-
-          <button
-            onClick={() => setActiveTab('rental')}
-            className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
-              activeTab === 'rental' 
-                ? 'text-stone-950 font-semibold border-b-2 border-stone-950' 
-                : 'hover:text-stone-950'
-            }`}
-          >
-            Velosipēdu noma
           </button>
 
           <button
@@ -209,12 +194,6 @@ export const Header: React.FC = () => {
               className={`text-left py-2 px-3 rounded-md transition-colors ${activeTab === 'bikes' ? 'bg-stone-100 font-semibold' : 'hover:bg-stone-50'}`}
             >
               Velosipēdi pārdošanā
-            </button>
-            <button
-              onClick={() => { setActiveTab('rental'); setMobileMenuOpen(false); }}
-              className={`text-left py-2 px-3 rounded-md transition-colors ${activeTab === 'rental' ? 'bg-stone-100 font-semibold' : 'hover:bg-stone-50'}`}
-            >
-              Velosipēdu noma
             </button>
             <button
               onClick={() => { setActiveTab('van_fleet'); setMobileMenuOpen(false); }}

@@ -158,8 +158,7 @@ export const SecurityModal: React.FC = () => {
                     <li className="flex items-start gap-1.5">
                       <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                       <span>
-                        <strong>Incredit nomaksa (6–36 mēn.):</strong> pieejama jaunu velosipēdu iegādei (neattiecas uz
-                        velosipēdu nomu) ar Smart-ID / eParaksts parakstīšanu.
+                        <strong>Incredit nomaksa (6–36 mēn.):</strong> pieejama jaunu velosipēdu iegādei ar Smart-ID / eParaksts parakstīšanu.
                       </span>
                     </li>
                   </ul>

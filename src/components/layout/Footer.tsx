@@ -135,14 +135,6 @@ export const Footer: React.FC = () => {
             </li>
             <li>
               <button 
-                onClick={() => setActiveTab('rental')}
-                className="hover:text-amber-400 transition-colors cursor-pointer"
-              >
-                Velosipēdu noma Ventspilī un Kurzemē
-              </button>
-            </li>
-            <li>
-              <button 
                 onClick={() => setIsSecurityModalOpen(true)}
                 className="hover:text-amber-400 transition-colors cursor-pointer flex items-center gap-1.5 text-stone-300"
               >
