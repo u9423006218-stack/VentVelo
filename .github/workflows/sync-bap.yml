@@ -31,18 +31,19 @@ jobs:
           node-version: '22'
 
       - name: Fetch nightly bap_2.txt from FTP/SFTP (if configured)
-        if: ${{ secrets.BAP_FTP_URL != '' }}
         env:
           BAP_FTP_URL: ${{ secrets.BAP_FTP_URL }}
           BAP_FTP_USER: ${{ secrets.BAP_FTP_USER }}
           BAP_FTP_PASS: ${{ secrets.BAP_FTP_PASS }}
         run: |
-          if [ -n "$BAP_FTP_USER" ]; then
-            curl -fsSL --user "$BAP_FTP_USER:$BAP_FTP_PASS" "$BAP_FTP_URL" -o /tmp/bap_2.txt
-          else
-            curl -fsSL "$BAP_FTP_URL" -o /tmp/bap_2.txt
+          if [ -n "$BAP_FTP_URL" ]; then
+            if [ -n "$BAP_FTP_USER" ]; then
+              curl -fsSL --user "$BAP_FTP_USER:$BAP_FTP_PASS" "$BAP_FTP_URL" -o /tmp/bap_2.txt
+            else
+              curl -fsSL "$BAP_FTP_URL" -o /tmp/bap_2.txt
+            fi
+            echo "BAP_FEED_FILE=/tmp/bap_2.txt" >> "$GITHUB_ENV"
           fi
-          echo "BAP_FEED_FILE=/tmp/bap_2.txt" >> "$GITHUB_ENV"
 
       - name: Sync B.A.P. prices, stock, and products
         env:
@@ -92,6 +93,11 @@ jobs:
         run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Build production app
+        env:
+          VITE_EMAIL_WEBHOOK_URL: ${{ vars.VITE_EMAIL_WEBHOOK_URL || secrets.VITE_EMAIL_WEBHOOK_URL }}
+          VITE_EMAILJS_SERVICE_ID: ${{ vars.VITE_EMAILJS_SERVICE_ID || secrets.VITE_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_ID: ${{ vars.VITE_EMAILJS_TEMPLATE_ID || secrets.VITE_EMAILJS_TEMPLATE_ID }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ vars.VITE_EMAILJS_PUBLIC_KEY || secrets.VITE_EMAILJS_PUBLIC_KEY }}
         run: npm run build
 
       - name: Upload GitHub Pages artifact
