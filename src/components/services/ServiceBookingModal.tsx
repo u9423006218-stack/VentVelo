@@ -2,18 +2,26 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SERVICE_PACKAGES, CUSTOM_REPAIR_ITEMS, VAN_PICKUP_ZONES, WORKSHOP_BRANCHES } from '../../data/mockData';
 import { VanRegion, ServicePackage, CustomRepairItem, MaintenanceJob } from '../../types';
-import { sendInvoiceEmails, InvoiceDispatchPayload, STORE_OFFICIAL_EMAIL } from '../../utils/invoiceEmail';
-import { 
-  X, 
-  Check, 
-  Truck, 
-  Wrench, 
-  MapPin, 
-  ShieldCheck, 
-  ArrowRight, 
+import {
+  downloadInvoicePdf,
+  sendInvoiceEmails,
+  submitViaStandardForm,
+  InvoiceDispatchPayload,
+  STORE_OFFICIAL_EMAIL,
+} from '../../utils/invoiceEmail';
+import {
+  X,
+  Check,
+  Truck,
+  MapPin,
+  ShieldCheck,
+  ArrowRight,
   ArrowLeft,
   Lock,
-  Clock
+  Clock,
+  Mail,
+  Download,
+  RefreshCw,
 } from 'lucide-react';
 
 export const ServiceBookingModal: React.FC = () => {
@@ -43,9 +51,9 @@ export const ServiceBookingModal: React.FC = () => {
     tomorrow.setDate(tomorrow.getDate() + 1);
     return tomorrow.toISOString().split('T')[0];
   });
-  const [vanTimeSlot, setVanTimeSlot] = useState('10:00 – 13:00');
+  const [vanTimeSlot, setVanTimeSlot] = useState('09:00 – 12:00');
   const [vanNotes, setVanNotes] = useState('');
-  const [workshopBranch, setWorkshopBranch] = useState<'Rindas iela 44'>('Rindas iela 44');
+  const [workshopBranch] = useState<'Rindas iela 44'>('Rindas iela 44');
 
   // Client and Bike Info
   const [customerName, setCustomerName] = useState('');
@@ -56,11 +64,31 @@ export const ServiceBookingModal: React.FC = () => {
   const [issueDescription, setIssueDescription] = useState('');
   const [paymentPreference, setPaymentPreference] = useState<'pay_online' | 'pay_on_pickup'>('pay_online');
 
+  // Validation & Confirmation state
+  const [stepError, setStepError] = useState<string | null>(null);
+  const [isConfirmed, setIsConfirmed] = useState(false);
+  const [confirmedJob, setConfirmedJob] = useState<MaintenanceJob | null>(null);
+  const [lastServiceInvoice, setLastServiceInvoice] = useState<InvoiceDispatchPayload | null>(null);
+  const [emailDispatchState, setEmailDispatchState] = useState<
+    'idle' | 'sending' | 'sent' | 'needs_activation' | 'error'
+  >('idle');
+
   useEffect(() => {
     if (preselectedServiceId) {
       setSelectedPackageId(preselectedServiceId);
     }
   }, [preselectedServiceId]);
+
+  useEffect(() => {
+    if (isBookingModalOpen) {
+      setStep(1);
+      setStepError(null);
+      setIsConfirmed(false);
+      setConfirmedJob(null);
+      setLastServiceInvoice(null);
+      setEmailDispatchState('idle');
+    }
+  }, [isBookingModalOpen]);
 
   if (!isBookingModalOpen) return null;
 
@@ -91,27 +119,84 @@ export const ServiceBookingModal: React.FC = () => {
     );
   };
 
+  const handleNextStep = () => {
+    setStepError(null);
+
+    if (step === 2 && deliveryType === 'van_pickup') {
+      if (!vanAddress.trim()) {
+        setStepError('Lūdzu, norādi savākšanas ielu, mājas numuru vai kempinga nosaukumu.');
+        return;
+      }
+      if (!vanCity.trim()) {
+        setStepError('Lūdzu, norādi pilsētu vai pagastu.');
+        return;
+      }
+    }
+
+    if (step === 3) {
+      if (!bikeBrandModel.trim()) {
+        setStepError('Lūdzu, norādi velosipēda vai e-skrejriteņa marku un modeli.');
+        return;
+      }
+      if (!customerName.trim()) {
+        setStepError('Lūdzu, ievadi savu vārdu un uzvārdu.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail.trim())) {
+        setStepError('Lūdzu, ievadi korektu e-pasta adresi, lai nosūtītu pieteikuma apstiprinājumu.');
+        return;
+      }
+      if (customerPhone.replace(/\D/g, '').length < 7) {
+        setStepError('Lūdzu, ievadi derīgu tālruņa numuru saziņai ar meistaru.');
+        return;
+      }
+    }
+
+    setStep((s) => Math.min(4, s + 1) as 1 | 2 | 3 | 4);
+  };
+
+  const dispatchBookingEmails = (payload: InvoiceDispatchPayload, code: string) => {
+    setEmailDispatchState('sending');
+    void sendInvoiceEmails(payload).then((res) => {
+      if (res.ok) {
+        setEmailDispatchState('sent');
+        showToast(
+          res.customerIncluded
+            ? `Pieteikums #${code} nosūtīts uz ${payload.customerEmail} un ${STORE_OFFICIAL_EMAIL}!`
+            : `Pieteikums #${code} nosūtīts uz ${STORE_OFFICIAL_EMAIL}!`
+        );
+      } else if (res.needsActivation) {
+        setEmailDispatchState('needs_activation');
+        showToast(`Nepieciešama FormSubmit apstiprināšana e-pastā ${STORE_OFFICIAL_EMAIL} (pārbaudi Spam).`);
+      } else {
+        setEmailDispatchState('error');
+        showToast(`Pieteikums #${code} izveidots! E-pastu var nosūtīt atkārtoti apstiprinājuma logā.`);
+      }
+    });
+  };
+
   const handleFinishBooking = () => {
+    setStepError(null);
     const randomCode = `VV-${Math.floor(1000 + Math.random() * 9000)}-LV`;
     const newJob: MaintenanceJob = {
       id: `job_${Date.now()}`,
       trackingCode: randomCode,
-      customerName,
-      customerPhone,
-      customerEmail,
-      bikeModel: bikeBrandModel || 'Velosipēds / E-skrejritenis',
-      bikeSerial: bikeSerial || undefined,
+      customerName: customerName.trim(),
+      customerPhone: customerPhone.trim(),
+      customerEmail: customerEmail.trim(),
+      bikeModel: bikeBrandModel.trim() || 'Velosipēds / E-skrejritenis',
+      bikeSerial: bikeSerial.trim() || undefined,
       servicePackage: currentPkg,
       customRepairs: customItems,
       deliveryType,
       pickupLocation: deliveryType === 'van_pickup' ? {
         region: vanRegion,
-        address: vanAddress,
-        city: vanCity,
+        address: vanAddress.trim(),
+        city: vanCity.trim(),
         postalCode: vanPostalCode,
         preferredDate: vanDate,
         preferredTimeSlot: vanTimeSlot,
-        notes: vanNotes,
+        notes: vanNotes.trim(),
         feeEur: vanFeeEur,
       } : undefined,
       workshopBranch: deliveryType === 'workshop_dropoff' ? workshopBranch : undefined,
@@ -120,21 +205,23 @@ export const ServiceBookingModal: React.FC = () => {
         {
           status: 'booked',
           timestamp: new Date().toISOString().replace('T', ' ').substring(0, 16),
-          note: deliveryType === 'van_pickup' 
+          note: deliveryType === 'van_pickup'
             ? `Busiņa izbraukums pieteikts reģionā ${vanRegion} (${vanDate} ${vanTimeSlot})`
             : `Klients pats atvedīs velosipēdu uz darbnīcu: ${workshopBranch}`,
         }
       ],
       totalPriceEur: grandTotalEur,
       paid: paymentPreference === 'pay_online',
-      paymentMethod: paymentPreference === 'pay_online' ? 'Tiešsaistes maksājumu vārteja' : 'Apmaksa pie busiņa / darbnīcas terminālī',
+      paymentMethod:
+        paymentPreference === 'pay_online'
+          ? 'Tiešsaistes maksājums (pārvirzīts uz maksājumu vārteju)'
+          : 'Apmaksa pie busiņa / darbnīcas terminālī',
       currencyUsed: currency,
       guaranteeExpiresAt: new Date(Date.now() + currentPkg.guaranteeMonths * 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
       mechanicName: 'Raivis (Galvenais meistars, VentVelo)',
       createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
     };
 
-    // Add job to store
     addJob(newJob);
 
     const serviceInvoicePayload: InvoiceDispatchPayload = {
@@ -145,7 +232,7 @@ export const ServiceBookingModal: React.FC = () => {
       customerPhone: customerPhone.trim(),
       address:
         deliveryType === 'van_pickup'
-          ? `${vanAddress.trim() || vanCity}, ${vanRegion}`
+          ? `${vanAddress.trim() || vanCity.trim()}, ${vanRegion}`
           : `Darbnīca: ${workshopBranch}, Ventspils`,
       deliveryLabel:
         deliveryType === 'van_pickup'
@@ -155,7 +242,7 @@ export const ServiceBookingModal: React.FC = () => {
       items: [
         {
           name: currentPkg.name,
-          details: `${bikeBrandModel || 'Velosipēds'} · ${currentPkg.guaranteeMonths} mēn. garantija`,
+          details: `${bikeBrandModel.trim() || 'Velosipēds'} · ${currentPkg.guaranteeMonths} mēn. garantija`,
           quantity: 1,
           unitPriceFormatted: formatPrice(currentPkg.priceEur),
           lineTotalFormatted: formatPrice(currentPkg.priceEur),
@@ -171,18 +258,21 @@ export const ServiceBookingModal: React.FC = () => {
       shippingFormatted: deliveryType === 'van_pickup' && vanFeeEur > 0 ? formatPrice(vanFeeEur) : 'Bezmaksas (€0)',
       totalFormatted: formatPrice(grandTotalEur),
       notes: [
-        bikeSerial ? `Rāmja Nr.: ${bikeSerial}` : '',
-        issueDescription ? `Defekti: ${issueDescription}` : '',
-        vanNotes ? `Piezīmes šoferim: ${vanNotes}` : '',
+        bikeBrandModel.trim() ? `Velosipēds: ${bikeBrandModel.trim()}` : '',
+        bikeSerial.trim() ? `Rāmja Nr.: ${bikeSerial.trim()}` : '',
+        issueDescription.trim() ? `Defekti: ${issueDescription.trim()}` : '',
+        vanNotes.trim() ? `Piezīmes šoferim: ${vanNotes.trim()}` : '',
       ]
         .filter(Boolean)
         .join(' | '),
       kind: 'service',
     };
 
-    setIsBookingModalOpen(false);
+    // Send confirmation emails for EVERY service booking (both customer & ventspilsvelo@gmail.com)
+    dispatchBookingEmails(serviceInvoicePayload, randomCode);
 
     if (paymentPreference === 'pay_online') {
+      setIsBookingModalOpen(false);
       openCheckout({
         type: 'service',
         data: newJob,
@@ -190,20 +280,17 @@ export const ServiceBookingModal: React.FC = () => {
         title: `Servisa pieteikums: ${currentPkg.name} (${randomCode})`,
       });
     } else {
-      void sendInvoiceEmails(serviceInvoicePayload).then((res) => {
-        if (res.ok) {
-          showToast(
-            res.customerIncluded
-              ? `Pieteikums #${randomCode} un rēķins nosūtīts uz ${customerEmail.trim()} un ${STORE_OFFICIAL_EMAIL}!`
-              : `Pieteikums #${randomCode} nosūtīts uz ${STORE_OFFICIAL_EMAIL}!`
-          );
-        } else if (res.needsActivation) {
-          showToast(`Pieteikums #${randomCode} izveidots! Apstiprini FormSubmit saiti e-pastā ${STORE_OFFICIAL_EMAIL} (pārbaudi arī Spam).`);
-        } else {
-          showToast(`Pieteikums #${randomCode} saglabāts! Meistars sazināsies pa tālruni.`);
-        }
-      });
+      setConfirmedJob(newJob);
+      setLastServiceInvoice(serviceInvoicePayload);
+      setIsConfirmed(true);
     }
+  };
+
+  const handleCloseModal = () => {
+    setIsBookingModalOpen(false);
+    setIsConfirmed(false);
+    setConfirmedJob(null);
+    setStepError(null);
   };
 
   return (
@@ -213,11 +300,17 @@ export const ServiceBookingModal: React.FC = () => {
         {/* Modal Header */}
         <div className="bg-stone-900 text-white px-6 py-4 flex items-center justify-between border-b border-stone-800 shrink-0">
           <div>
-            <h3 className="font-bold text-lg text-white font-heading">Pieteikt velosipēda servisu un busiņu</h3>
-            <p className="text-xs text-stone-400">Solis {step} no 4 · VentVelo darbnīca un Kurzemes izbraukuma loģistika</p>
+            <h3 className="font-bold text-lg text-white font-heading">
+              {isConfirmed ? 'Servisa pieteikums reģistrēts' : 'Pieteikt velosipēda servisu un busiņu'}
+            </h3>
+            <p className="text-xs text-stone-400">
+              {isConfirmed
+                ? 'VentVelo darbnīca · Apstiprinājums un e-pasta nosūtīšana'
+                : `Solis ${step} no 4 · VentVelo darbnīca un Kurzemes izbraukuma loģistika`}
+            </p>
           </div>
-          <button 
-            onClick={() => setIsBookingModalOpen(false)}
+          <button
+            onClick={handleCloseModal}
             className="p-1.5 text-stone-400 hover:text-white rounded-lg hover:bg-stone-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -226,6 +319,177 @@ export const ServiceBookingModal: React.FC = () => {
 
         {/* Wizard Step Content */}
         <div className="p-6 overflow-y-auto flex-1 space-y-6">
+          {stepError && !isConfirmed && (
+            <div className="bg-red-50 border border-red-200 text-red-800 text-xs font-medium px-4 py-3 rounded-xl">
+              {stepError}
+            </div>
+          )}
+
+          {isConfirmed && confirmedJob ? (
+            <div className="text-center space-y-5">
+              <div className="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
+                <Check className="w-7 h-7" />
+              </div>
+
+              <div className="space-y-1">
+                <h4 className="text-xl font-bold text-stone-950 font-heading">
+                  Paldies, {confirmedJob.customerName}! Serviss ir pieteikts!
+                </h4>
+                <p className="text-xs sm:text-sm text-stone-600">
+                  Jūsu servisa pieteikuma kods ir{' '}
+                  <strong className="font-mono text-stone-950">#{confirmedJob.trackingCode}</strong>.
+                </p>
+              </div>
+
+              {/* Dual Email Dispatch Status */}
+              <div
+                className={`rounded-xl p-4 text-left text-xs border flex items-start gap-2.5 ${
+                  emailDispatchState === 'sent'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                    : emailDispatchState === 'needs_activation' || emailDispatchState === 'error'
+                      ? 'bg-amber-50 border-amber-200 text-stone-800'
+                      : 'bg-stone-50 border-stone-200 text-stone-700'
+                }`}
+              >
+                <Mail className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
+                <div className="space-y-2 leading-relaxed flex-1">
+                  {emailDispatchState === 'sending' && (
+                    <p className="font-medium">
+                      Sūta servisa pieteikumu uz <strong>{confirmedJob.customerEmail}</strong> un{' '}
+                      <strong>{STORE_OFFICIAL_EMAIL}</strong>...
+                    </p>
+                  )}
+                  {emailDispatchState === 'sent' && (
+                    <p>
+                      <strong className="font-semibold">E-pasts nosūtīts automātiski!</strong> Pieteikuma kopija un tāme
+                      ir nosūtīta gan klientam uz <strong>{confirmedJob.customerEmail}</strong>, gan darbnīcai uz{' '}
+                      <strong>{STORE_OFFICIAL_EMAIL}</strong>.
+                    </p>
+                  )}
+                  {emailDispatchState === 'needs_activation' && (
+                    <>
+                      <p>
+                        <strong className="font-semibold">Nepieciešama vienreizēja FormSubmit aktivizācija!</strong> Uz{' '}
+                        <strong>{STORE_OFFICIAL_EMAIL}</strong> ir nosūtīta aktivizācijas vēstule ar pogu{' '}
+                        <em>Activate Form</em> (pārbaudi arī Gmail <strong>Spam / Mēstules</strong>). Pēc aktivizācijas
+                        visi pieteikumi nonāks abos e-pastos automātiski.
+                      </p>
+                      {lastServiceInvoice && (
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => submitViaStandardForm(lastServiceInvoice)}
+                            className="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold rounded-lg text-[11px] cursor-pointer"
+                          >
+                            Pieprasīt aktivizāciju / nosūtīt caur FormSubmit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => dispatchBookingEmails(lastServiceInvoice, confirmedJob.trackingCode)}
+                            className="px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 font-semibold rounded-lg text-[11px] cursor-pointer inline-flex items-center gap-1"
+                          >
+                            <RefreshCw className="w-3 h-3" />
+                            <span>Mēģināt vēlreiz</span>
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
+                  {emailDispatchState === 'error' && (
+                    <>
+                      <p>
+                        Pieteikums saglabāts! Pārlūks vai tīkls neļāva nosūtīt e-pastu fonā — vari to nosūtīt caur
+                        FormSubmit lapu vai mēģināt vēlreiz.
+                      </p>
+                      {lastServiceInvoice && (
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => submitViaStandardForm(lastServiceInvoice)}
+                            className="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-lg text-[11px] cursor-pointer"
+                          >
+                            Nosūtīt pieteikumu caur FormSubmit lapu
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => dispatchBookingEmails(lastServiceInvoice, confirmedJob.trackingCode)}
+                            className="px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 font-semibold rounded-lg text-[11px] cursor-pointer inline-flex items-center gap-1"
+                          >
+                            <RefreshCw className="w-3 h-3" />
+                            <span>Mēģināt vēlreiz</span>
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Summary Card */}
+              <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 text-xs space-y-2 text-left">
+                <div className="flex justify-between gap-4">
+                  <span className="text-stone-500">Apkope:</span>
+                  <span className="font-semibold text-stone-900 text-right">{confirmedJob.servicePackage.name}</span>
+                </div>
+                {confirmedJob.customRepairs.length > 0 && (
+                  <div className="flex justify-between gap-4">
+                    <span className="text-stone-500">Papildu darbi:</span>
+                    <span className="font-medium text-stone-800 text-right">
+                      {confirmedJob.customRepairs.map((c) => c.name).join(', ')}
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between gap-4">
+                  <span className="text-stone-500">Velosipēds:</span>
+                  <span className="font-medium text-stone-800 text-right">{confirmedJob.bikeModel}</span>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <span className="text-stone-500">Loģistika:</span>
+                  <span className="font-medium text-stone-800 text-right">
+                    {confirmedJob.deliveryType === 'van_pickup' && confirmedJob.pickupLocation
+                      ? `Servisa buss (${confirmedJob.pickupLocation.region}, ${confirmedJob.pickupLocation.preferredDate} ${confirmedJob.pickupLocation.preferredTimeSlot})`
+                      : `Nodošana darbnīcā (${confirmedJob.workshopBranch})`}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-4 pt-2 border-t border-stone-200">
+                  <span className="text-stone-700 font-semibold">Kopējā tāme:</span>
+                  <span className="font-mono font-bold text-stone-950 tabular-nums">
+                    {formatPrice(confirmedJob.totalPriceEur)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-1 flex flex-wrap justify-center gap-3">
+                {lastServiceInvoice && (
+                  <button
+                    type="button"
+                    onClick={() => void downloadInvoicePdf(lastServiceInvoice)}
+                    className="px-4 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-900 border border-stone-300 rounded-lg text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Lejupielādēt tāmi (.pdf)</span>
+                  </button>
+                )}
+                <a
+                  href="https://wa.me/37127583888"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold shadow-xs inline-flex items-center gap-1.5"
+                >
+                  <span>WhatsApp meistaram</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCloseModal}
+                  className="px-5 py-2.5 bg-stone-900 hover:bg-stone-800 text-white rounded-lg text-xs font-semibold cursor-pointer"
+                >
+                  Aizvērt
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
           
           {/* STEP 1: Select Package & Custom Options */}
           {step === 1 && (
@@ -685,45 +949,50 @@ export const ServiceBookingModal: React.FC = () => {
             </div>
           )}
 
+            </>
+          )}
         </div>
 
         {/* Modal Footer Controls */}
-        <div className="bg-stone-50 px-6 py-4 border-t border-stone-200 flex items-center justify-between shrink-0">
-          {step > 1 ? (
-            <button
-              type="button"
-              onClick={() => setStep((s) => (s - 1) as any)}
-              className="px-4 py-2 text-xs font-semibold text-stone-700 bg-white hover:bg-stone-100 border border-stone-300 rounded-lg flex items-center gap-1.5 cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Atpakaļ</span>
-            </button>
-          ) : (
-            <div />
-          )}
+        {!isConfirmed && (
+          <div className="bg-stone-50 px-6 py-4 border-t border-stone-200 flex items-center justify-between shrink-0">
+            {step > 1 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setStepError(null);
+                  setStep((s) => (s - 1) as 1 | 2 | 3 | 4);
+                }}
+                className="px-4 py-2 text-xs font-semibold text-stone-700 bg-white hover:bg-stone-100 border border-stone-300 rounded-lg flex items-center gap-1.5 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Atpakaļ</span>
+              </button>
+            ) : (
+              <div />
+            )}
 
-          {step < 4 ? (
-            <button
-              type="button"
-              onClick={() => {
-                setStep((s) => (s + 1) as any);
-              }}
-              className="px-5 py-2.5 text-xs font-semibold text-white bg-stone-900 hover:bg-stone-800 rounded-lg flex items-center gap-1.5 cursor-pointer shadow-sm"
-            >
-              <span>Turpināt</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleFinishBooking}
-              className="px-6 py-2.5 text-xs font-semibold text-stone-950 bg-amber-500 hover:bg-amber-400 rounded-lg flex items-center gap-2 cursor-pointer shadow-md font-heading"
-            >
-              <Check className="w-4 h-4" />
-              <span>Apstiprināt un pieteikt servisu</span>
-            </button>
-          )}
-        </div>
+            {step < 4 ? (
+              <button
+                type="button"
+                onClick={handleNextStep}
+                className="px-5 py-2.5 text-xs font-semibold text-white bg-stone-900 hover:bg-stone-800 rounded-lg flex items-center gap-1.5 cursor-pointer shadow-sm"
+              >
+                <span>Turpināt</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleFinishBooking}
+                className="px-6 py-2.5 text-xs font-semibold text-stone-950 bg-amber-500 hover:bg-amber-400 rounded-lg flex items-center gap-2 cursor-pointer shadow-md font-heading"
+              >
+                <Check className="w-4 h-4" />
+                <span>Apstiprināt un pieteikt servisu</span>
+              </button>
+            )}
+          </div>
+        )}
 
       </div>
     </div>

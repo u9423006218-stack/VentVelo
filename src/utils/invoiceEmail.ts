@@ -104,7 +104,7 @@ function buildPdfDocDefinition(payload: InvoiceDispatchPayload): TDocumentDefini
   }
 
   summaryRows.push([
-    { text: 'Piegāde:', fontSize: 10, color: '#57534e' },
+    { text: payload.kind === 'service' ? 'Loģistika / Izbraukums:' : 'Piegāde:', fontSize: 10, color: '#57534e' },
     { text: payload.shippingFormatted, fontSize: 10, bold: true, alignment: 'right', color: '#1c1917' },
   ]);
 
@@ -302,7 +302,8 @@ export async function generateInvoicePdfBlob(payload: InvoiceDispatchPayload): P
 export async function downloadInvoicePdf(payload: InvoiceDispatchPayload): Promise<void> {
   ensurePdfFonts();
   const docDef = buildPdfDocDefinition(payload);
-  await pdfMake.createPdf(docDef).download(`VentVelo-Rekins-${payload.orderNumber}.pdf`);
+  const filePrefix = payload.kind === 'service' ? 'VentVelo-Serviss' : 'VentVelo-Rekins';
+  await pdfMake.createPdf(docDef).download(`${filePrefix}-${payload.orderNumber}.pdf`);
 }
 
 export function buildInvoiceHtml(payload: InvoiceDispatchPayload): string {
@@ -347,7 +348,11 @@ export function buildInvoiceHtml(payload: InvoiceDispatchPayload): string {
 
       <div style="padding: 24px;">
         <p style="margin: 0 0 16px; font-size: 14px;">
-          Labdien, <strong>${safeName}</strong>! Paldies par pasūtījumu VentVelo. Zemāk pievienots Jūsu darījuma rēķins un kopsavilkums (kopija automātiski nosūtīta arī veikalam <strong>${STORE_OFFICIAL_EMAIL}</strong>).
+          Labdien, <strong>${safeName}</strong>! ${
+            payload.kind === 'service'
+              ? 'Paldies par servisa pieteikumu VentVelo.'
+              : 'Paldies par pasūtījumu VentVelo.'
+          } Zemāk pievienots Jūsu darījuma kopsavilkums (kopija automātiski nosūtīta arī veikalam <strong>${STORE_OFFICIAL_EMAIL}</strong>).
         </p>
 
         <div style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 8px; padding: 14px 16px; margin-bottom: 18px; font-size: 13px;">
@@ -420,11 +425,14 @@ function buildFormPayloadFields(payload: InvoiceDispatchPayload): {
     )
     .join('\n');
 
+  const isService = payload.kind === 'service';
   const fields: Record<string, string> = {
-    _subject: `VentVelo Rēķins #${payload.orderNumber} — ${payload.customerName} (${payload.totalFormatted})`,
+    _subject: isService
+      ? `VentVelo Servisa pieteikums #${payload.orderNumber} — ${payload.customerName} (${payload.totalFormatted})`
+      : `VentVelo Rēķins #${payload.orderNumber} — ${payload.customerName} (${payload.totalFormatted})`,
     _template: 'box',
     _captcha: 'false',
-    'Rēķina numurs': `#${payload.orderNumber}`,
+    [isService ? 'Servisa pieteikuma Nr.' : 'Rēķina numurs']: `#${payload.orderNumber}`,
     Datums: payload.createdAt,
     Klients: payload.customerName,
     'Klienta e-pasts': trimmedCustomerEmail || 'Nav norādīts',
@@ -432,8 +440,8 @@ function buildFormPayloadFields(payload: InvoiceDispatchPayload): {
     'Preces un pakalpojumi': itemsText,
     Starpsumma: payload.subtotalFormatted,
     ...(payload.discountFormatted ? { Atlaide: `-${payload.discountFormatted}` } : {}),
-    Piegāde: `${payload.deliveryLabel} (${payload.shippingFormatted})`,
-    'Piegādes adrese': payload.address,
+    [isService ? 'Nodošana / Loģistika' : 'Piegāde']: `${payload.deliveryLabel} (${payload.shippingFormatted})`,
+    [isService ? 'Savākšanas / Darbnīcas adrese' : 'Piegādes adrese']: payload.address,
     'Apmaksas veids': payload.paymentMethodLabel,
     'Kopā apmaksai (ar PVN)': payload.totalFormatted,
     ...(payload.notes ? { Piezīmes: payload.notes } : {}),
@@ -479,14 +487,38 @@ export async function sendInvoiceEmails(payload: InvoiceDispatchPayload): Promis
     pdfBlob = null;
   }
 
+  const sendJsonPayload = async () => {
+    return fetch(FORMSUBMIT_AJAX_URL, {
+      method: 'POST',
+      mode: 'cors',
+      referrerPolicy: 'origin-when-cross-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(fields),
+    });
+  };
+
+  const parseFormSubmitResponse = async (res: Response) => {
+    const data = await res.json().catch(() => null);
+    const isSuccess = data?.success === 'true' || data?.success === true;
+    const message = typeof data?.message === 'string' ? data.message : '';
+    const isActivationNeeded = /activat/i.test(message);
+    return { isSuccess, message, isActivationNeeded };
+  };
+
   try {
     let response: Response;
+    let parsed: { isSuccess: boolean; message: string; isActivationNeeded: boolean };
+
     if (pdfBlob) {
       const formData = new FormData();
       Object.entries(fields).forEach(([key, value]) => {
         formData.append(key, value);
       });
-      formData.append('attachment', pdfBlob, `VentVelo-Rekins-${payload.orderNumber}.pdf`);
+      const pdfPrefix = payload.kind === 'service' ? 'VentVelo-Serviss' : 'VentVelo-Rekins';
+      formData.append('attachment', pdfBlob, `${pdfPrefix}-${payload.orderNumber}.pdf`);
 
       response = await fetch(FORMSUBMIT_AJAX_URL, {
         method: 'POST',
@@ -498,42 +530,23 @@ export async function sendInvoiceEmails(payload: InvoiceDispatchPayload): Promis
         body: formData,
       });
 
-      if (!response.ok) {
-        response = await fetch(FORMSUBMIT_AJAX_URL, {
-          method: 'POST',
-          mode: 'cors',
-          referrerPolicy: 'origin-when-cross-origin',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify(fields),
-        });
+      parsed = await parseFormSubmitResponse(response);
+
+      if ((!response.ok || !parsed.isSuccess) && !parsed.isActivationNeeded) {
+        response = await sendJsonPayload();
+        parsed = await parseFormSubmitResponse(response);
       }
     } else {
-      response = await fetch(FORMSUBMIT_AJAX_URL, {
-        method: 'POST',
-        mode: 'cors',
-        referrerPolicy: 'origin-when-cross-origin',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(fields),
-      });
+      response = await sendJsonPayload();
+      parsed = await parseFormSubmitResponse(response);
     }
 
-    const result = await response.json().catch(() => null);
-    const success = result?.success === 'true' || result?.success === true;
-    const msg = typeof result?.message === 'string' ? result.message : '';
-    const needsActivation = /activat/i.test(msg);
-
-    if (!response.ok || !success) {
+    if (!response.ok || !parsed.isSuccess) {
       return {
         ok: false,
         customerIncluded: shouldCcCustomer,
-        needsActivation,
-        errorMessage: msg || `HTTP ${response.status}`,
+        needsActivation: parsed.isActivationNeeded,
+        errorMessage: parsed.message || `HTTP ${response.status}`,
       };
     }
 

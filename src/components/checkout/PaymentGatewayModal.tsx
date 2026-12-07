@@ -172,18 +172,25 @@ export const PaymentGatewayModal: React.FC = () => {
     if (checkoutPayload.type === 'service' && checkoutPayload.data) {
       const job = checkoutPayload.data;
       const parts = String(job.customerName || '').trim().split(/\s+/);
+      setCustomerType('private');
+      setCompanyName('');
+      setCompanyRegNo('');
       setFirstName(parts[0] || '');
       setLastName(parts.slice(1).join(' ') || '');
       setCustomerEmail(job.customerEmail || '');
       setCustomerPhone(job.customerPhone || '');
+      setTermsAccepted(false);
+      setNewsletterOptIn(false);
       setDeliveryOptionId('service_included');
       if (job.deliveryType === 'van_pickup' && job.pickupLocation) {
         setAddressMode('address');
         setStreetAddress(job.pickupLocation.address || '');
         setCity(job.pickupLocation.city || job.pickupLocation.region || '');
         setPostalCode(job.pickupLocation.postalCode || '');
+        setDeliveryNotes(job.pickupLocation.notes || '');
       } else {
         setAddressMode('store');
+        setDeliveryNotes('');
       }
     } else {
       setCustomerType('private');
@@ -283,17 +290,52 @@ export const PaymentGatewayModal: React.FC = () => {
                 details: `${checkoutPayload.data?.durationLabel || ''} · ${checkoutPayload.data?.startDate || ''}`,
               },
             ]
-          : [
-              {
-                id: 'service_preview',
-                type: 'service',
-                productId: checkoutPayload.data?.id || 'service',
-                name: checkoutPayload.title,
-                priceEur: subtotalEur,
-                quantity: 1,
-                details: checkoutPayload.data?.bikeModel || 'Velosipēda apkope',
-              },
-            ];
+          : checkoutPayload.data?.servicePackage
+            ? [
+                {
+                  id: 'service_pkg_preview',
+                  type: 'service',
+                  productId: checkoutPayload.data.servicePackage.id || 'service',
+                  name: checkoutPayload.data.servicePackage.name,
+                  priceEur: checkoutPayload.data.servicePackage.priceEur,
+                  quantity: 1,
+                  details: `${checkoutPayload.data.bikeModel || 'Velosipēda apkope'} · ${checkoutPayload.data.trackingCode || ''}`.trim(),
+                },
+                ...(Array.isArray(checkoutPayload.data.customRepairs)
+                  ? checkoutPayload.data.customRepairs.map((c: { id: string; name: string; priceEur: number }) => ({
+                      id: `service_custom_${c.id}`,
+                      type: 'service' as const,
+                      productId: c.id,
+                      name: c.name,
+                      priceEur: c.priceEur,
+                      quantity: 1,
+                    }))
+                  : []),
+                ...(checkoutPayload.data.deliveryType === 'van_pickup' &&
+                (checkoutPayload.data.pickupLocation?.feeEur || 0) > 0
+                  ? [
+                      {
+                        id: 'service_van_fee',
+                        type: 'service' as const,
+                        productId: 'van_fee',
+                        name: `Servisa busa izbraukums (${checkoutPayload.data.pickupLocation?.region || 'Kurzeme'})`,
+                        priceEur: checkoutPayload.data.pickupLocation.feeEur,
+                        quantity: 1,
+                      },
+                    ]
+                  : []),
+              ]
+            : [
+                {
+                  id: 'service_preview',
+                  type: 'service',
+                  productId: checkoutPayload.data?.id || 'service',
+                  name: checkoutPayload.title,
+                  priceEur: subtotalEur,
+                  quantity: 1,
+                  details: checkoutPayload.data?.bikeModel || 'Velosipēda apkope',
+                },
+              ];
 
   const handleApplyPromo = () => {
     const code = promoInput.trim().toUpperCase();
@@ -500,6 +542,18 @@ export const PaymentGatewayModal: React.FC = () => {
         shippingFormatted: shippingEur === 0 ? 'Bezmaksas (€0)' : formatPrice(shippingEur),
         totalFormatted: formatPrice(grandTotalEur),
         notes: [
+          checkoutPayload.type === 'service' && checkoutPayload.data?.trackingCode
+            ? `Servisa kods: ${checkoutPayload.data.trackingCode}`
+            : '',
+          checkoutPayload.type === 'service' && checkoutPayload.data?.bikeModel
+            ? `Velosipēds: ${checkoutPayload.data.bikeModel}`
+            : '',
+          checkoutPayload.type === 'service' && checkoutPayload.data?.bikeSerial
+            ? `Rāmja Nr.: ${checkoutPayload.data.bikeSerial}`
+            : '',
+          checkoutPayload.type === 'service' && checkoutPayload.data?.pickupLocation?.preferredDate
+            ? `Savākšana: ${checkoutPayload.data.pickupLocation.preferredDate} ${checkoutPayload.data.pickupLocation.preferredTimeSlot || ''}`.trim()
+            : '',
           deliveryNotes.trim() ? `Piegādes piezīme: ${deliveryNotes.trim()}` : '',
           companyRegNo.trim() ? `Uzņēmuma Reģ./PVN Nr.: ${companyRegNo.trim()}` : '',
         ]
