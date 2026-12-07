@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { CartItem, OrderRecord } from '../../types';
 import { BikeImage } from '../common/BikeImage';
 import {
+  buildMailtoHref,
   downloadInvoicePdf,
   InvoiceDispatchPayload,
   sendInvoiceEmails,
@@ -141,6 +142,7 @@ export const PaymentGatewayModal: React.FC = () => {
   const [emailDispatchState, setEmailDispatchState] = useState<
     'idle' | 'sending' | 'sent' | 'needs_activation' | 'error'
   >('idle');
+  const [emailProviderDown, setEmailProviderDown] = useState(false);
 
   // Reset form cleanly whenever modal opens with a payload
   useEffect(() => {
@@ -154,6 +156,7 @@ export const PaymentGatewayModal: React.FC = () => {
     setConfirmedOrder(null);
     setLastInvoicePayload(null);
     setEmailDispatchState('idle');
+    setEmailProviderDown(false);
     setPromoInput('');
     setAppliedPromo(null);
     setPromoMessage(null);
@@ -564,6 +567,7 @@ export const PaymentGatewayModal: React.FC = () => {
 
       setLastInvoicePayload(invoicePayload);
       setEmailDispatchState('sending');
+      setEmailProviderDown(false);
 
       void sendInvoiceEmails(invoicePayload).then((res) => {
         if (res.ok) {
@@ -578,6 +582,7 @@ export const PaymentGatewayModal: React.FC = () => {
           showToast(`Nepieciešama vienreizēja e-pasta aktivizācija adresē ${STORE_OFFICIAL_EMAIL}!`);
         } else {
           setEmailDispatchState('error');
+          setEmailProviderDown(Boolean(res.providerUnavailable));
         }
       });
 
@@ -720,17 +725,27 @@ export const PaymentGatewayModal: React.FC = () => {
                   {emailDispatchState === 'error' && (
                     <>
                       <p>
-                        Pasūtījums apstiprināts! Pārlūka satura bloķētājs vai lokālais priekšskatījums neļāva nosūtīt
-                        rēķinu fonā — vari to nosūtīt caur FormSubmit lapu vai lejupielādēt zemāk.
+                        {emailProviderDown
+                          ? `Pasūtījums apstiprināts! E-pasta sūtīšanas starpnieks (FormSubmit) šobrīd īslaicīgi neatbild — nosūti rēķinu uz ${STORE_OFFICIAL_EMAIL} ar savu e-pasta lietotni vai lejupielādē PDF zemāk.`
+                          : 'Pasūtījums apstiprināts! Neizdevās nosūtīt rēķinu fonā — nosūti to ar savu e-pasta lietotni vai lejupielādē PDF zemāk.'}
                       </p>
                       {lastInvoicePayload && (
-                        <button
-                          type="button"
-                          onClick={() => submitViaStandardForm(lastInvoicePayload)}
-                          className="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-lg text-[11px] cursor-pointer"
-                        >
-                          Nosūtīt rēķinu caur FormSubmit lapu
-                        </button>
+                        <div className="flex flex-wrap gap-2">
+                          <a
+                            href={buildMailtoHref(lastInvoicePayload)}
+                            className="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-lg text-[11px] inline-flex items-center gap-1"
+                          >
+                            <Mail className="w-3 h-3" />
+                            <span>Nosūtīt no savas e-pasta lietotnes</span>
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => submitViaStandardForm(lastInvoicePayload)}
+                            className="px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-medium rounded-lg text-[11px] cursor-pointer"
+                          >
+                            FormSubmit lapa
+                          </button>
+                        </div>
                       )}
                     </>
                   )}

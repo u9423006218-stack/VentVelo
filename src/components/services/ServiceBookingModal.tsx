@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { SERVICE_PACKAGES, CUSTOM_REPAIR_ITEMS, VAN_PICKUP_ZONES, WORKSHOP_BRANCHES } from '../../data/mockData';
 import { VanRegion, ServicePackage, CustomRepairItem, MaintenanceJob } from '../../types';
 import {
+  buildMailtoHref,
   downloadInvoicePdf,
   sendInvoiceEmails,
   submitViaStandardForm,
@@ -72,6 +73,7 @@ export const ServiceBookingModal: React.FC = () => {
   const [emailDispatchState, setEmailDispatchState] = useState<
     'idle' | 'sending' | 'sent' | 'needs_activation' | 'error'
   >('idle');
+  const [emailProviderDown, setEmailProviderDown] = useState(false);
 
   useEffect(() => {
     if (preselectedServiceId) {
@@ -87,6 +89,7 @@ export const ServiceBookingModal: React.FC = () => {
       setConfirmedJob(null);
       setLastServiceInvoice(null);
       setEmailDispatchState('idle');
+      setEmailProviderDown(false);
     }
   }, [isBookingModalOpen]);
 
@@ -157,6 +160,7 @@ export const ServiceBookingModal: React.FC = () => {
 
   const dispatchBookingEmails = (payload: InvoiceDispatchPayload, code: string) => {
     setEmailDispatchState('sending');
+    setEmailProviderDown(false);
     void sendInvoiceEmails(payload).then((res) => {
       if (res.ok) {
         setEmailDispatchState('sent');
@@ -170,6 +174,7 @@ export const ServiceBookingModal: React.FC = () => {
         showToast(`Nepieciešama FormSubmit apstiprināšana e-pastā ${STORE_OFFICIAL_EMAIL} (pārbaudi Spam).`);
       } else {
         setEmailDispatchState('error');
+        setEmailProviderDown(Boolean(res.providerUnavailable));
         showToast(`Pieteikums #${code} izveidots! E-pastu var nosūtīt atkārtoti apstiprinājuma logā.`);
       }
     });
@@ -398,18 +403,19 @@ export const ServiceBookingModal: React.FC = () => {
                   {emailDispatchState === 'error' && (
                     <>
                       <p>
-                        Pieteikums saglabāts! Pārlūks vai tīkls neļāva nosūtīt e-pastu fonā — vari to nosūtīt caur
-                        FormSubmit lapu vai mēģināt vēlreiz.
+                        {emailProviderDown
+                          ? `Pieteikums saglabāts! E-pasta sūtīšanas starpnieks (FormSubmit) šobrīd īslaicīgi neatbild — nosūti pieteikumu uz ${STORE_OFFICIAL_EMAIL} ar savu e-pasta lietotni vai mēģini vēlreiz.`
+                          : 'Pieteikums saglabāts! Neizdevās nosūtīt e-pastu fonā — nosūti to ar savu e-pasta lietotni vai mēģini vēlreiz.'}
                       </p>
                       {lastServiceInvoice && (
                         <div className="flex flex-wrap gap-2">
-                          <button
-                            type="button"
-                            onClick={() => submitViaStandardForm(lastServiceInvoice)}
-                            className="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-lg text-[11px] cursor-pointer"
+                          <a
+                            href={buildMailtoHref(lastServiceInvoice)}
+                            className="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-lg text-[11px] inline-flex items-center gap-1"
                           >
-                            Nosūtīt pieteikumu caur FormSubmit lapu
-                          </button>
+                            <Mail className="w-3 h-3" />
+                            <span>Nosūtīt no savas e-pasta lietotnes</span>
+                          </a>
                           <button
                             type="button"
                             onClick={() => dispatchBookingEmails(lastServiceInvoice, confirmedJob.trackingCode)}
@@ -417,6 +423,13 @@ export const ServiceBookingModal: React.FC = () => {
                           >
                             <RefreshCw className="w-3 h-3" />
                             <span>Mēģināt vēlreiz</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => submitViaStandardForm(lastServiceInvoice)}
+                            className="px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-medium rounded-lg text-[11px] cursor-pointer"
+                          >
+                            FormSubmit lapa
                           </button>
                         </div>
                       )}

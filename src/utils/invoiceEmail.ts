@@ -43,12 +43,19 @@ export interface InvoiceDispatchResult {
   ok: boolean;
   customerIncluded: boolean;
   needsActivation?: boolean;
+  providerUnavailable?: boolean;
   errorMessage?: string;
 }
 
 export const STORE_OFFICIAL_EMAIL = 'ventspilsvelo@gmail.com';
 const FORMSUBMIT_STANDARD_URL = `https://formsubmit.co/${STORE_OFFICIAL_EMAIL}`;
 const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${STORE_OFFICIAL_EMAIL}`;
+const EMAILJS_REST_URL = 'https://api.emailjs.com/api/v1.0/email/send';
+
+const EMAIL_WEBHOOK_URL = (import.meta.env.VITE_EMAIL_WEBHOOK_URL || '').trim();
+const EMAILJS_SERVICE_ID = (import.meta.env.VITE_EMAILJS_SERVICE_ID || '').trim();
+const EMAILJS_TEMPLATE_ID = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '').trim();
+const EMAILJS_PUBLIC_KEY = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '').trim();
 
 function escapeHtml(value: string): string {
   return value
@@ -477,6 +484,208 @@ export function submitViaStandardForm(payload: InvoiceDispatchPayload): void {
   document.body.removeChild(form);
 }
 
+export function buildMailtoHref(payload: InvoiceDispatchPayload): string {
+  const isService = payload.kind === 'service';
+  const trimmedCustomerEmail = payload.customerEmail.trim();
+  const hasValidCustomerEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedCustomerEmail);
+  const subject = isService
+    ? `VentVelo Servisa pieteikums #${payload.orderNumber} — ${payload.customerName} (${payload.totalFormatted})`
+    : `VentVelo Pasūtījums #${payload.orderNumber} — ${payload.customerName} (${payload.totalFormatted})`;
+
+  const itemsText = payload.items
+    .map(
+      (item, idx) =>
+        `${idx + 1}. ${item.name}${item.details ? ` (${item.details})` : ''} x${item.quantity} = ${item.lineTotalFormatted}`
+    )
+    .join('\n');
+
+  const bodyLines = [
+    isService ? `SERVISA PIETEIKUMS #${payload.orderNumber}` : `PASŪTĪJUMS #${payload.orderNumber}`,
+    `Datums: ${payload.createdAt}`,
+    `Klients: ${payload.customerName}`,
+    `E-pasts: ${trimmedCustomerEmail || 'Nav norādīts'}`,
+    `Tālrunis: ${payload.customerPhone || 'Nav norādīts'}`,
+    `Loģistika / Piegāde: ${payload.deliveryLabel} (${payload.shippingFormatted})`,
+    `Adrese: ${payload.address}`,
+    `Apmaksa: ${payload.paymentMethodLabel}`,
+    '',
+    'Pozīcijas:',
+    itemsText,
+    '',
+    `Kopā (ar PVN): ${payload.totalFormatted}`,
+    payload.notes ? `Piezīmes: ${payload.notes}` : '',
+  ]
+    .filter((line) => line !== undefined)
+    .join('\n');
+
+  const params = new URLSearchParams();
+  if (hasValidCustomerEmail && trimmedCustomerEmail.toLowerCase() !== STORE_OFFICIAL_EMAIL) {
+    params.set('cc', trimmedCustomerEmail);
+  }
+  params.set('subject', subject);
+  params.set('body', bodyLines.slice(0, 1750));
+
+  return `mailto:${STORE_OFFICIAL_EMAIL}?${params.toString().replace(/\+/g, '%20')}`;
+}
+
+async function blobToBase64(blob: Blob): Promise<string | null> {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === 'string') {
+        const commaIndex = reader.result.indexOf(',');
+        resolve(commaIndex >= 0 ? reader.result.slice(commaIndex + 1) : reader.result);
+      } else {
+        resolve(null);
+      }
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function sendViaWebhook(
+  payload: InvoiceDispatchPayload,
+  fields: Record<string, string>,
+  shouldCcCustomer: boolean,
+  pdfBlob: Blob | null
+): Promise<InvoiceDispatchResult> {
+  const isService = payload.kind === 'service';
+  const pdfBase64 = pdfBlob ? await blobToBase64(pdfBlob) : null;
+  const pdfPrefix = isService ? 'VentVelo-Serviss' : 'VentVelo-Rekins';
+
+  const body = {
+    storeEmail: STORE_OFFICIAL_EMAIL,
+    customerEmail: shouldCcCustomer ? payload.customerEmail.trim() : '',
+    subject: fields._subject,
+    htmlBody: buildInvoiceHtml(payload),
+    textBody: Object.entries(fields)
+      .filter(([k]) => !k.startsWith('_'))
+      .map(([k, v]) => `${k}: ${v}`)
+      .join('\n'),
+    pdfFilename: pdfBase64 ? `${pdfPrefix}-${payload.orderNumber}.pdf` : undefined,
+    pdfBase64: pdfBase64 || undefined,
+    orderNumber: payload.orderNumber,
+    kind: payload.kind || 'order',
+  };
+
+  try {
+    const response = await fetch(EMAIL_WEBHOOK_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8',
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+      return {
+        ok: false,
+        customerIncluded: shouldCcCustomer,
+        providerUnavailable: response.status >= 500,
+        errorMessage: `Webhook HTTP ${response.status}`,
+      };
+    }
+
+    const result = await response.json().catch(() => ({ ok: true }));
+    if (result && result.ok === false) {
+      return {
+        ok: false,
+        customerIncluded: shouldCcCustomer,
+        errorMessage: typeof result.error === 'string' ? result.error : 'Webhook kļūda',
+      };
+    }
+
+    return {
+      ok: true,
+      customerIncluded: shouldCcCustomer,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      customerIncluded: shouldCcCustomer,
+      providerUnavailable: true,
+      errorMessage: err instanceof Error ? err.message : 'Tīkla kļūda',
+    };
+  }
+}
+
+async function sendViaEmailJs(
+  payload: InvoiceDispatchPayload,
+  fields: Record<string, string>,
+  shouldCcCustomer: boolean
+): Promise<InvoiceDispatchResult> {
+  const trimmedCustomerEmail = payload.customerEmail.trim();
+  const baseParams = {
+    subject: fields._subject,
+    order_number: payload.orderNumber,
+    created_at: payload.createdAt,
+    customer_name: payload.customerName,
+    customer_email: trimmedCustomerEmail || 'Nav norādīts',
+    customer_phone: payload.customerPhone || 'Nav norādīts',
+    delivery: `${payload.deliveryLabel} (${payload.shippingFormatted})`,
+    address: payload.address,
+    payment_method: payload.paymentMethodLabel,
+    items_text: fields['Preces un pakalpojumi'],
+    total: payload.totalFormatted,
+    notes: payload.notes || '',
+    html_message: buildInvoiceHtml(payload),
+    reply_to: shouldCcCustomer ? trimmedCustomerEmail : STORE_OFFICIAL_EMAIL,
+  };
+
+  const sendOne = async (recipientEmail: string) => {
+    const response = await fetch(EMAILJS_REST_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        service_id: EMAILJS_SERVICE_ID,
+        template_id: EMAILJS_TEMPLATE_ID,
+        user_id: EMAILJS_PUBLIC_KEY,
+        template_params: {
+          ...baseParams,
+          to_email: recipientEmail,
+        },
+      }),
+    });
+    return response;
+  };
+
+  try {
+    const storeRes = await sendOne(STORE_OFFICIAL_EMAIL);
+    if (!storeRes.ok) {
+      return {
+        ok: false,
+        customerIncluded: shouldCcCustomer,
+        providerUnavailable: storeRes.status >= 500,
+        errorMessage: `EmailJS HTTP ${storeRes.status}`,
+      };
+    }
+
+    if (shouldCcCustomer) {
+      const custRes = await sendOne(trimmedCustomerEmail);
+      if (!custRes.ok) {
+        return {
+          ok: false,
+          customerIncluded: false,
+          errorMessage: `EmailJS klienta kopija HTTP ${custRes.status}`,
+        };
+      }
+    }
+
+    return {
+      ok: true,
+      customerIncluded: shouldCcCustomer,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      customerIncluded: shouldCcCustomer,
+      providerUnavailable: true,
+      errorMessage: err instanceof Error ? err.message : 'Tīkla kļūda',
+    };
+  }
+}
+
 export async function sendInvoiceEmails(payload: InvoiceDispatchPayload): Promise<InvoiceDispatchResult> {
   const { fields, shouldCcCustomer } = buildFormPayloadFields(payload);
 
@@ -485,6 +694,14 @@ export async function sendInvoiceEmails(payload: InvoiceDispatchPayload): Promis
     pdfBlob = await generateInvoicePdfBlob(payload);
   } catch {
     pdfBlob = null;
+  }
+
+  if (EMAIL_WEBHOOK_URL) {
+    return sendViaWebhook(payload, fields, shouldCcCustomer, pdfBlob);
+  }
+
+  if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY) {
+    return sendViaEmailJs(payload, fields, shouldCcCustomer);
   }
 
   const sendJsonPayload = async () => {
@@ -546,6 +763,7 @@ export async function sendInvoiceEmails(payload: InvoiceDispatchPayload): Promis
         ok: false,
         customerIncluded: shouldCcCustomer,
         needsActivation: parsed.isActivationNeeded,
+        providerUnavailable: response.status >= 500,
         errorMessage: parsed.message || `HTTP ${response.status}`,
       };
     }
@@ -558,6 +776,7 @@ export async function sendInvoiceEmails(payload: InvoiceDispatchPayload): Promis
     return {
       ok: false,
       customerIncluded: shouldCcCustomer,
+      providerUnavailable: true,
       errorMessage: err instanceof Error ? err.message : 'Tīkla kļūda',
     };
   }
