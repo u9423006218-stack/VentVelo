@@ -10,7 +10,6 @@ import {
   FileText,
   Building2,
   Check,
-  Database,
   EyeOff,
 } from 'lucide-react';
 
@@ -311,113 +310,281 @@ export const SecurityModal: React.FC = () => {
             </section>
           )}
 
-          {/* 4. Privātuma politika, datu apstrāde (GDPR) un maksājumu drošība */}
+          {/* 4. Privātuma politika (www.ventvelo.lv) */}
           {show('privacy') && (
             <section className="space-y-4 border border-stone-200 rounded-xl p-4 sm:p-5 bg-white">
-              <h4 className="font-bold text-sm text-stone-950 flex items-center gap-2 font-heading">
-                <FileText className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>4. Privātuma politika, datu apstrāde (GDPR) un maksājumu drošība</span>
-              </h4>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+                <h4 className="font-bold text-sm sm:text-base text-stone-950 flex items-center gap-2 font-heading">
+                  <FileText className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>4. Privātuma politika (www.ventvelo.lv)</span>
+                </h4>
+                <span className="text-[11px] font-medium text-stone-500">
+                  SIA &ldquo;RGS6&rdquo; · Reģ. Nr. 40103846622
+                </span>
+              </div>
 
-              {/* Mandatory MakeCommerce / Maksekeskus AS disclosure */}
-              <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5 text-stone-900 space-y-1.5">
-                <div className="font-bold text-stone-950 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
-                  <span>Maksājumu apstrāde un datu nodošana MakeCommerce</span>
-                </div>
-                <p className="text-stone-800 leading-relaxed">
-                  &ldquo;Maksājumu apstrādi nodrošina maksājumu platforma{' '}
-                  <a
-                    href="https://makecommerce.lv/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline font-semibold text-emerald-900 hover:text-emerald-700"
-                  >
-                    https://makecommerce.lv/
-                  </a>
-                  , tāpēc mūsu uzņēmums maksājumu izpildei nepieciešamos personas datus nodod platformas īpašniekam{' '}
-                  <strong>Maksekeskus AS</strong>.&rdquo;
+              {/* 1. Vispārīgie noteikumi */}
+              <div className="space-y-2 text-stone-700">
+                <h5 className="font-bold text-xs sm:text-sm text-stone-950 font-heading">
+                  1. Vispārīgie noteikumi
+                </h5>
+                <p>
+                  <strong>1.1.</strong> Šī Privātuma politika apraksta, kā{' '}
+                  <strong>
+                    SIA &ldquo;RGS6&rdquo;, reģ. Nr. 40103846622, juridiskā adrese: &ldquo;Olīva&rdquo;, Usmas
+                    pagasts, Ventspils novads, LV-3619, Latvija
+                  </strong>{' '}
+                  (turpmāk saukts arī &ndash; &ldquo;Datu pārzinis&rdquo;) iegūst, apstrādā un glabā personas datus, ko{' '}
+                  <strong>VentVelo interneta veikals (www.ventvelo.lv)</strong> iegūst no saviem klientiem un
+                  personām, kas apmeklē interneta mājaslapu (turpmāk saukti &ndash; &ldquo;Datu subjekts&rdquo; vai
+                  &ldquo;Jūs&rdquo;).
+                </p>
+                <p>
+                  <strong>1.2.</strong> Personas dati ir jebkura informācija attiecībā uz identificētu vai
+                  identificējamu fizisku personu, t. i., Datu subjektu. Apstrāde ir jebkura ar personas datiem saistīta
+                  darbība, piemēram, iegūšana, ierakstīšana, pārveidošana, izmantošana, skatīšana, dzēšana vai
+                  iznīcināšana.
+                </p>
+                <p>
+                  <strong>1.3.</strong> Datu pārzinis ievēro likumdošanā paredzētos datu apstrādes principus un spēj
+                  apstiprināt, ka personas dati tiek apstrādāti saskaņā ar spēkā esošo likumdošanu.
                 </p>
               </div>
 
-              <div className="space-y-2 text-stone-600">
+              {/* 2. Personas datu iegūšana, apstrāde un glabāšana */}
+              <div className="space-y-2 text-stone-700 pt-2 border-t border-stone-100">
+                <h5 className="font-bold text-xs sm:text-sm text-stone-950 font-heading">
+                  2. Personas datu iegūšana, apstrāde un glabāšana
+                </h5>
                 <p>
-                  <strong className="text-stone-900">Datu pārzinis:</strong> SIA &ldquo;RGS6&rdquo;, vienotās
-                  reģistrācijas Nr. <span className="font-mono">40103846622</span>, juridiskā adrese: &ldquo;Olīva&rdquo;,
-                  Usmas pag., Ventspils nov., LV-3619, Latvija; kontaktinformācija:{' '}
-                  <a href="mailto:ventspilsvelo@gmail.com" className="underline font-semibold text-stone-900">
+                  <strong>2.1.</strong> Personu identificējošu informāciju Datu pārzinis iegūst, apstrādā un glabā,
+                  galvenokārt izmantojot internetveikala vietni{' '}
+                  <span className="font-medium text-stone-900">www.ventvelo.lv</span> un e-pastu (
+                  <a href="mailto:ventspilsvelo@gmail.com" className="underline font-medium text-stone-900">
                     ventspilsvelo@gmail.com
                   </a>
-                  , tālr. <span className="font-mono">+371 27 583 888</span>.
+                  ), kā arī klātienē veikalā-darbnīcā Rindas ielā 44, Ventspilī, noformējot servisa pieņemšanas
+                  pieteikumus, pirkuma vai nomaksas dokumentus un veicot saziņu pa tālruni vai WhatsApp.
+                </p>
+                <p>
+                  <strong>2.2.</strong> Apmeklējot un izmantojot internetveikalā sniegtos pakalpojumus, Jūs piekrītat, ka
+                  jebkura sniegtā informācija tiek izmantota un pārvaldīta atbilstoši Privātuma politikā noteiktajiem
+                  mērķiem.
+                </p>
+                <p>
+                  <strong>2.3.</strong> Datu subjekts ir atbildīgs par to, lai iesniegtie personas dati būtu pareizi,
+                  precīzi un pilnīgi. Apzināta nepatiesas informācijas sniegšana tiek uzskatīta par mūsu Privātuma
+                  politikas pārkāpumu. Datu subjektam ir pienākums nekavējoties paziņot Datu pārzinim par jebkurām
+                  izmaiņām iesniegtajos personas datos.
+                </p>
+                <p>
+                  <strong>2.4.</strong> Datu pārzinis nav atbildīgs par zaudējumiem, kas nodarīti Datu subjektam vai
+                  trešajām personām, ja tie radušies nepatiesi iesniegtu personas datu dēļ.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="border border-stone-200 rounded-xl p-3.5 space-y-1.5 bg-stone-50/60">
-                  <div className="font-bold text-stone-900 flex items-center gap-2">
-                    <Database className="w-4 h-4 text-amber-500 shrink-0" />
-                    <span>Kādi dati tiek vākti un kādam mērķim</span>
-                  </div>
-                  <p className="text-stone-600">
-                    Apstrādājam tikai pasūtījuma un servisa izpildei nepieciešamos personas datus: vārds, uzvārds,
-                    tālruņa numurs, e-pasta adrese, piegādes adrese, pirkumu/servisa vēsture un rēķina rekvizīti.
-                    Mērķis: pirkuma un servisa līguma izpilde, piegādes nodrošināšana, garantijas saistības un klientu
-                    atbalsts.
+              {/* 3. Klientu personas datu apstrāde */}
+              <div className="space-y-2.5 text-stone-700 pt-2 border-t border-stone-100">
+                <h5 className="font-bold text-xs sm:text-sm text-stone-950 font-heading">
+                  3. Klientu personas datu apstrāde
+                </h5>
+                <p>
+                  <strong>3.1.</strong> Datu pārzinis var apstrādāt šādus personas datus:
+                </p>
+                <ul className="pl-4 space-y-1 text-stone-600">
+                  <li>
+                    <strong>3.1.1.</strong> Vārds, uzvārds (un juridiskām personām &ndash; uzņēmuma nosaukums,
+                    reģistrācijas/PVN numurs);
+                  </li>
+                  <li>
+                    <strong>3.1.2.</strong> Kontaktinformācija (e-pasta adrese un tālruņa numurs);
+                  </li>
+                  <li>
+                    <strong>3.1.3.</strong> Darījuma un piegādes dati (iegādātās preces vai servisa pakalpojumi,
+                    piegādes/savākšanas adrese, vēlamais savākšanas laiks, velosipēda marka/modelis un rāmja numurs,
+                    cena, maksājuma veids u.tml.);
+                  </li>
+                  <li>
+                    <strong>3.1.4.</strong> Jebkura cita informācija, kura iesniegta mums vietnes piedāvāto
+                    pakalpojumu un preču iegādes laikā vai sazinoties ar mums (t.sk. piezīmes servisa busa šoferim vai
+                    piekrišana jaunumu saņemšanai).
+                  </li>
+                </ul>
+
+                <p>
+                  <strong>3.2.</strong> Papildus iepriekšminētajam, Datu pārzinim ir tiesības pārbaudīt iesniegto datu
+                  precizitāti, izmantojot publiski pieejamos reģistrus.
+                </p>
+
+                <p>
+                  <strong>3.3.</strong> Personas datu apstrādes juridiskais pamats ir Vispārīgās datu aizsardzības
+                  regulas 6. panta 1. punkta a), b), c) un f) apakšpunkts:
+                </p>
+                <ul className="pl-4 space-y-1 text-stone-600">
+                  <li>
+                    <strong>a)</strong> datu subjekts ir devis piekrišanu savu personas datu apstrādei vienam vai
+                    vairākiem konkrētiem nolūkiem;
+                  </li>
+                  <li>
+                    <strong>b)</strong> apstrāde ir vajadzīga līguma, kura līgumslēdzēja puse ir datu subjekts, izpildei
+                    vai pasākumu veikšanai pēc datu subjekta pieprasījuma pirms līguma noslēgšanas;
+                  </li>
+                  <li>
+                    <strong>c)</strong> apstrāde ir vajadzīga, lai izpildītu uz pārzini attiecināmu juridisku pienākumu;
+                  </li>
+                  <li>
+                    <strong>f)</strong> apstrāde ir vajadzīga pārziņa vai trešās personas leģitīmo interešu ievērošanai,
+                    izņemot, ja datu subjekta intereses vai pamattiesības un pamatbrīvības, kurām nepieciešama personas
+                    datu aizsardzība, ir svarīgākas par šādām interesēm, jo īpaši, ja datu subjekts ir bērns.
+                  </li>
+                </ul>
+
+                <p>
+                  <strong>3.4.</strong> Datu pārzinis glabā un apstrādā Datu subjekta personas datus, kamēr pastāv
+                  vismaz viens no zemāk norādītajiem kritērijiem:
+                </p>
+                <ul className="pl-4 space-y-1 text-stone-600">
+                  <li>
+                    <strong>3.4.1.</strong> Personas dati nepieciešami tiem nolūkiem, kam tie saņemti;
+                  </li>
+                  <li>
+                    <strong>3.4.2.</strong> Kamēr ārējos normatīvajos aktos noteiktajā kārtībā Datu pārzinis un/vai
+                    Datu subjekts var realizēt savas leģitīmās intereses, kā piemēram, iesniegt iebildumus vai celt vai
+                    vest prasību tiesā;
+                  </li>
+                  <li>
+                    <strong>3.4.3.</strong> Kamēr pastāv juridisks pienākums datus glabāt, kā piemēram, saskaņā ar
+                    Grāmatvedības likumu (5 gadus);
+                  </li>
+                  <li>
+                    <strong>3.4.4.</strong> Kamēr ir spēkā Datu subjekta piekrišana attiecīgajai personas datu
+                    apstrādei, ja nepastāv cits personas datu apstrādes likumīgs pamats.
+                  </li>
+                </ul>
+                <p className="text-stone-600">
+                  Izbeidzoties šajā punktā minētajiem apstākļiem, izbeidzas arī Datu subjekta personas datu glabāšanas
+                  termiņš un visi attiecīgie personas dati tiek neatgriezeniski izdzēsti no datoru sistēmām un
+                  elektroniskajiem un/vai papīra dokumentiem, kas saturējuši attiecīgos personas datus vai arī šie
+                  dokumenti tiek anonimizēti.
+                </p>
+
+                <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5 text-stone-800 space-y-2">
+                  <p>
+                    <strong>3.5.</strong> Lai pildītu savas saistības pret Jums, Datu pārzinim ir tiesības nodot Jūsu
+                    personas datus sadarbības partneriem, datu apstrādātājiem, kas veic nepieciešamo datu apstrādi mūsu
+                    uzdevumā, piemēram, grāmatvežiem, kurjerdienestiem, Incredit nomaksas pakalpojumu sniedzējam (ja
+                    izvēlaties pirkumu nomaksā) u.c. Datu apstrādātājs ir personas datu pārzinis.{' '}
+                    <strong className="text-stone-950">
+                      Maksājumu apstrādi nodrošina maksājumu platforma{' '}
+                      <a
+                        href="https://makecommerce.lv/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline text-emerald-900 hover:text-emerald-700"
+                      >
+                        https://makecommerce.lv/
+                      </a>
+                      , tāpēc mūsu uzņēmums maksājumu izpildei nepieciešamos personas datus nodod platformas īpašniekam
+                      Maksekeskus AS.
+                    </strong>
+                  </p>
+                  <p className="text-stone-700">
+                    Pēc pieprasījuma mēs varam nodot Jūsu personas datus valsts un tiesībsargājošajām iestādēm, lai
+                    nepieciešamības gadījumā aizstāvētu savas juridiskās intereses, sastādot, iesniedzot un aizstāvot
+                    juridiskas prasības.
                   </p>
                 </div>
 
-                <div className="border border-stone-200 rounded-xl p-3.5 space-y-1.5 bg-stone-50/60">
-                  <div className="font-bold text-stone-900 flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-amber-500 shrink-0" />
-                    <span>Tiesiskais pamats un glabāšanas termiņš</span>
-                  </div>
-                  <p className="text-stone-600">
-                    Datu apstrādes tiesiskais pamats ir GDPR 6. panta 1.a (piekrišana), 1.b (līguma izpilde), 1.c
-                    (juridiskais pienākums — likums &ldquo;Par grāmatvedību&rdquo;) un 1.f (leģitīmās intereses).
-                    Grāmatvedības rēķini tiek glabāti 5 gadus; pārējie dati līdz mērķa sasniegšanai vai piekrišanas
-                    atsaukšanai.
-                  </p>
-                </div>
+                <p>
+                  <strong>3.6.</strong> Apstrādājot un glabājot personas datus, Datu pārzinis īsteno organizatoriskos un
+                  tehniskos pasākumus, lai nodrošinātu personas datu aizsardzību pret nejaušu vai nelikumīgu
+                  iznīcināšanu, mainīšanu, izpaušanu un jebkādu citu nelikumīgu apstrādi.
+                </p>
 
-                <div className="border border-stone-200 rounded-xl p-3.5 space-y-1.5 bg-stone-50/60">
-                  <div className="font-bold text-stone-900 flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-amber-500 shrink-0" />
-                    <span>Maksājumu drošība (256-bitu SSL / TLS)</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div className="border border-stone-200 rounded-xl p-3 space-y-1 bg-stone-50/60">
+                    <div className="font-bold text-stone-900 flex items-center gap-1.5">
+                      <Lock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                      <span>256-bitu TLS / SSL šifrēšana</span>
+                    </div>
+                    <p className="text-stone-600">
+                      Datu apmaiņa starp pārlūku, veikalu un MakeCommerce maksājumu platformu ir šifrēta ar HTTPS / TLS
+                      1.3.
+                    </p>
                   </div>
-                  <p className="text-stone-600">
-                    Visa datu apmaiņa starp pircēja pārlūku, veikalu un MakeCommerce maksājumu platformu notiek caur
-                    šifrētu HTTPS / TLS 1.3 savienojumu.
-                  </p>
-                </div>
-
-                <div className="border border-stone-200 rounded-xl p-3.5 space-y-1.5 bg-stone-50/60">
-                  <div className="font-bold text-stone-900 flex items-center gap-2">
-                    <EyeOff className="w-4 h-4 text-amber-500 shrink-0" />
-                    <span>Karšu datu neaizturēšana un sīkdatnes</span>
+                  <div className="border border-stone-200 rounded-xl p-3 space-y-1 bg-stone-50/60">
+                    <div className="font-bold text-stone-900 flex items-center gap-1.5">
+                      <EyeOff className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                      <span>Karšu dati un sīkdatnes</span>
+                    </div>
+                    <p className="text-stone-600">
+                      SIA &ldquo;RGS6&rdquo; neuzglabā karšu numurus vai CVC kodus. Vietne izmanto tikai tehniski
+                      nepieciešamās sīkdatnes groza un valūtas darbībai.
+                    </p>
                   </div>
-                  <p className="text-stone-600">
-                    SIA &ldquo;RGS6&rdquo; neuzglabā maksājumu karšu numurus, derīguma termiņus vai CVC kodus. Vietnē
-                    tiek izmantotas tikai tehniski nepieciešamās sīkdatnes un pārlūka glabāšana groza un valūtas
-                    saglabāšanai.
-                  </p>
                 </div>
               </div>
 
-              <div className="bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-1.5 text-stone-600">
-                <div className="font-bold text-stone-900 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>Datu nodošana trešajām pusēm un Jūsu tiesības</span>
-                </div>
+              {/* 4. Datu subjekta tiesības */}
+              <div className="space-y-2 text-stone-700 pt-2 border-t border-stone-100">
+                <h5 className="font-bold text-xs sm:text-sm text-stone-950 font-heading">
+                  4. Datu subjekta tiesības
+                </h5>
                 <p>
-                  Personas dati tiek nodoti tikai uzticamiem partneriem pakalpojuma izpildei: maksājumu platformai{' '}
-                  <strong>MakeCommerce (Maksekeskus AS)</strong>, nomaksas partnerim <strong>Incredit</strong> (tikai
-                  ja klients izvēlas nomaksu) un likumā noteiktajām valsts iestādēm. Jums ir tiesības piekļūt saviem
-                  datiem, pieprasīt to labošanu, dzēšanu, apstrādes ierobežošanu, datu pārnesamību vai atsaukt
-                  piekrišanu, rakstot uz{' '}
+                  <strong>4.1.</strong> Saskaņā ar Vispārīgo datu aizsardzības regulu un Latvijas Republikas tiesību
+                  aktiem Jums ir tiesības:
+                </p>
+                <ul className="pl-4 space-y-1 text-stone-600">
+                  <li>
+                    <strong>4.1.1.</strong> Piekļūt saviem personas datiem, saņemt informāciju par to apstrādi, kā arī
+                    pieprasīt Jūsu personas datu kopiju elektroniskā formātā un tiesības uz šo datu nodošanu citam
+                    pārzinim (datu pārnesamība);
+                  </li>
+                  <li>
+                    <strong>4.1.2.</strong> Pieprasīt labot nepareizus, neprecīzus vai nepilnīgus personas datus;
+                  </li>
+                  <li>
+                    <strong>4.1.3.</strong> Dzēst savus personas datus (&ldquo;tikt aizmirstam&rdquo;), izņemot
+                    gadījumus, kad likums pieprasa saglabāt datus;
+                  </li>
+                  <li>
+                    <strong>4.1.4.</strong> Atsaukt savu iepriekš sniegto piekrišanu personas datu apstrādei;
+                  </li>
+                  <li>
+                    <strong>4.1.5.</strong> Ierobežot savu datu apstrādi &ndash; tiesības pieprasīt, lai mēs īslaicīgi
+                    pavisam pārtraucam apstrādāt visus Jūsu personas datus;
+                  </li>
+                  <li>
+                    <strong>4.1.6.</strong> Vērsties Datu valsts inspekcijā (www.dvi.gov.lv).
+                  </li>
+                </ul>
+                <p>
+                  Pieprasījumu par savu tiesību īstenošanu varat iesniegt, aizpildot formu klātienē{' '}
+                  <strong>Rindas ielā 44, Ventspilī, LV-3602</strong> (vai nosūtot uz juridisko adresi &ldquo;Olīva&rdquo;,
+                  Usmas pag., Ventspils nov., LV-3619), vai arī iesūtot pieprasījumu elektroniski, rakstot uz klientu
+                  atbalsta dienestu{' '}
                   <a href="mailto:ventspilsvelo@gmail.com" className="underline font-semibold text-stone-900">
                     ventspilsvelo@gmail.com
                   </a>
-                  , kā arī tiesības vērsties Datu valsts inspekcijā (www.dvi.gov.lv).
+                  .
+                </p>
+              </div>
+
+              {/* 5. Nobeiguma noteikumi */}
+              <div className="space-y-2 text-stone-700 pt-2 border-t border-stone-100">
+                <h5 className="font-bold text-xs sm:text-sm text-stone-950 font-heading">
+                  5. Nobeiguma noteikumi
+                </h5>
+                <p>
+                  <strong>5.1.</strong> Šī Privātuma politika izstrādāta saskaņā ar Eiropas Parlamenta un Padomes regulu
+                  (ES) 2016/679 (2016. gada 27. aprīlis) par fizisku personu aizsardzību attiecībā uz personas datu
+                  apstrādi un šādu datu brīvu apriti un ar ko atceļ Direktīvu 95/46/EK (Vispārīgā datu aizsardzības
+                  regula), kā arī Latvijas Republikas un Eiropas Savienības spēkā esošajiem likumiem.
+                </p>
+                <p>
+                  <strong>5.2.</strong> Datu pārzinim ir tiesības veikt izmaiņas vai papildinājumus Privātuma politikā
+                  jebkurā brīdī un bez iepriekšēja brīdinājuma. Labojumi stājas spēkā pēc to publicēšanas mājas lapā{' '}
+                  <strong className="text-stone-900">www.ventvelo.lv</strong>.
                 </p>
               </div>
 
