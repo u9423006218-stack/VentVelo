@@ -86,7 +86,7 @@ export const PaymentGatewayModal: React.FC = () => {
     addOrder,
     clearCart,
     cart,
-    setIsSecurityModalOpen,
+    openSecurityModal,
     showToast,
   } = useApp();
 
@@ -957,10 +957,18 @@ export const PaymentGatewayModal: React.FC = () => {
                     vai skati{' '}
                     <button
                       type="button"
-                      onClick={() => setIsSecurityModalOpen(true)}
+                      onClick={() => openSecurityModal('all')}
                       className="text-stone-900 font-semibold underline cursor-pointer"
                     >
-                      Noteikumus un privātuma politiku
+                      Noteikumus
+                    </button>{' '}
+                    un{' '}
+                    <button
+                      type="button"
+                      onClick={() => openSecurityModal('privacy')}
+                      className="text-stone-900 font-semibold underline cursor-pointer"
+                    >
+                      Privātuma politiku
                     </button>
                     .
                   </p>
@@ -1153,10 +1161,18 @@ export const PaymentGatewayModal: React.FC = () => {
                             Es piekrītu{' '}
                             <button
                               type="button"
-                              onClick={() => setIsSecurityModalOpen(true)}
+                              onClick={() => openSecurityModal('payments')}
                               className="underline hover:text-amber-700 cursor-pointer"
                             >
-                              veikala lietošanas noteikumiem un privātuma politikai
+                              veikala lietošanas noteikumiem
+                            </button>{' '}
+                            un{' '}
+                            <button
+                              type="button"
+                              onClick={() => openSecurityModal('privacy')}
+                              className="underline hover:text-amber-700 cursor-pointer"
+                            >
+                              privātuma politikai
                             </button>{' '}
                             *
                           </span>
@@ -1628,7 +1644,7 @@ export const PaymentGatewayModal: React.FC = () => {
                                 <span>Bankas karte (Visa / Mastercard)</span>
                               </div>
                               <div className="text-[11px] text-stone-500">
-                                Tūlītēja tiešsaistes apmaksa ar debetkarti vai kredītkarti
+                                Tūlītēja tiešsaistes apmaksa ar debetkarti vai kredītkarti caur MakeCommerce
                               </div>
                             </div>
                           </div>
@@ -1719,7 +1735,7 @@ export const PaymentGatewayModal: React.FC = () => {
                                 <span>Internetbanka (BankLink)</span>
                               </div>
                               <div className="text-[11px] text-stone-500">
-                                Swedbank · SEB · Citadele · Luminor ar Smart-ID apstiprinājumu
+                                Swedbank · SEB · Citadele · Luminor caur MakeCommerce (Smart-ID)
                               </div>
                             </div>
                           </div>

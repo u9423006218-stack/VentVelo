@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useApp } from '../../context/AppContext';
+import React from 'react';
+import { useApp, SecuritySectionType } from '../../context/AppContext';
 import {
   X,
   ShieldCheck,
@@ -14,24 +14,26 @@ import {
   EyeOff,
 } from 'lucide-react';
 
-type PolicySection = 'all' | 'payments' | 'delivery' | 'returns' | 'privacy';
-
-const TABS: { id: PolicySection; label: string }[] = [
+const TABS: { id: SecuritySectionType; label: string }[] = [
   { id: 'all', label: 'Visi noteikumi' },
   { id: 'payments', label: 'Pirkšana un apmaksa' },
   { id: 'delivery', label: 'Piegāde' },
   { id: 'returns', label: 'Atgriešana un garantija' },
-  { id: 'privacy', label: 'Privātums un drošība' },
+  { id: 'privacy', label: 'Privātuma politika' },
 ];
 
 export const SecurityModal: React.FC = () => {
-  const { isSecurityModalOpen, setIsSecurityModalOpen } = useApp();
-  const [activeSection, setActiveSection] = useState<PolicySection>('all');
+  const {
+    isSecurityModalOpen,
+    setIsSecurityModalOpen,
+    securityModalSection,
+    setSecurityModalSection,
+  } = useApp();
 
   if (!isSecurityModalOpen) return null;
 
-  const show = (section: Exclude<PolicySection, 'all'>) =>
-    activeSection === 'all' || activeSection === section;
+  const show = (section: Exclude<SecuritySectionType, 'all'>) =>
+    securityModalSection === 'all' || securityModalSection === section;
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
@@ -65,9 +67,9 @@ export const SecurityModal: React.FC = () => {
             <button
               key={tab.id}
               type="button"
-              onClick={() => setActiveSection(tab.id)}
+              onClick={() => setSecurityModalSection(tab.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                activeSection === tab.id
+                securityModalSection === tab.id
                   ? 'bg-stone-900 text-white shadow-xs'
                   : 'bg-white text-stone-600 hover:text-stone-950 border border-stone-200 hover:border-stone-300'
               }`}
@@ -309,60 +311,114 @@ export const SecurityModal: React.FC = () => {
             </section>
           )}
 
-          {/* 4. Datu apstrādes politika un maksājumu drošība (GDPR) */}
+          {/* 4. Privātuma politika, datu apstrāde (GDPR) un maksājumu drošība */}
           {show('privacy') && (
             <section className="space-y-4 border border-stone-200 rounded-xl p-4 sm:p-5 bg-white">
               <h4 className="font-bold text-sm text-stone-950 flex items-center gap-2 font-heading">
                 <FileText className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>4. Datu apstrādes politika (GDPR) un maksājumu drošība</span>
+                <span>4. Privātuma politika, datu apstrāde (GDPR) un maksājumu drošība</span>
               </h4>
+
+              {/* Mandatory MakeCommerce / Maksekeskus AS disclosure */}
+              <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5 text-stone-900 space-y-1.5">
+                <div className="font-bold text-stone-950 flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>Maksājumu apstrāde un datu nodošana MakeCommerce</span>
+                </div>
+                <p className="text-stone-800 leading-relaxed">
+                  &ldquo;Maksājumu apstrādi nodrošina maksājumu platforma{' '}
+                  <a
+                    href="https://makecommerce.lv/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline font-semibold text-emerald-900 hover:text-emerald-700"
+                  >
+                    https://makecommerce.lv/
+                  </a>
+                  , tāpēc mūsu uzņēmums maksājumu izpildei nepieciešamos personas datus nodod platformas īpašniekam{' '}
+                  <strong>Maksekeskus AS</strong>.&rdquo;
+                </p>
+              </div>
+
+              <div className="space-y-2 text-stone-600">
+                <p>
+                  <strong className="text-stone-900">Datu pārzinis:</strong> SIA &ldquo;RGS6&rdquo;, vienotās
+                  reģistrācijas Nr. <span className="font-mono">40103846622</span>, juridiskā adrese: &ldquo;Olīva&rdquo;,
+                  Usmas pag., Ventspils nov., LV-3619, Latvija; kontaktinformācija:{' '}
+                  <a href="mailto:ventspilsvelo@gmail.com" className="underline font-semibold text-stone-900">
+                    ventspilsvelo@gmail.com
+                  </a>
+                  , tālr. <span className="font-mono">+371 27 583 888</span>.
+                </p>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="border border-stone-200 rounded-xl p-3.5 space-y-1.5 bg-stone-50/60">
                   <div className="font-bold text-stone-900 flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-amber-500 shrink-0" />
-                    <span>256-bitu TLS 1.3 / SSL šifrēšana</span>
+                    <Database className="w-4 h-4 text-amber-500 shrink-0" />
+                    <span>Kādi dati tiek vākti un kādam mērķim</span>
                   </div>
                   <p className="text-stone-600">
-                    Visa datu apmaiņa starp pircēja pārlūku, veikalu un maksājumu vārteju notiek caur šifrētu HTTPS / TLS
-                    1.3 protokolu.
+                    Apstrādājam tikai pasūtījuma un servisa izpildei nepieciešamos personas datus: vārds, uzvārds,
+                    tālruņa numurs, e-pasta adrese, piegādes adrese, pirkumu/servisa vēsture un rēķina rekvizīti.
+                    Mērķis: pirkuma un servisa līguma izpilde, piegādes nodrošināšana, garantijas saistības un klientu
+                    atbalsts.
+                  </p>
+                </div>
+
+                <div className="border border-stone-200 rounded-xl p-3.5 space-y-1.5 bg-stone-50/60">
+                  <div className="font-bold text-stone-900 flex items-center gap-2">
+                    <FileText className="w-4 h-4 text-amber-500 shrink-0" />
+                    <span>Tiesiskais pamats un glabāšanas termiņš</span>
+                  </div>
+                  <p className="text-stone-600">
+                    Datu apstrādes tiesiskais pamats ir GDPR 6. panta 1.a (piekrišana), 1.b (līguma izpilde), 1.c
+                    (juridiskais pienākums — likums &ldquo;Par grāmatvedību&rdquo;) un 1.f (leģitīmās intereses).
+                    Grāmatvedības rēķini tiek glabāti 5 gadus; pārējie dati līdz mērķa sasniegšanai vai piekrišanas
+                    atsaukšanai.
+                  </p>
+                </div>
+
+                <div className="border border-stone-200 rounded-xl p-3.5 space-y-1.5 bg-stone-50/60">
+                  <div className="font-bold text-stone-900 flex items-center gap-2">
+                    <Lock className="w-4 h-4 text-amber-500 shrink-0" />
+                    <span>Maksājumu drošība (256-bitu SSL / TLS)</span>
+                  </div>
+                  <p className="text-stone-600">
+                    Visa datu apmaiņa starp pircēja pārlūku, veikalu un MakeCommerce maksājumu platformu notiek caur
+                    šifrētu HTTPS / TLS 1.3 savienojumu.
                   </p>
                 </div>
 
                 <div className="border border-stone-200 rounded-xl p-3.5 space-y-1.5 bg-stone-50/60">
                   <div className="font-bold text-stone-900 flex items-center gap-2">
                     <EyeOff className="w-4 h-4 text-amber-500 shrink-0" />
-                    <span>Karšu datu neturēšana serverī</span>
+                    <span>Karšu datu neaizturēšana un sīkdatnes</span>
                   </div>
                   <p className="text-stone-600">
-                    SIA &ldquo;RGS6&rdquo; serveros netiek uzglabāti pilni maksājumu karšu numuri, derīguma termiņi vai
-                    CVC drošības kodi — tie tiek apstrādāti PCI-DSS prasībām atbilstošos kanālos.
+                    SIA &ldquo;RGS6&rdquo; neuzglabā maksājumu karšu numurus, derīguma termiņus vai CVC kodus. Vietnē
+                    tiek izmantotas tikai tehniski nepieciešamās sīkdatnes un pārlūka glabāšana groza un valūtas
+                    saglabāšanai.
                   </p>
                 </div>
+              </div>
 
-                <div className="border border-stone-200 rounded-xl p-3.5 space-y-1.5 bg-stone-50/60">
-                  <div className="font-bold text-stone-900 flex items-center gap-2">
-                    <Database className="w-4 h-4 text-amber-500 shrink-0" />
-                    <span>Datu apjoms, mērķis un glabāšana</span>
-                  </div>
-                  <p className="text-stone-600">
-                    Apstrādājam tikai pasūtījuma un servisa izpildei nepieciešamos datus (vārds, uzvārds, e-pasts,
-                    tālrunis, piegādes adrese, rēķina rekvizīti) saskaņā ar GDPR 6. panta 1.b un 1.c punktu.
-                    Grāmatvedības rēķini tiek glabāti 5 gadus.
-                  </p>
+              <div className="bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-1.5 text-stone-600">
+                <div className="font-bold text-stone-900 flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" />
+                  <span>Datu nodošana trešajām pusēm un Jūsu tiesības</span>
                 </div>
-
-                <div className="border border-stone-200 rounded-xl p-3.5 space-y-1.5 bg-stone-50/60">
-                  <div className="font-bold text-stone-900 flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" />
-                    <span>Klienta tiesības un trešās puses</span>
-                  </div>
-                  <p className="text-stone-600">
-                    Datus nododam tikai maksājumu apstrādātājiem, Incredit (ja izvēlēta nomaksa) un likumā paredzētajām
-                    iestādēm. Jums ir tiesības pieprasīt datu labošanu vai dzēšanu, rakstot uz ventspilsvelo@gmail.com,
-                    vai vērsties Datu valsts inspekcijā (www.dvi.gov.lv).
-                  </p>
-                </div>
+                <p>
+                  Personas dati tiek nodoti tikai uzticamiem partneriem pakalpojuma izpildei: maksājumu platformai{' '}
+                  <strong>MakeCommerce (Maksekeskus AS)</strong>, nomaksas partnerim <strong>Incredit</strong> (tikai
+                  ja klients izvēlas nomaksu) un likumā noteiktajām valsts iestādēm. Jums ir tiesības piekļūt saviem
+                  datiem, pieprasīt to labošanu, dzēšanu, apstrādes ierobežošanu, datu pārnesamību vai atsaukt
+                  piekrišanu, rakstot uz{' '}
+                  <a href="mailto:ventspilsvelo@gmail.com" className="underline font-semibold text-stone-900">
+                    ventspilsvelo@gmail.com
+                  </a>
+                  , kā arī tiesības vērsties Datu valsts inspekcijā (www.dvi.gov.lv).
+                </p>
               </div>
 
               <div className="space-y-1.5 pt-2 border-t border-stone-200">

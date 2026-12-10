@@ -19,7 +19,7 @@ export const Header: React.FC = () => {
     cartCount, 
     setIsCartOpen, 
     openBookingWithService,
-    setIsSecurityModalOpen
+    openSecurityModal
   } = useApp();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -69,7 +69,7 @@ export const Header: React.FC = () => {
 
           <div className="hidden lg:flex items-center gap-3 shrink-0 text-stone-400 pl-2 border-l border-stone-700/80">
             <button 
-              onClick={() => setIsSecurityModalOpen(true)}
+              onClick={() => openSecurityModal('privacy')}
               className="hover:text-amber-400 transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <ShieldCheck className="w-3.5 h-3.5" />

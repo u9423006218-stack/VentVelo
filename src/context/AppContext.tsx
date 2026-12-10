@@ -13,6 +13,8 @@ import {
   ACCESSORY_INVENTORY 
 } from '../data/mockData';
 
+export type SecuritySectionType = 'all' | 'payments' | 'delivery' | 'returns' | 'privacy';
+
 interface AppContextType {
   activeTab: 'services' | 'bikes' | 'rental' | 'van_fleet';
   setActiveTab: (tab: 'services' | 'bikes' | 'rental' | 'van_fleet') => void;
@@ -58,6 +60,9 @@ interface AppContextType {
   // Security Modal
   isSecurityModalOpen: boolean;
   setIsSecurityModalOpen: (open: boolean) => void;
+  securityModalSection: SecuritySectionType;
+  setSecurityModalSection: (section: SecuritySectionType) => void;
+  openSecurityModal: (section?: SecuritySectionType) => void;
 
   // Inventory
   accessories: AccessoryProduct[];
@@ -86,6 +91,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     title: string;
   } | null>(null);
   const [isSecurityModalOpen, setIsSecurityModalOpen] = useState(false);
+  const [securityModalSection, setSecurityModalSection] = useState<SecuritySectionType>('all');
   const [accessories, setAccessories] = useState<AccessoryProduct[]>(ACCESSORY_INVENTORY);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -172,6 +178,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsCheckoutModalOpen(true);
   };
 
+  const openSecurityModal = (section: SecuritySectionType = 'all') => {
+    setSecurityModalSection(section);
+    setIsSecurityModalOpen(true);
+  };
+
   return (
     <AppContext.Provider value={{
       activeTab,
@@ -203,6 +214,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       openCheckout,
       isSecurityModalOpen,
       setIsSecurityModalOpen,
+      securityModalSection,
+      setSecurityModalSection,
+      openSecurityModal,
       accessories,
       toastMessage,
       showToast,

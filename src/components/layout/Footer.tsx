@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const { setActiveTab, setIsSecurityModalOpen } = useApp();
+  const { setActiveTab, openSecurityModal } = useApp();
 
   return (
     <footer className="bg-stone-950 text-stone-300 border-t border-stone-800 text-sm">
@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
           </p>
           <div className="flex items-center gap-2 pt-2 text-xs text-stone-400">
             <CreditCard className="w-4 h-4 text-stone-500 shrink-0" />
-            <span>Incredit · Swedbank · SEB · Citadele · Luminor · Visa</span>
+            <span>MakeCommerce · Incredit · Swedbank · SEB · Citadele · Luminor · Visa · Mastercard</span>
           </div>
         </div>
 
@@ -135,11 +135,27 @@ export const Footer: React.FC = () => {
             </li>
             <li>
               <button 
-                onClick={() => setIsSecurityModalOpen(true)}
-                className="hover:text-amber-400 transition-colors cursor-pointer flex items-center gap-1.5 text-stone-300"
+                onClick={() => openSecurityModal('payments')}
+                className="hover:text-amber-400 transition-colors cursor-pointer"
+              >
+                Lietošanas un pirkšanas noteikumi
+              </button>
+            </li>
+            <li>
+              <button 
+                onClick={() => openSecurityModal('returns')}
+                className="hover:text-amber-400 transition-colors cursor-pointer"
+              >
+                Piegādes un atgriešanas noteikumi
+              </button>
+            </li>
+            <li>
+              <button 
+                onClick={() => openSecurityModal('privacy')}
+                className="hover:text-amber-400 transition-colors cursor-pointer flex items-center gap-1.5 text-stone-200 font-semibold"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                <span>Noteikumi un privātuma politika</span>
+                <span>Privātuma politika</span>
               </button>
             </li>
           </ul>
@@ -172,10 +188,17 @@ export const Footer: React.FC = () => {
             <span className="text-stone-400">Reģ. Nr. 40103846622 · PVN Nr. LV40103846622</span>
             <span>·</span>
             <button 
-              onClick={() => setIsSecurityModalOpen(true)} 
+              onClick={() => openSecurityModal('all')} 
               className="hover:text-stone-300 transition-colors cursor-pointer"
             >
-              Noteikumi, piegāde, atgriešana un GDPR
+              Lietošanas noteikumi
+            </button>
+            <span>·</span>
+            <button 
+              onClick={() => openSecurityModal('privacy')} 
+              className="hover:text-stone-300 transition-colors cursor-pointer font-semibold text-stone-300"
+            >
+              Privātuma politika
             </button>
           </div>
         </div>
