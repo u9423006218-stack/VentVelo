@@ -558,12 +558,14 @@ export const PaymentGatewayModal: React.FC = () => {
           email: customerEmail.trim(),
         });
 
-        await completeMakeCommerceCardPayment({
-          transactionId: cardAuth.transactionId,
-          token: cardAuth.token,
-          amountEur: grandTotalEur,
-          currency: 'EUR',
-        });
+        if (cardAuth.token || cardAuth.status?.toUpperCase() !== 'COMPLETED') {
+          await completeMakeCommerceCardPayment({
+            transactionId: cardAuth.transactionId,
+            token: cardAuth.token,
+            amountEur: grandTotalEur,
+            currency: 'EUR',
+          });
+        }
 
         newOrder.paymentStatus = 'paid';
       } else {

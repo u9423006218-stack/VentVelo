@@ -7,6 +7,7 @@ export interface MakeCommerceBankMethod {
   url: string;
   logo_url?: string;
   channel?: string;
+  display_name?: string;
 }
 
 export interface MakeCommerceTransactionResponse {
@@ -30,6 +31,8 @@ export interface PendingMakeCommerceOrder {
 }
 
 const PENDING_MC_ORDER_KEY = 'ventvelo_pending_mc_order_v1';
+const MC_COMPLETED_CB = '__ventveloMcCompleted';
+const MC_CANCELLED_CB = '__ventveloMcCancelled';
 
 export function getMakeCommerceConfig() {
   const apiUrl = (import.meta.env.VITE_MAKECOMMERCE_API_URL || '').trim().replace(/\/$/, '');
@@ -59,7 +62,12 @@ export function findBanklinkUrl(
   const links = paymentMethods?.banklinks || [];
   const lvFirst = links.filter((b) => (b.country || 'lv').toLowerCase() === 'lv');
   const pool = lvFirst.length > 0 ? lvFirst : links;
-  const match = pool.find((b) => String(b.name || '').toLowerCase().includes(bankId));
+  const aliases = bankId === 'luminor' ? ['luminor', 'dnb', 'nordea'] : [bankId];
+
+  const match = pool.find((b) => {
+    const label = `${b.name || ''} ${b.channel || ''} ${b.display_name || ''}`.toLowerCase();
+    return aliases.some((a) => label.includes(a));
+  });
   return match?.url || null;
 }
 
@@ -86,6 +94,7 @@ export async function createMakeCommerceTransaction(params: {
       country: 'LV',
       locale: 'lv',
       merchantData: params.merchantData || params.reference,
+      returnOrigin: window.location.origin,
     }),
   });
 
@@ -98,7 +107,7 @@ export async function createMakeCommerceTransaction(params: {
 
 export async function completeMakeCommerceCardPayment(params: {
   transactionId: string;
-  token: string;
+  token?: string;
   amountEur: number;
   currency?: string;
 }): Promise<{ id: string; status: string }> {
@@ -107,7 +116,7 @@ export async function completeMakeCommerceCardPayment(params: {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      token: params.token,
+      token: params.token || '',
       amount: params.amountEur,
       currency: params.currency || 'EUR',
     }),
@@ -119,63 +128,81 @@ export async function completeMakeCommerceCardPayment(params: {
   return data;
 }
 
+interface MaksekeskusCheckoutInstance {
+  initialize?: (opts: Record<string, unknown> | null) => unknown;
+  open?: (opts?: Record<string, unknown>) => void;
+  showModal?: () => void;
+  messageListener?: (enable: boolean) => void;
+}
+
 interface MaksekeskusGlobal {
-  Checkout?: new (options: {
-    key: string;
-    transaction: string;
-    amount?: string;
-    currency?: string;
-    email?: string;
-    locale?: string;
-    completed?: (res: { token?: string; id?: string; status?: string }) => void;
-    cancelled?: () => void;
-  }) => { open: () => void };
+  Checkout?: MaksekeskusCheckoutInstance;
 }
 
-function getMaksekeskusGlobal(): MaksekeskusGlobal | undefined {
-  return (window as unknown as { Maksekeskus?: MaksekeskusGlobal }).Maksekeskus;
+function getMaksekeskusCheckout(): MaksekeskusCheckoutInstance | undefined {
+  return (window as unknown as { Maksekeskus?: MaksekeskusGlobal }).Maksekeskus?.Checkout;
 }
 
-export async function loadMakeCommerceCheckoutScript(): Promise<MaksekeskusGlobal> {
-  const existing = getMaksekeskusGlobal();
-  if (existing?.Checkout) return existing;
+async function ensureMakeCommerceCheckoutReady(): Promise<MaksekeskusCheckoutInstance> {
+  const ready = getMaksekeskusCheckout();
+  if (ready && typeof ready.showModal === 'function' && typeof ready.open === 'function') {
+    return ready;
+  }
 
-  const { checkoutScriptUrl } = getMakeCommerceConfig();
+  const { publicKey, checkoutScriptUrl } = getMakeCommerceConfig();
+  if (!publicKey) {
+    throw new Error('Trūkst MakeCommerce publiskās atslēgas (VITE_MAKECOMMERCE_PUBLIC_KEY).');
+  }
 
-  await new Promise<void>((resolve, reject) => {
-    const existingScript = document.querySelector<HTMLScriptElement>(
-      `script[src="${checkoutScriptUrl}"]`
-    );
-    if (existingScript) {
-      if (getMaksekeskusGlobal()?.Checkout) {
-        resolve();
-        return;
-      }
-      existingScript.addEventListener('load', () => resolve(), { once: true });
-      existingScript.addEventListener('error', () => reject(new Error('Neizdevās ielādēt MakeCommerce Checkout skriptu.')), {
-        once: true,
-      });
-      return;
-    }
+  // Ensure global callback placeholders exist before script init validation runs
+  const win = window as unknown as Record<string, unknown>;
+  if (typeof win[MC_COMPLETED_CB] !== 'function') {
+    win[MC_COMPLETED_CB] = () => {};
+  }
+  if (typeof win[MC_CANCELLED_CB] !== 'function') {
+    win[MC_CANCELLED_CB] = () => {};
+  }
+
+  const existingForm = document.getElementById('ventvelo-mc-checkout-form');
+  if (!existingForm) {
+    const form = document.createElement('form');
+    form.id = 'ventvelo-mc-checkout-form';
+    form.style.display = 'none';
+    form.setAttribute('aria-hidden', 'true');
 
     const script = document.createElement('script');
     script.src = checkoutScriptUrl;
     script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () =>
-      reject(
-        new Error(
-          'Neizdevās ielādēt MakeCommerce kartes maksājumu logu (pārbaudiet HTTPS domēna apstiprinājumu).'
-        )
-      );
-    document.head.appendChild(script);
-  });
+    script.setAttribute('data-key', publicKey);
+    script.setAttribute('data-no-conflict', 'false');
+    script.setAttribute('data-locale', 'lv');
+    script.setAttribute('data-completed', MC_COMPLETED_CB);
+    script.setAttribute('data-cancelled', MC_CANCELLED_CB);
 
-  const loaded = getMaksekeskusGlobal();
-  if (!loaded?.Checkout) {
-    throw new Error('MakeCommerce Checkout bibliotēka nav pieejama šajā domēnā.');
+    form.appendChild(script);
+    document.body.appendChild(form);
   }
-  return loaded;
+
+  return new Promise<MaksekeskusCheckoutInstance>((resolve, reject) => {
+    const started = Date.now();
+    const timer = window.setInterval(() => {
+      const inst = getMaksekeskusCheckout();
+      // Wait until the real v37 bundle replaces the lightweight bootstrap stub (showModal exists)
+      if (inst && typeof inst.showModal === 'function' && typeof inst.open === 'function') {
+        window.clearInterval(timer);
+        resolve(inst);
+        return;
+      }
+      if (Date.now() - started > 10000) {
+        window.clearInterval(timer);
+        reject(
+          new Error(
+            'Neizdevās ielādēt MakeCommerce kartes maksājumu logu. Pārbaudiet savienojumu vai reklāmu bloķētāju.'
+          )
+        );
+      }
+    }, 40);
+  });
 }
 
 export async function openMakeCommerceCardCheckout(params: {
@@ -183,34 +210,57 @@ export async function openMakeCommerceCardCheckout(params: {
   amountEur: number;
   currency?: string;
   email: string;
-}): Promise<{ token: string; transactionId: string }> {
+}): Promise<{ token?: string; transactionId: string; status?: string }> {
   const { publicKey } = getMakeCommerceConfig();
-  const mc = await loadMakeCommerceCheckoutScript();
+  const checkout = await ensureMakeCommerceCheckoutReady();
 
   return new Promise((resolve, reject) => {
-    if (!mc.Checkout) {
-      reject(new Error('MakeCommerce Checkout nav gatavs.'));
-      return;
+    let settled = false;
+    const win = window as unknown as Record<string, unknown>;
+
+    win[MC_COMPLETED_CB] = (data?: {
+      token?: string;
+      paymentToken?: string;
+      id?: string;
+      transaction?: string;
+      status?: string;
+      payment?: { status?: string };
+    }) => {
+      if (settled) return;
+      settled = true;
+      const token = data?.token || data?.paymentToken || '';
+      const status = data?.payment?.status || data?.status;
+      resolve({
+        token: token || undefined,
+        transactionId: data?.transaction || data?.id || params.transactionId,
+        status,
+      });
+    };
+
+    win[MC_CANCELLED_CB] = () => {
+      if (settled) return;
+      settled = true;
+      reject(new Error('Kartes maksājums tika atcelts vai logs tika aizvērts.'));
+    };
+
+    try {
+      // Re-attach postMessage listener in case a previous modal close detached it
+      checkout.messageListener?.(true);
+      checkout.open?.({
+        key: publicKey,
+        transaction: params.transactionId,
+        email: params.email,
+        locale: 'lv',
+        noConflict: false,
+        completed: MC_COMPLETED_CB,
+        cancelled: MC_CANCELLED_CB,
+      });
+    } catch (err) {
+      if (!settled) {
+        settled = true;
+        reject(err instanceof Error ? err : new Error('Neizdevās atvērt MakeCommerce kartes logu.'));
+      }
     }
-    const checkout = new mc.Checkout({
-      key: publicKey,
-      transaction: params.transactionId,
-      amount: params.amountEur.toFixed(2),
-      currency: params.currency || 'EUR',
-      email: params.email,
-      locale: 'lv',
-      completed: (data) => {
-        if (data?.token) {
-          resolve({ token: data.token, transactionId: data.id || params.transactionId });
-        } else {
-          reject(new Error('MakeCommerce neatgrieza maksājuma žetonu.'));
-        }
-      },
-      cancelled: () => {
-        reject(new Error('Kartes maksājums tika atcelts.'));
-      },
-    });
-    checkout.open();
   });
 }
 

@@ -3,22 +3,11 @@
  *
  * Keeps your MakeCommerce Secret Key strictly server-side (never exposed in GitHub Pages JS).
  *
- * Setup (2 minutes in Cloudflare Dashboard -> Workers & Pages -> Create Worker):
- * 1. Paste this entire file into your Cloudflare Worker and deploy.
- * 2. In Worker Settings -> Variables & Secrets, add:
- *    - MAKECOMMERCE_SHOP_ID      (Secret/Text: your MakeCommerce Veikala ID)
- *    - MAKECOMMERCE_SECRET_KEY   (Secret: REGENERATE a fresh Slepenā atslēga if previously shared!)
- *    - MAKECOMMERCE_ENV          (Text: "live" or "test", defaults to "live")
- *    - STORE_ORIGIN              (Text: "https://www.ventvelo.lv")
- * 3. Copy the Worker URL (e.g. https://ventvelo-pay.yourname.workers.dev) into:
- *    - GitHub Repo Settings -> Secrets and variables -> Actions -> Variables:
- *      VITE_MAKECOMMERCE_API_URL    = https://ventvelo-pay.yourname.workers.dev
- *      VITE_MAKECOMMERCE_PUBLIC_KEY = <your Publiskā atslēga>
- *      VITE_MAKECOMMERCE_ENV        = live
- * 4. In MakeCommerce Portal (merchant.maksekeskus.ee/api.html):
- *    - Atgriešanas URL:    POST -> https://ventvelo-pay.yourname.workers.dev/return
- *    - Pārtraukšanas URL:  POST -> https://ventvelo-pay.yourname.workers.dev/cancel
- *    - Paziņojumu URL:     POST -> https://ventvelo-pay.yourname.workers.dev/notification
+ * Setup in Cloudflare Dashboard -> Workers & Pages -> Variables & Secrets:
+ * - MAKECOMMERCE_SHOP_ID      (Your MakeCommerce Veikala ID)
+ * - MAKECOMMERCE_SECRET_KEY   (Your MakeCommerce Slepenā atslēga - Secret)
+ * - MAKECOMMERCE_ENV          ("live" or "test", defaults to "live")
+ * - STORE_ORIGIN              ("https://ventvelo.lv" or "https://www.ventvelo.lv")
  */
 
 const ALLOWED_ORIGINS = new Set([
@@ -30,17 +19,23 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:3000',
 ]);
 
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  const clean = String(origin).replace(/\/$/, '');
+  return (
+    ALLOWED_ORIGINS.has(clean) ||
+    clean.endsWith('.run.app') ||
+    clean.endsWith('.github.io')
+  );
+}
+
 function getCorsHeaders(request, env) {
   const origin = request.headers.get('Origin') || '';
-  const storeOrigin = (env.STORE_ORIGIN || 'https://www.ventvelo.lv').replace(/\/$/, '');
-  const isAllowed =
-    ALLOWED_ORIGINS.has(origin) ||
-    origin === storeOrigin ||
-    origin.endsWith('.run.app') ||
-    origin.endsWith('.github.io');
+  const storeOrigin = (env.STORE_ORIGIN || 'https://ventvelo.lv').replace(/\/$/, '');
+  const allowOrigin = isAllowedOrigin(origin) ? origin : storeOrigin;
 
   return {
-    'Access-Control-Allow-Origin': isAllowed ? origin : storeOrigin,
+    'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     Vary: 'Origin',
@@ -101,6 +96,16 @@ async function readCallbackParams(request) {
   };
 }
 
+async function fetchTransactionStatus(apiBase, authHeader, txId) {
+  if (!txId) return null;
+  const res = await fetch(`${apiBase}/transactions/${encodeURIComponent(txId)}`, {
+    method: 'GET',
+    headers: { Authorization: authHeader, Accept: 'application/json' },
+  });
+  if (!res.ok) return null;
+  return res.json();
+}
+
 export default {
   async fetch(request, env) {
     const cors = getCorsHeaders(request, env);
@@ -118,7 +123,7 @@ export default {
 
     const url = new URL(request.url);
     const workerOrigin = url.origin;
-    const storeOrigin = (env.STORE_ORIGIN || 'https://www.ventvelo.lv').replace(/\/$/, '');
+    const defaultStoreOrigin = (env.STORE_ORIGIN || 'https://ventvelo.lv').replace(/\/$/, '');
     const apiBase = getApiBase(env);
     const authHeader = getBasicAuth(env);
 
@@ -137,6 +142,10 @@ export default {
         const amountFormatted = amountNumber.toFixed(2);
         const currency = String(body.currency || 'EUR').toUpperCase();
         const reference = String(body.reference || `VV-${Date.now()}`).slice(0, 20);
+        const targetOrigin = isAllowedOrigin(body.returnOrigin)
+          ? String(body.returnOrigin).replace(/\/$/, '')
+          : defaultStoreOrigin;
+
         const customerIp =
           request.headers.get('CF-Connecting-IP') ||
           request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
@@ -150,11 +159,11 @@ export default {
             merchant_data: String(body.merchantData || reference).slice(0, 255),
             transaction_url: {
               return_url: {
-                url: `${workerOrigin}/return?ref=${encodeURIComponent(reference)}`,
+                url: `${workerOrigin}/return?ref=${encodeURIComponent(reference)}&origin=${encodeURIComponent(targetOrigin)}`,
                 method: 'POST',
               },
               cancel_url: {
-                url: `${workerOrigin}/cancel?ref=${encodeURIComponent(reference)}`,
+                url: `${workerOrigin}/cancel?ref=${encodeURIComponent(reference)}&origin=${encodeURIComponent(targetOrigin)}`,
                 method: 'POST',
               },
               notification_url: {
@@ -208,17 +217,33 @@ export default {
       }
     }
 
-    // 2. Complete One-Time Card Payment with checkout.min.js token
+    // 2. Verify or Complete One-Time Card Payment
     const payMatch = url.pathname.match(/^\/transactions\/([^/]+)\/pay$/);
     if (request.method === 'POST' && payMatch) {
       try {
         const txId = decodeURIComponent(payMatch[1]);
         const body = await request.json();
+
+        // Check if MakeCommerce already finalized the transaction inside checkout.min.js
+        const existingTx = await fetchTransactionStatus(apiBase, authHeader, txId);
+        if (existingTx && String(existingTx.status || '').toUpperCase() === 'COMPLETED') {
+          return new Response(
+            JSON.stringify({
+              id: existingTx.id || txId,
+              status: 'COMPLETED',
+            }),
+            { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } }
+          );
+        }
+
         if (!body.token) {
-          return new Response(JSON.stringify({ error: 'Missing payment token.' }), {
-            status: 400,
-            headers: { ...cors, 'Content-Type': 'application/json' },
-          });
+          return new Response(
+            JSON.stringify({
+              error: 'Maksājums vēl nav apstiprināts MakeCommerce sistēmā.',
+              status: existingTx?.status || 'PENDING',
+            }),
+            { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }
+          );
         }
 
         const payPayload = {
@@ -261,10 +286,13 @@ export default {
       }
     }
 
-    // 3. Return URL handler (BankLink or Card 3DS redirect back to www.ventvelo.lv)
+    // 3. Return URL handler (BankLink or Card 3DS redirect back to exact store origin)
     if (url.pathname === '/return') {
       const { json, mac } = await readCallbackParams(request);
       const ref = url.searchParams.get('ref') || '';
+      const rawOrigin = url.searchParams.get('origin') || '';
+      const storeOrigin = isAllowedOrigin(rawOrigin) ? rawOrigin.replace(/\/$/, '') : defaultStoreOrigin;
+
       let parsed = {};
       let verified = false;
 
@@ -277,9 +305,42 @@ export default {
         }
       }
 
-      const txStatus = String(parsed.status || '').toUpperCase();
+      let txStatus = String(parsed.status || '').toUpperCase();
       const txId = String(parsed.transaction || parsed.id || '');
       const orderRef = String(parsed.reference || parsed.merchant_data || ref || '');
+
+      // For token_return or incomplete status in callback, verify live transaction state via API
+      if (verified && txId && txStatus !== 'COMPLETED' && txStatus !== 'CANCELLED') {
+        if (parsed.token) {
+          try {
+            const payRes = await fetch(`${apiBase}/transactions/${encodeURIComponent(txId)}/payments`, {
+              method: 'POST',
+              headers: {
+                Authorization: authHeader,
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+              },
+              body: JSON.stringify({
+                token: parsed.token,
+                amount: parsed.amount,
+                currency: parsed.currency || 'EUR',
+              }),
+            });
+            if (payRes.ok) {
+              const payData = await payRes.json();
+              txStatus = String(payData.transaction?.status || payData.status || 'COMPLETED').toUpperCase();
+            }
+          } catch {
+            // fallback to GET status check below
+          }
+        }
+        if (txStatus !== 'COMPLETED') {
+          const liveTx = await fetchTransactionStatus(apiBase, authHeader, txId);
+          if (liveTx?.status) {
+            txStatus = String(liveTx.status).toUpperCase();
+          }
+        }
+      }
 
       const outcome =
         verified && txStatus === 'COMPLETED'
@@ -300,6 +361,8 @@ export default {
     // 4. Cancel URL handler
     if (url.pathname === '/cancel') {
       const ref = url.searchParams.get('ref') || '';
+      const rawOrigin = url.searchParams.get('origin') || '';
+      const storeOrigin = isAllowedOrigin(rawOrigin) ? rawOrigin.replace(/\/$/, '') : defaultStoreOrigin;
       const target = `${storeOrigin}/?mc_status=cancelled&mc_ref=${encodeURIComponent(ref)}`;
       return Response.redirect(target, 303);
     }

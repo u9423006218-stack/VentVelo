@@ -20,6 +20,7 @@ const MainContent: React.FC = () => {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const mcStatus = params.get('mc_status');
+    const mcRef = params.get('mc_ref');
     if (!mcStatus) return;
 
     const pending = consumePendingMakeCommerceOrder();
@@ -33,11 +34,18 @@ const MainContent: React.FC = () => {
       showToast(
         `Maksājums apstiprināts! Pasūtījums #${pending.order.orderNumber} pieņemts un rēķins nosūtīts uz ${pending.order.customer.email} un ${STORE_OFFICIAL_EMAIL}.`
       );
+    } else if (mcStatus === 'completed') {
+      clearCart();
+      showToast(
+        `Maksājums apstiprināts!${mcRef ? ` Pasūtījums #${mcRef} pieņemts.` : ''} Rēķins tiks nosūtīts uz Jūsu e-pastu.`
+      );
     } else if (mcStatus === 'cancelled') {
       showToast('Maksājums caur MakeCommerce tika atcelts.');
     } else if (mcStatus === 'pending' && pending) {
       addOrder(pending.order);
       showToast(`Pasūtījums #${pending.order.orderNumber} reģistrēts un gaida bankas apstiprinājumu.`);
+    } else if (mcStatus === 'pending') {
+      showToast(`Pasūtījums${mcRef ? ` #${mcRef}` : ''} reģistrēts un gaida bankas apstiprinājumu.`);
     } else if (mcStatus === 'failed') {
       showToast('MakeCommerce maksājuma pārbaude neizdevās. Lūdzu, mēģiniet vēlreiz.');
     }
