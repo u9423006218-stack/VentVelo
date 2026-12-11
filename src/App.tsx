@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -10,10 +10,45 @@ import { CartDrawer } from './components/checkout/CartDrawer';
 import { PaymentGatewayModal } from './components/checkout/PaymentGatewayModal';
 import { SupportChat } from './components/chat/SupportChat';
 import { SecurityModal } from './components/security/SecurityModal';
-import { Bell, CheckCircle } from 'lucide-react';
+import { consumePendingMakeCommerceOrder } from './utils/makecommerce';
+import { sendInvoiceEmails, STORE_OFFICIAL_EMAIL } from './utils/invoiceEmail';
+import { CheckCircle } from 'lucide-react';
 
 const MainContent: React.FC = () => {
-  const { activeTab, toastMessage } = useApp();
+  const { activeTab, toastMessage, addOrder, clearCart, showToast } = useApp();
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const mcStatus = params.get('mc_status');
+    if (!mcStatus) return;
+
+    const pending = consumePendingMakeCommerceOrder();
+    if (mcStatus === 'completed' && pending) {
+      pending.order.paymentStatus = 'paid';
+      addOrder(pending.order);
+      if (pending.clearCartOnSuccess) {
+        clearCart();
+      }
+      void sendInvoiceEmails(pending.invoicePayload);
+      showToast(
+        `Maksājums apstiprināts! Pasūtījums #${pending.order.orderNumber} pieņemts un rēķins nosūtīts uz ${pending.order.customer.email} un ${STORE_OFFICIAL_EMAIL}.`
+      );
+    } else if (mcStatus === 'cancelled') {
+      showToast('Maksājums caur MakeCommerce tika atcelts.');
+    } else if (mcStatus === 'pending' && pending) {
+      addOrder(pending.order);
+      showToast(`Pasūtījums #${pending.order.orderNumber} reģistrēts un gaida bankas apstiprinājumu.`);
+    } else if (mcStatus === 'failed') {
+      showToast('MakeCommerce maksājuma pārbaude neizdevās. Lūdzu, mēģiniet vēlreiz.');
+    }
+
+    params.delete('mc_status');
+    params.delete('mc_ref');
+    params.delete('mc_tx');
+    const cleanQuery = params.toString();
+    const nextUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}${window.location.hash}`;
+    window.history.replaceState({}, '', nextUrl);
+  }, [addOrder, clearCart, showToast]);
 
   return (
     <div className="min-h-screen flex flex-col bg-stone-50 font-sans text-stone-900 selection:bg-amber-500 selection:text-white overflow-x-clip">

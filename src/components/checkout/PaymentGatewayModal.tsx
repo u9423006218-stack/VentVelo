@@ -11,6 +11,14 @@ import {
   submitViaStandardForm,
 } from '../../utils/invoiceEmail';
 import {
+  completeMakeCommerceCardPayment,
+  createMakeCommerceTransaction,
+  findBanklinkUrl,
+  isMakeCommerceConfigured,
+  openMakeCommerceCardCheckout,
+  savePendingMakeCommerceOrder,
+} from '../../utils/makecommerce';
+import {
   ArrowRight,
   Building,
   Check,
@@ -122,12 +130,7 @@ export const PaymentGatewayModal: React.FC = () => {
   const [selectedBank, setSelectedBank] = useState<'swedbank' | 'seb' | 'citadele' | 'luminor'>('swedbank');
   const [leaseTermMonths, setLeaseTermMonths] = useState<number>(12);
   const [firstPaymentEur, setFirstPaymentEur] = useState<number>(0);
-
-  // Card inputs (always empty by default)
-  const [cardNumber, setCardNumber] = useState('');
-  const [cardExpiry, setCardExpiry] = useState('');
-  const [cardCvc, setCardCvc] = useState('');
-  const [cardName, setCardName] = useState('');
+  const makeCommerceReady = isMakeCommerceConfigured();
 
   // Promo code
   const [promoInput, setPromoInput] = useState('');
@@ -165,12 +168,6 @@ export const PaymentGatewayModal: React.FC = () => {
       (checkoutPayload.type === 'cart' && cart.some((item) => item.type === 'rental'));
     setPaymentMethod(isRentalOrder ? 'card' : 'incredit');
     setFirstPaymentEur(0);
-
-    // Clear sensitive/card fields on every open
-    setCardNumber('');
-    setCardExpiry('');
-    setCardCvc('');
-    setCardName('');
 
     if (checkoutPayload.type === 'service' && checkoutPayload.data) {
       const job = checkoutPayload.data;
@@ -415,156 +412,168 @@ export const PaymentGatewayModal: React.FC = () => {
     setActiveStep(4);
   };
 
-  const formatCardNumberInput = (val: string) => {
-    const digits = val.replace(/\D/g, '').slice(0, 16);
-    return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
-  };
-
-  const formatExpiryInput = (val: string) => {
-    const digits = val.replace(/\D/g, '').slice(0, 4);
-    if (digits.length <= 2) return digits;
-    return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-  };
-
-  const handleSubmitOrder = (e: React.FormEvent) => {
+  const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setStepError(null);
-
-    if (paymentMethod === 'card') {
-      const cardDigits = cardNumber.replace(/\D/g, '');
-      if (!cardName.trim()) {
-        setStepError('Lūdzu, ievadi kartes īpašnieka vārdu un uzvārdu.');
-        return;
-      }
-      if (cardDigits.length < 12) {
-        setStepError('Lūdzu, ievadi derīgu bankas kartes numuru.');
-        return;
-      }
-      if (cardExpiry.length < 4 || cardCvc.replace(/\D/g, '').length < 3) {
-        setStepError('Lūdzu, pārbaudi kartes derīguma termiņu un CVC kodu.');
-        return;
-      }
-    }
-
     setIsProcessing(true);
 
-    setTimeout(() => {
-      setIsProcessing(false);
-      const orderNum = `VV-ORD-${Math.floor(1000 + Math.random() * 9000)}`;
-      const fullName = `${firstName.trim()} ${lastName.trim()}`.trim() || 'Klients';
-      const digitsOnly = cardNumber.replace(/\D/g, '');
+    const orderNum = `VV-ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+    const fullName = `${firstName.trim()} ${lastName.trim()}`.trim() || 'Klients';
 
-      const resolvedMethod =
-        paymentMethod === 'incredit'
-          ? `Incredit nomaksa (${leaseTermMonths} mēn. · ~${formatPrice(monthlyIncreditEur)}/mēn.${
-              clampedFirstPayment > 0 ? ` · Pirmā iemaksa ${formatPrice(clampedFirstPayment)}` : ''
-            })`
-          : paymentMethod === 'card'
-            ? digitsOnly.length >= 4
-              ? `Bankas karte (••• ${digitsOnly.slice(-4)})`
-              : 'Bankas karte (Visa / Mastercard)'
-            : `${selectedBank.toUpperCase()} internetbanka`;
+    const resolvedMethod =
+      paymentMethod === 'incredit'
+        ? `Incredit nomaksa (${leaseTermMonths} mēn. · ~${formatPrice(monthlyIncreditEur)}/mēn.${
+            clampedFirstPayment > 0 ? ` · Pirmā iemaksa ${formatPrice(clampedFirstPayment)}` : ''
+          })`
+        : paymentMethod === 'card'
+          ? 'Bankas karte (Visa / Mastercard · MakeCommerce)'
+          : `${selectedBank.toUpperCase()} internetbanka (MakeCommerce)`;
 
-      const guaranteeDuration =
-        checkoutPayload.type === 'rental'
+    const guaranteeDuration =
+      checkoutPayload.type === 'rental'
+        ? 0
+        : checkoutPayload.type === 'single_bike' && checkoutPayload.data?.assemblyOption === 'box'
           ? 0
-          : checkoutPayload.type === 'single_bike' && checkoutPayload.data?.assemblyOption === 'box'
-            ? 0
-            : 24;
+          : 24;
 
-      const fullAddress =
-        addressMode === 'store' || selectedDeliveryConfig.methodType === 'store_pickup'
-          ? 'Saņemšana veikalā Rindas iela 44, Ventspils'
-          : [streetAddress.trim(), city.trim(), postalCode.trim()].filter(Boolean).join(', ');
+    const fullAddress =
+      addressMode === 'store' || selectedDeliveryConfig.methodType === 'store_pickup'
+        ? 'Saņemšana veikalā Rindas iela 44, Ventspils'
+        : [streetAddress.trim(), city.trim(), postalCode.trim()].filter(Boolean).join(', ');
 
-      const newOrder: OrderRecord = {
-        id: `ord_${Date.now()}`,
-        orderNumber: orderNum,
-        createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-        items: summaryItems.map((it) => ({
-          id: it.id,
-          type: it.type,
-          productId: it.productId,
-          name: it.name,
-          priceEur: it.priceEur,
-          quantity: it.quantity,
-          image: it.image,
-          details: it.details,
-        })),
-        subtotalEur: afterDiscountEur,
-        shippingEur,
-        totalEur: grandTotalEur,
-        currency,
-        customer: {
-          name: customerType === 'company' && companyName ? `${fullName} (${companyName})` : fullName,
-          email: customerEmail.trim(),
-          phone: customerPhone.trim(),
-          address: fullAddress,
-          city: addressMode === 'store' ? 'Ventspils' : city.trim() || 'Ventspils / Talsu rajons',
+    const newOrder: OrderRecord = {
+      id: `ord_${Date.now()}`,
+      orderNumber: orderNum,
+      createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
+      items: summaryItems.map((it) => ({
+        id: it.id,
+        type: it.type,
+        productId: it.productId,
+        name: it.name,
+        priceEur: it.priceEur,
+        quantity: it.quantity,
+        image: it.image,
+        details: it.details,
+      })),
+      subtotalEur: afterDiscountEur,
+      shippingEur,
+      totalEur: grandTotalEur,
+      currency,
+      customer: {
+        name: customerType === 'company' && companyName ? `${fullName} (${companyName})` : fullName,
+        email: customerEmail.trim(),
+        phone: customerPhone.trim(),
+        address: fullAddress,
+        city: addressMode === 'store' ? 'Ventspils' : city.trim() || 'Ventspils / Talsu rajons',
+      },
+      deliveryMethod: selectedDeliveryConfig.methodType,
+      paymentStatus: 'pending',
+      paymentMethod: resolvedMethod,
+      trackingCode: `TRK-${Math.floor(100000 + Math.random() * 900000)}`,
+      guaranteeCertificates: [
+        {
+          itemName: checkoutPayload.title,
+          durationMonths: guaranteeDuration,
+          code:
+            checkoutPayload.type === 'rental'
+              ? `NOMA-${Math.floor(1000 + Math.random() * 9000)}`
+              : guaranteeDuration > 0
+                ? `CERT-${Math.floor(1000 + Math.random() * 9000)}`
+                : 'BEZ-GARANTIJAS-KASTE',
         },
-        deliveryMethod: selectedDeliveryConfig.methodType,
-        paymentStatus: paymentMethod === 'card' || paymentMethod === 'banklink' ? 'paid' : 'pending',
-        paymentMethod: resolvedMethod,
-        trackingCode: `TRK-${Math.floor(100000 + Math.random() * 900000)}`,
-        guaranteeCertificates: [
-          {
-            itemName: checkoutPayload.title,
-            durationMonths: guaranteeDuration,
-            code:
-              checkoutPayload.type === 'rental'
-                ? `NOMA-${Math.floor(1000 + Math.random() * 9000)}`
-                : guaranteeDuration > 0
-                  ? `CERT-${Math.floor(1000 + Math.random() * 9000)}`
-                  : 'BEZ-GARANTIJAS-KASTE',
-          },
-        ],
-      };
+      ],
+    };
 
+    const invoicePayload: InvoiceDispatchPayload = {
+      orderNumber: orderNum,
+      createdAt: newOrder.createdAt,
+      customerName: newOrder.customer.name,
+      customerEmail: customerEmail.trim(),
+      customerPhone: customerPhone.trim(),
+      address: fullAddress,
+      deliveryLabel: selectedDeliveryConfig.title,
+      paymentMethodLabel: resolvedMethod,
+      items: summaryItems.map((it) => ({
+        name: it.name,
+        details: it.details,
+        quantity: it.quantity,
+        unitPriceFormatted: formatPrice(it.priceEur),
+        lineTotalFormatted: formatPrice(it.priceEur * it.quantity),
+      })),
+      subtotalFormatted: formatPrice(subtotalEur),
+      discountFormatted: discountEur > 0 ? formatPrice(discountEur) : undefined,
+      shippingFormatted: shippingEur === 0 ? 'Bezmaksas (€0)' : formatPrice(shippingEur),
+      totalFormatted: formatPrice(grandTotalEur),
+      notes: [
+        checkoutPayload.type === 'service' && checkoutPayload.data?.trackingCode
+          ? `Servisa kods: ${checkoutPayload.data.trackingCode}`
+          : '',
+        checkoutPayload.type === 'service' && checkoutPayload.data?.bikeModel
+          ? `Velosipēds: ${checkoutPayload.data.bikeModel}`
+          : '',
+        checkoutPayload.type === 'service' && checkoutPayload.data?.bikeSerial
+          ? `Rāmja Nr.: ${checkoutPayload.data.bikeSerial}`
+          : '',
+        checkoutPayload.type === 'service' && checkoutPayload.data?.pickupLocation?.preferredDate
+          ? `Savākšana: ${checkoutPayload.data.pickupLocation.preferredDate} ${checkoutPayload.data.pickupLocation.preferredTimeSlot || ''}`.trim()
+          : '',
+        deliveryNotes.trim() ? `Piegādes piezīme: ${deliveryNotes.trim()}` : '',
+        companyRegNo.trim() ? `Uzņēmuma Reģ./PVN Nr.: ${companyRegNo.trim()}` : '',
+      ]
+        .filter(Boolean)
+        .join(' | '),
+      kind: checkoutPayload.type === 'service' ? 'service' : 'order',
+    };
+
+    try {
+      if ((paymentMethod === 'card' || paymentMethod === 'banklink') && makeCommerceReady) {
+        const tx = await createMakeCommerceTransaction({
+          amountEur: grandTotalEur,
+          currency: 'EUR',
+          reference: orderNum,
+          email: customerEmail.trim(),
+          merchantData: orderNum,
+        });
+
+        savePendingMakeCommerceOrder({
+          order: newOrder,
+          invoicePayload,
+          clearCartOnSuccess: checkoutPayload.type === 'cart',
+          transactionId: tx.id,
+        });
+
+        if (paymentMethod === 'banklink') {
+          const bankUrl = findBanklinkUrl(tx.paymentMethods, selectedBank);
+          if (!bankUrl) {
+            throw new Error(`Izvēlētā banka (${selectedBank.toUpperCase()}) šobrīd nav pieejama MakeCommerce sarakstā.`);
+          }
+          window.location.assign(bankUrl);
+          return;
+        }
+
+        const cardAuth = await openMakeCommerceCardCheckout({
+          transactionId: tx.id,
+          amountEur: grandTotalEur,
+          currency: 'EUR',
+          email: customerEmail.trim(),
+        });
+
+        await completeMakeCommerceCardPayment({
+          transactionId: cardAuth.transactionId,
+          token: cardAuth.token,
+          amountEur: grandTotalEur,
+          currency: 'EUR',
+        });
+
+        newOrder.paymentStatus = 'paid';
+      } else {
+        await new Promise((r) => setTimeout(r, 450));
+      }
+
+      setIsProcessing(false);
       addOrder(newOrder);
       setConfirmedOrder(newOrder);
       setIsSuccess(true);
-
-      const invoicePayload: InvoiceDispatchPayload = {
-        orderNumber: orderNum,
-        createdAt: newOrder.createdAt,
-        customerName: newOrder.customer.name,
-        customerEmail: customerEmail.trim(),
-        customerPhone: customerPhone.trim(),
-        address: fullAddress,
-        deliveryLabel: selectedDeliveryConfig.title,
-        paymentMethodLabel: resolvedMethod,
-        items: summaryItems.map((it) => ({
-          name: it.name,
-          details: it.details,
-          quantity: it.quantity,
-          unitPriceFormatted: formatPrice(it.priceEur),
-          lineTotalFormatted: formatPrice(it.priceEur * it.quantity),
-        })),
-        subtotalFormatted: formatPrice(subtotalEur),
-        discountFormatted: discountEur > 0 ? formatPrice(discountEur) : undefined,
-        shippingFormatted: shippingEur === 0 ? 'Bezmaksas (€0)' : formatPrice(shippingEur),
-        totalFormatted: formatPrice(grandTotalEur),
-        notes: [
-          checkoutPayload.type === 'service' && checkoutPayload.data?.trackingCode
-            ? `Servisa kods: ${checkoutPayload.data.trackingCode}`
-            : '',
-          checkoutPayload.type === 'service' && checkoutPayload.data?.bikeModel
-            ? `Velosipēds: ${checkoutPayload.data.bikeModel}`
-            : '',
-          checkoutPayload.type === 'service' && checkoutPayload.data?.bikeSerial
-            ? `Rāmja Nr.: ${checkoutPayload.data.bikeSerial}`
-            : '',
-          checkoutPayload.type === 'service' && checkoutPayload.data?.pickupLocation?.preferredDate
-            ? `Savākšana: ${checkoutPayload.data.pickupLocation.preferredDate} ${checkoutPayload.data.pickupLocation.preferredTimeSlot || ''}`.trim()
-            : '',
-          deliveryNotes.trim() ? `Piegādes piezīme: ${deliveryNotes.trim()}` : '',
-          companyRegNo.trim() ? `Uzņēmuma Reģ./PVN Nr.: ${companyRegNo.trim()}` : '',
-        ]
-          .filter(Boolean)
-          .join(' | '),
-        kind: checkoutPayload.type === 'service' ? 'service' : 'order',
-      };
-
       setLastInvoicePayload(invoicePayload);
       setEmailDispatchState('sending');
       setEmailProviderDown(false);
@@ -589,7 +598,14 @@ export const PaymentGatewayModal: React.FC = () => {
       if (checkoutPayload.type === 'cart') {
         clearCart();
       }
-    }, 700);
+    } catch (err: unknown) {
+      setIsProcessing(false);
+      setStepError(
+        err instanceof Error
+          ? err.message
+          : 'Maksājuma apstrāde neizdevās. Lūdzu, mēģiniet vēlreiz vai izvēlieties citu maksājuma veidu.'
+      );
+    }
   };
 
   const handleClose = () => {
@@ -656,7 +672,9 @@ export const PaymentGatewayModal: React.FC = () => {
                 <h3 className="text-2xl font-bold text-stone-950 font-heading">
                   {paymentMethod === 'incredit'
                     ? 'Pasūtījums reģistrēts Incredit nomaksai!'
-                    : 'Maksājums apstiprināts un pasūtījums pieņemts!'}
+                    : confirmedOrder.paymentStatus === 'paid'
+                      ? 'Maksājums apstiprināts un pasūtījums pieņemts!'
+                      : 'Pasūtījums reģistrēts!'}
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
                   Paldies, <strong className="text-stone-900">{confirmedOrder.customer.name}</strong>! Jūsu pasūtījuma
@@ -1654,54 +1672,23 @@ export const PaymentGatewayModal: React.FC = () => {
                         </label>
 
                         {paymentMethod === 'card' && (
-                          <div className="p-4 bg-stone-50 border-t border-stone-200 space-y-3">
-                            <div>
-                              <label className="block text-stone-700 font-medium mb-1">
-                                Kartes īpašnieka Vārds, Uzvārds *
-                              </label>
-                              <input
-                                type="text"
-                                value={cardName}
-                                onChange={(e) => setCardName(e.target.value)}
-                                placeholder="Vārds Uzvārds"
-                                className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-xs"
-                              />
-                            </div>
-                            <div>
-                              <label className="block text-stone-700 font-medium mb-1">Kartes numurs *</label>
-                              <input
-                                type="text"
-                                inputMode="numeric"
-                                value={cardNumber}
-                                onChange={(e) => setCardNumber(formatCardNumberInput(e.target.value))}
-                                placeholder="0000 0000 0000 0000"
-                                className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-xs font-mono"
-                              />
-                            </div>
-                            <div className="grid grid-cols-2 gap-3">
-                              <div>
-                                <label className="block text-stone-700 font-medium mb-1">Derīguma termiņš MM/GG *</label>
-                                <input
-                                  type="text"
-                                  inputMode="numeric"
-                                  value={cardExpiry}
-                                  onChange={(e) => setCardExpiry(formatExpiryInput(e.target.value))}
-                                  placeholder="MM/GG"
-                                  className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-xs font-mono"
-                                />
+                          <div className="p-4 bg-stone-50 border-t border-stone-200 space-y-2.5">
+                            <div className="bg-white border border-stone-200 rounded-lg p-3 space-y-1.5 text-xs text-stone-700">
+                              <div className="font-bold text-stone-950 flex items-center gap-1.5">
+                                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                                <span>Droša MakeCommerce (PCI-DSS) kartes apmaksa</span>
                               </div>
-                              <div>
-                                <label className="block text-stone-700 font-medium mb-1">CVC drošības kods *</label>
-                                <input
-                                  type="password"
-                                  inputMode="numeric"
-                                  maxLength={4}
-                                  value={cardCvc}
-                                  onChange={(e) => setCardCvc(e.target.value.replace(/\D/g, ''))}
-                                  placeholder="•••"
-                                  className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-xs font-mono"
-                                />
-                              </div>
+                              <p className="text-[11px] text-stone-600 leading-relaxed">
+                                Nospiežot apmaksas pogu, atvērsies drošs MakeCommerce (Maksekeskus AS) šifrēts logs
+                                karšu datu ievadei un 3D Secure apstiprinājumam (Visa / Mastercard). VentVelo neievāc un
+                                neglabā Jūsu kartes numuru vai CVC kodu.
+                              </p>
+                              {!makeCommerceReady && (
+                                <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5">
+                                  Tiešsaistes MakeCommerce karšu vārteja tiks pieslēgta tūlīt pēc HTTPS aktivizēšanas —
+                                  šobrīd pasūtījums tiks reģistrēts ar rēķina nosūtīšanu uz Jūsu e-pastu.
+                                </p>
+                              )}
                             </div>
                           </div>
                         )}
