@@ -57,8 +57,13 @@ export function isMakeCommerceConfigured(): boolean {
 
 export function findBanklinkUrl(
   paymentMethods: MakeCommerceTransactionResponse['paymentMethods'],
-  bankId: 'swedbank' | 'seb' | 'citadele' | 'luminor'
+  bankId: 'swedbank' | 'seb' | 'citadele' | 'luminor' | 'revolut' | 'other'
 ): string | null {
+  if (bankId === 'other') {
+    const redirect = paymentMethods?.other?.find((o) => o.name === 'redirect' && o.url);
+    return redirect?.url || null;
+  }
+
   const links = paymentMethods?.banklinks || [];
   const lvFirst = links.filter((b) => (b.country || 'lv').toLowerCase() === 'lv');
   const pool = lvFirst.length > 0 ? lvFirst : links;
@@ -69,6 +74,20 @@ export function findBanklinkUrl(
     return aliases.some((a) => label.includes(a));
   });
   return match?.url || null;
+}
+
+export function hasMakeCommerceCardsEnabled(
+  paymentMethods: MakeCommerceTransactionResponse['paymentMethods']
+): boolean {
+  return Boolean(paymentMethods?.cards && paymentMethods.cards.length > 0);
+}
+
+export function findMakeCommerceCardFallbackUrl(
+  paymentMethods: MakeCommerceTransactionResponse['paymentMethods']
+): string | null {
+  const cardRedirect = paymentMethods?.cards?.find((c) => Boolean(c.url))?.url;
+  if (cardRedirect) return cardRedirect;
+  return paymentMethods?.other?.find((o) => o.name === 'redirect' && o.url)?.url || null;
 }
 
 export async function createMakeCommerceTransaction(params: {

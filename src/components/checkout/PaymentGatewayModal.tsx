@@ -14,6 +14,8 @@ import {
   completeMakeCommerceCardPayment,
   createMakeCommerceTransaction,
   findBanklinkUrl,
+  findMakeCommerceCardFallbackUrl,
+  hasMakeCommerceCardsEnabled,
   isMakeCommerceConfigured,
   openMakeCommerceCardCheckout,
   savePendingMakeCommerceOrder,
@@ -127,7 +129,9 @@ export const PaymentGatewayModal: React.FC = () => {
 
   // Step 4: Maksājums
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('banklink');
-  const [selectedBank, setSelectedBank] = useState<'swedbank' | 'seb' | 'citadele' | 'luminor'>('swedbank');
+  const [selectedBank, setSelectedBank] = useState<
+    'swedbank' | 'seb' | 'citadele' | 'luminor' | 'revolut' | 'other'
+  >('swedbank');
   const [leaseTermMonths, setLeaseTermMonths] = useState<number>(12);
   const [firstPaymentEur, setFirstPaymentEur] = useState<number>(0);
   const makeCommerceReady = isMakeCommerceConfigured();
@@ -548,12 +552,28 @@ export const PaymentGatewayModal: React.FC = () => {
           return;
         }
 
-        const cardAuth = await openMakeCommerceCardCheckout({
-          transactionId: tx.id,
-          amountEur: grandTotalEur,
-          currency: 'EUR',
-          email: customerEmail.trim(),
-        });
+        if (!hasMakeCommerceCardsEnabled(tx.paymentMethods)) {
+          throw new Error(
+            'MakeCommerce šim veikalam vēl nav aktivizējis Visa/Mastercard karšu apmaksu — lūdzu, izvēlieties Internetbanku (BankLink) vai sazinieties ar MakeCommerce atbalstu, lai pieslēgtu karšu maksājumus domēnam ventvelo.lv.'
+          );
+        }
+
+        let cardAuth: { token?: string; transactionId: string; status?: string };
+        try {
+          cardAuth = await openMakeCommerceCardCheckout({
+            transactionId: tx.id,
+            amountEur: grandTotalEur,
+            currency: 'EUR',
+            email: customerEmail.trim(),
+          });
+        } catch (iframeErr) {
+          const fallbackUrl = findMakeCommerceCardFallbackUrl(tx.paymentMethods);
+          if (fallbackUrl && iframeErr instanceof Error && !iframeErr.message.includes('atcelts')) {
+            window.location.assign(fallbackUrl);
+            return;
+          }
+          throw iframeErr;
+        }
 
         if (cardAuth.token || cardAuth.status?.toUpperCase() !== 'COMPLETED') {
           await completeMakeCommerceCardPayment({
@@ -617,6 +637,8 @@ export const PaymentGatewayModal: React.FC = () => {
     seb: 'SEB banka',
     citadele: 'Citadele',
     luminor: 'Luminor',
+    revolut: 'Revolut',
+    other: 'Cita banka (MakeCommerce)',
   };
 
   const getSubmitButtonLabel = () => {
@@ -1574,12 +1596,14 @@ export const PaymentGatewayModal: React.FC = () => {
 
                         {paymentMethod === 'banklink' && (
                           <div className="p-4 bg-stone-50 border-t border-stone-200 space-y-3">
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                               {[
                                 { id: 'swedbank', name: 'Swedbank' },
                                 { id: 'seb', name: 'SEB banka' },
                                 { id: 'citadele', name: 'Citadele' },
                                 { id: 'luminor', name: 'Luminor' },
+                                { id: 'revolut', name: 'Revolut' },
+                                { id: 'other', name: 'Wise / Paysera / citas' },
                               ].map((bank) => (
                                 <button
                                   key={bank.id}
