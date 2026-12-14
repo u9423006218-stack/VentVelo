@@ -962,7 +962,7 @@ export const PaymentGatewayModal: React.FC = () => {
                   <p className="leading-relaxed">
                     {isRentalCheckout
                       ? 'Jautājumi par nomu vai piegādi? '
-                      : 'Jautājumi par Incredit nomaksu vai piegādi? '}
+                      : 'Jautājumi par apmaksu vai piegādi? '}
                     <a
                       href="https://wa.me/37127583888"
                       target="_blank"

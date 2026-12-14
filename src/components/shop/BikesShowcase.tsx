@@ -1336,7 +1336,7 @@ export const BikesShowcase: React.FC = () => {
                     </div>
                   </div>
                   <p className="text-[11px] text-emerald-100/85 leading-relaxed">
-                    Nākamajā solī vari izvēlēties Incredit nomaksu (6–36 mēn.) ar sev vēlamo pirmo iemaksu. VentVelo — 18 gadi pieredzes Ventspilī!
+                    Nākamajā solī vari ērti apmaksāt ar Internetbanku (BankLink), bankas karti vai izvēlēties Incredit nomaksu (6–36 mēn.). VentVelo — 18 gadi pieredzes Ventspilī!
                   </p>
                 </div>
               </div>

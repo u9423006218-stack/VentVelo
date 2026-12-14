@@ -145,15 +145,15 @@ export const SecurityModal: React.FC = () => {
                     <li className="flex items-start gap-1.5">
                       <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                       <span>
-                        <strong>Bankas karte (Visa / Mastercard):</strong> tūlītēja tiešsaistes apmaksa ar 3D Secure
-                        autentifikāciju un PCI-DSS 1. līmeņa drošību.
+                        <strong>Internetbanka (BankLink):</strong> tiešie maksājumi caur Swedbank, SEB, Citadele un
+                        Luminor ar Smart-ID vai kodu kalkulatoru (caur MakeCommerce).
                       </span>
                     </li>
                     <li className="flex items-start gap-1.5">
                       <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                       <span>
-                        <strong>Internetbanka (BankLink):</strong> tiešie maksājumi caur Swedbank, SEB, Citadele un
-                        Luminor ar Smart-ID vai kodu kalkulatoru.
+                        <strong>Bankas karte (Visa / Mastercard):</strong> tūlītēja tiešsaistes apmaksa ar 3D Secure
+                        autentifikāciju un PCI-DSS 1. līmeņa drošību caur MakeCommerce.
                       </span>
                     </li>
                     <li className="flex items-start gap-1.5">

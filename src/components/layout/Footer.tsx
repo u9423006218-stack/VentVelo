@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
           </p>
           <div className="flex items-center gap-2 pt-2 text-xs text-stone-400">
             <CreditCard className="w-4 h-4 text-stone-500 shrink-0" />
-            <span>MakeCommerce · Incredit · Swedbank · SEB · Citadele · Luminor · Visa · Mastercard</span>
+            <span>MakeCommerce · Swedbank · SEB · Citadele · Luminor · Visa · Mastercard · Incredit</span>
           </div>
         </div>
 
