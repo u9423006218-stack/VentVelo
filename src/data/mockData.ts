@@ -20,6 +20,7 @@ import storeGravelImg from '../assets/images/store_curated_gravel_bike_179434003
 import accessoriesGearImg from '../assets/images/accessories_gear_collection_1794340031799.jpg';
 import { PARTNER_BIKES } from './partnerBikes';
 import { BAP_BIKES } from './bapBikes';
+import { KTM_BIKES } from './ktmBikes';
 
 export const CURRENCY_RATES: Record<Currency, CurrencyRate> = {
   EUR: { symbol: '€', rate: 1.0, label: 'EUR (€)' },
@@ -197,6 +198,7 @@ const PREOWNED_WORKSHOP_BIKE: BikeProduct = {
 };
 
 export const BIKES_FOR_SALE: BikeProduct[] = [
+  ...KTM_BIKES,
   ...PARTNER_BIKES,
   ...BAP_BIKES,
   PREOWNED_WORKSHOP_BIKE,

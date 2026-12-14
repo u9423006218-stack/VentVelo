@@ -98,7 +98,7 @@ function interleaveFeatured(bikes: BikeProduct[]): BikeProduct[] {
 
 function matchesSizeFilter(sizes: string[], filterVal: string): boolean {
   if (filterVal === 'Visi') return true;
-  if (/^(XS|S|M|L|XL)$/i.test(filterVal)) {
+  if (/^(XS|S|M|L|XL|XXL)$/i.test(filterVal)) {
     const re = new RegExp(`\\b${filterVal}\\b`, 'i');
     return sizes.some((s) => re.test(s));
   }
@@ -194,7 +194,7 @@ export const BikesShowcase: React.FC = () => {
     {
       id: 'KALNU VELOSIPĒDI (MTB)',
       title: 'Kalnu (MTB)',
-      subtitle: 'DRAG, Raymon, Unibike, Tabou, Romet · 26"–29"',
+      subtitle: 'KTM, DRAG, Raymon, Unibike, Tabou, Romet · 26"–29"',
       fallbackImage: catMtbImg,
     },
     {
@@ -469,7 +469,7 @@ export const BikesShowcase: React.FC = () => {
       label: 'Rāmja izmērs',
       value: selectedSizeFilter,
       onChange: setSelectedSizeFilter,
-      options: ['Visi', '12"', '14"', '16"', '18"', '20"', '24"', '26"', 'XS', 'S', 'M', 'L', 'XL', 'One Size'],
+      options: ['Visi', '12"', '14"', '16"', '18"', '20"', '24"', '26"', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'One Size'],
     },
     {
       key: 'wheelSize',
@@ -615,7 +615,7 @@ export const BikesShowcase: React.FC = () => {
               Velosipēdu salons un katalogs ar garantiju
             </h2>
             <p className="text-stone-300 text-sm leading-relaxed">
-              Pieejamie DRAG, Cicli Adriatica, Bianchi, Raymon, Unibike, Romet, Tabou, Ecobike, PUKY, S&apos;COOL un Karbon modeļi ar tiešo noliktavas uzskaiti. Izvēlies pasūtīt riteni oriģinālajā kastē vai uztici meistaram pilnu montāžu ar oficiālu garantiju par €35.
+              Pieejamie KTM, DRAG, Cicli Adriatica, Bianchi, Raymon, Unibike, Romet, Tabou, Ecobike, PUKY, S&apos;COOL un Karbon modeļi ar tiešo noliktavas uzskaiti. Izvēlies pasūtīt riteni oriģinālajā kastē vai uztici meistaram pilnu montāžu ar oficiālu garantiju par €35.
             </p>
           </div>
 
