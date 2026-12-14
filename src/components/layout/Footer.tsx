@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { ENABLE_INCREDIT_LEASING } from '../../config/features';
+import { ENABLE_CARD_PAYMENTS, ENABLE_INCREDIT_LEASING } from '../../config/features';
 import { 
   ShieldCheck, 
   MapPin, 
@@ -46,7 +46,9 @@ export const Footer: React.FC = () => {
             <div>
               <h4 className="text-stone-100 font-semibold text-sm">Droši norēķini vairākās valūtās</h4>
               <p className="text-stone-400 text-xs mt-1 leading-relaxed">
-                256-bitu SSL šifrēti maksājumi EUR, USD, GBP, PLN un SEK valūtās caur Latvijas komercbanku BankLink vai ar bankas karti.
+                {ENABLE_CARD_PAYMENTS
+                  ? '256-bitu SSL šifrēti maksājumi EUR, USD, GBP, PLN un SEK valūtās caur Latvijas komercbanku BankLink vai ar bankas karti.'
+                  : '256-bitu SSL šifrēti maksājumi EUR, USD, GBP, PLN un SEK valūtās caur Latvijas komercbanku BankLink (MakeCommerce).'}
               </p>
             </div>
           </div>
@@ -67,9 +69,11 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-2 pt-2 text-xs text-stone-400">
             <CreditCard className="w-4 h-4 text-stone-500 shrink-0" />
             <span>
-              {ENABLE_INCREDIT_LEASING
-                ? 'MakeCommerce · Swedbank · SEB · Citadele · Luminor · Visa · Mastercard · Incredit'
-                : 'MakeCommerce · Swedbank · SEB · Citadele · Luminor · Visa · Mastercard'}
+              {[
+                'MakeCommerce · Swedbank · SEB · Citadele · Luminor · Revolut',
+                ...(ENABLE_CARD_PAYMENTS ? ['Visa · Mastercard'] : []),
+                ...(ENABLE_INCREDIT_LEASING ? ['Incredit'] : []),
+              ].join(' · ')}
             </span>
           </div>
         </div>

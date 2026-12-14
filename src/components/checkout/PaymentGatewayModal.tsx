@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { ENABLE_INCREDIT_LEASING } from '../../config/features';
+import { ENABLE_CARD_PAYMENTS, ENABLE_INCREDIT_LEASING } from '../../config/features';
 import { CartItem, OrderRecord } from '../../types';
 import { BikeImage } from '../common/BikeImage';
 import {
@@ -407,7 +407,10 @@ export const PaymentGatewayModal: React.FC = () => {
 
   const handleStep3Continue = () => {
     setStepError(null);
-    if ((!ENABLE_INCREDIT_LEASING || isRentalCheckout) && paymentMethod === 'incredit') {
+    if (
+      ((!ENABLE_INCREDIT_LEASING || isRentalCheckout) && paymentMethod === 'incredit') ||
+      (!ENABLE_CARD_PAYMENTS && paymentMethod === 'card')
+    ) {
       setPaymentMethod('banklink');
     }
     setUnlockedStep(4);
@@ -423,7 +426,10 @@ export const PaymentGatewayModal: React.FC = () => {
     const fullName = `${firstName.trim()} ${lastName.trim()}`.trim() || 'Klients';
 
     const activeMethod: PaymentMethodType =
-      !ENABLE_INCREDIT_LEASING && paymentMethod === 'incredit' ? 'banklink' : paymentMethod;
+      (!ENABLE_INCREDIT_LEASING && paymentMethod === 'incredit') ||
+      (!ENABLE_CARD_PAYMENTS && paymentMethod === 'card')
+        ? 'banklink'
+        : paymentMethod;
 
     const resolvedMethod =
       activeMethod === 'incredit'
@@ -1546,9 +1552,11 @@ export const PaymentGatewayModal: React.FC = () => {
                         <h3 className="font-bold text-sm sm:text-base text-stone-950 font-heading">Maksājums</h3>
                         {activeStep !== 4 && (
                           <p className="text-xs text-stone-500 mt-0.5">
-                            {isRentalCheckout || !ENABLE_INCREDIT_LEASING
-                              ? 'Internetbanka · Bankas karte'
-                              : 'Internetbanka · Bankas karte · Incredit nomaksa'}
+                            {[
+                              'Internetbanka (BankLink)',
+                              ...(ENABLE_CARD_PAYMENTS ? ['Bankas karte'] : []),
+                              ...(ENABLE_INCREDIT_LEASING && !isRentalCheckout ? ['Incredit nomaksa'] : []),
+                            ].join(' · ')}
                           </p>
                         )}
                       </div>
@@ -1558,11 +1566,13 @@ export const PaymentGatewayModal: React.FC = () => {
                   {activeStep === 4 && (
                     <form onSubmit={handleSubmitOrder} className="p-5 sm:p-6 space-y-4 text-xs">
                       <p className="text-stone-600 leading-relaxed">
-                        {isRentalCheckout
-                          ? 'Izvēlies sev piemērotāko apmaksas veidu velosipēda nomai.'
-                          : ENABLE_INCREDIT_LEASING
-                            ? 'Izvēlies sev piemērotāko norēķinu veidu — atverot konkrēto sadaļu, redzēsi precīzus nosacījumus un mēneša maksājumu aprēķinu.'
-                            : 'Izvēlies sev piemērotāko norēķinu veidu caur MakeCommerce.'}
+                        {!ENABLE_CARD_PAYMENTS && (!ENABLE_INCREDIT_LEASING || isRentalCheckout)
+                          ? 'Izvēlies savu internetbanku drošai tiešsaistes apmaksai caur MakeCommerce (Smart-ID / kodu kalkulators).'
+                          : isRentalCheckout
+                            ? 'Izvēlies sev piemērotāko apmaksas veidu velosipēda nomai.'
+                            : ENABLE_INCREDIT_LEASING
+                              ? 'Izvēlies sev piemērotāko norēķinu veidu — atverot konkrēto sadaļu, redzēsi precīzus nosacījumus un mēneša maksājumu aprēķinu.'
+                              : 'Izvēlies sev piemērotāko norēķinu veidu caur MakeCommerce.'}
                       </p>
 
                       {/* 1. INTERNETBANKA (BANKLINK) */}
@@ -1636,62 +1646,64 @@ export const PaymentGatewayModal: React.FC = () => {
                       </div>
 
                       {/* 2. BANKAS KARTE */}
-                      <div
-                        className={`rounded-xl border transition-all overflow-hidden ${
-                          paymentMethod === 'card' ? 'border-stone-900 ring-1 ring-stone-900/20' : 'border-stone-200'
-                        }`}
-                      >
-                        <label
-                          onClick={() => setPaymentMethod('card')}
-                          className={`p-4 flex items-center justify-between gap-3 cursor-pointer ${
-                            paymentMethod === 'card' ? 'bg-stone-50' : 'bg-white hover:bg-stone-50'
+                      {ENABLE_CARD_PAYMENTS && (
+                        <div
+                          className={`rounded-xl border transition-all overflow-hidden ${
+                            paymentMethod === 'card' ? 'border-stone-900 ring-1 ring-stone-900/20' : 'border-stone-200'
                           }`}
                         >
-                          <div className="flex items-center gap-3">
-                            <input
-                              type="radio"
-                              name="paymentMethod"
-                              checked={paymentMethod === 'card'}
-                              onChange={() => setPaymentMethod('card')}
-                              className="accent-stone-900"
-                            />
-                            <div>
-                              <div className="font-bold text-sm text-stone-950 flex items-center gap-1.5">
-                                <CreditCard className="w-4 h-4 text-stone-700" />
-                                <span>Bankas karte (Visa / Mastercard)</span>
-                              </div>
-                              <div className="text-[11px] text-stone-500">
-                                Tūlītēja tiešsaistes apmaksa ar debetkarti vai kredītkarti caur MakeCommerce
+                          <label
+                            onClick={() => setPaymentMethod('card')}
+                            className={`p-4 flex items-center justify-between gap-3 cursor-pointer ${
+                              paymentMethod === 'card' ? 'bg-stone-50' : 'bg-white hover:bg-stone-50'
+                            }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <input
+                                type="radio"
+                                name="paymentMethod"
+                                checked={paymentMethod === 'card'}
+                                onChange={() => setPaymentMethod('card')}
+                                className="accent-stone-900"
+                              />
+                              <div>
+                                <div className="font-bold text-sm text-stone-950 flex items-center gap-1.5">
+                                  <CreditCard className="w-4 h-4 text-stone-700" />
+                                  <span>Bankas karte (Visa / Mastercard)</span>
+                                </div>
+                                <div className="text-[11px] text-stone-500">
+                                  Tūlītēja tiešsaistes apmaksa ar debetkarti vai kredītkarti caur MakeCommerce
+                                </div>
                               </div>
                             </div>
-                          </div>
-                          <span className="font-mono font-bold text-stone-950 shrink-0 tabular-nums">
-                            {formatPrice(grandTotalEur)}
-                          </span>
-                        </label>
+                            <span className="font-mono font-bold text-stone-950 shrink-0 tabular-nums">
+                              {formatPrice(grandTotalEur)}
+                            </span>
+                          </label>
 
-                        {paymentMethod === 'card' && (
-                          <div className="p-4 bg-stone-50 border-t border-stone-200 space-y-2.5">
-                            <div className="bg-white border border-stone-200 rounded-lg p-3 space-y-1.5 text-xs text-stone-700">
-                              <div className="font-bold text-stone-950 flex items-center gap-1.5">
-                                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                                <span>Droša MakeCommerce (PCI-DSS) kartes apmaksa</span>
-                              </div>
-                              <p className="text-[11px] text-stone-600 leading-relaxed">
-                                Nospiežot apmaksas pogu, atvērsies drošs MakeCommerce (Maksekeskus AS) šifrēts logs
-                                karšu datu ievadei un 3D Secure apstiprinājumam (Visa / Mastercard). VentVelo neievāc un
-                                neglabā Jūsu kartes numuru vai CVC kodu.
-                              </p>
-                              {!makeCommerceReady && (
-                                <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5">
-                                  Tiešsaistes MakeCommerce karšu vārteja tiks pieslēgta tūlīt pēc HTTPS aktivizēšanas —
-                                  šobrīd pasūtījums tiks reģistrēts ar rēķina nosūtīšanu uz Jūsu e-pastu.
+                          {paymentMethod === 'card' && (
+                            <div className="p-4 bg-stone-50 border-t border-stone-200 space-y-2.5">
+                              <div className="bg-white border border-stone-200 rounded-lg p-3 space-y-1.5 text-xs text-stone-700">
+                                <div className="font-bold text-stone-950 flex items-center gap-1.5">
+                                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                                  <span>Droša MakeCommerce (PCI-DSS) kartes apmaksa</span>
+                                </div>
+                                <p className="text-[11px] text-stone-600 leading-relaxed">
+                                  Nospiežot apmaksas pogu, atvērsies drošs MakeCommerce (Maksekeskus AS) šifrēts logs
+                                  karšu datu ievadei un 3D Secure apstiprinājumam (Visa / Mastercard). VentVelo neievāc un
+                                  neglabā Jūsu kartes numuru vai CVC kodu.
                                 </p>
-                              )}
+                                {!makeCommerceReady && (
+                                  <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5">
+                                    Tiešsaistes MakeCommerce karšu vārteja tiks pieslēgta tūlīt pēc HTTPS aktivizēšanas —
+                                    šobrīd pasūtījums tiks reģistrēts ar rēķina nosūtīšanu uz Jūsu e-pastu.
+                                  </p>
+                                )}
+                              </div>
                             </div>
-                          </div>
-                        )}
-                      </div>
+                          )}
+                        </div>
+                      )}
 
                       {/* 3. INCREDIT NOMAKSA UN LĪZINGS */}
                       {ENABLE_INCREDIT_LEASING && !isRentalCheckout && (
