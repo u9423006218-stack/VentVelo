@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { ENABLE_INCREDIT_LEASING } from '../../config/features';
 import { Currency } from '../../types';
 import { 
   Wrench, 
@@ -48,10 +49,14 @@ export const Header: React.FC = () => {
                   <span>
                     <strong className="text-amber-300">Velosipēdi pārdošanā:</strong> MTB, Gravel, pilsētas, bērnu un E-velosipēdi — kastē (€0) vai meistara salikti ar garantiju (+€35)
                   </span>
-                  <span className="text-amber-500">•</span>
-                  <span>
-                    <strong className="text-amber-300">Incredit nomaksa (6–36 mēn.)</strong> · pirmā iemaksa no €0 ar Smart-ID
-                  </span>
+                  {ENABLE_INCREDIT_LEASING && (
+                    <>
+                      <span className="text-amber-500">•</span>
+                      <span>
+                        <strong className="text-amber-300">Incredit nomaksa (6–36 mēn.)</strong> · pirmā iemaksa no €0 ar Smart-ID
+                      </span>
+                    </>
+                  )}
                   <span className="text-amber-500">•</span>
                   <span>
                     <strong className="text-amber-300">Vecais ritenis kā pirmā iemaksa</strong> tikai klātienē Rindas ielā 44

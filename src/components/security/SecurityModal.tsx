@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp, SecuritySectionType } from '../../context/AppContext';
+import { ENABLE_INCREDIT_LEASING } from '../../config/features';
 import {
   X,
   ShieldCheck,
@@ -134,8 +135,8 @@ export const SecurityModal: React.FC = () => {
               <p className="text-stone-600">
                 Visas preču un servisa pakalpojumu cenas interneta veikalā ir norādītas ar iekļautu PVN (21%).
                 Norēķinus iespējams veikt EUR, kā arī GBP, USD, PLN un SEK valūtās pēc attiecīgā brīža maiņas kursa.
-                Distances pirkuma līgums starp pircēju un SIA &ldquo;RGS6&rdquo; stājas spēkā brīdī, kad pasūtījums ir
-                apmaksāts vai ir saņemts oficiāls nomaksas līguma apstiprinājums.
+                Distances pirkuma līgums starp pircēju un SIA &ldquo;RGS6&rdquo; stājas spēkā brīdī, kad pasūtījums ir{' '}
+                {ENABLE_INCREDIT_LEASING ? 'apmaksāts vai ir saņemts oficiāls nomaksas līguma apstiprinājums.' : 'apmaksāts.'}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -156,12 +157,14 @@ export const SecurityModal: React.FC = () => {
                         autentifikāciju un PCI-DSS 1. līmeņa drošību caur MakeCommerce.
                       </span>
                     </li>
-                    <li className="flex items-start gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>
-                        <strong>Incredit nomaksa (6–36 mēn.):</strong> pieejama jaunu velosipēdu iegādei ar Smart-ID / eParaksts parakstīšanu.
-                      </span>
-                    </li>
+                    {ENABLE_INCREDIT_LEASING && (
+                      <li className="flex items-start gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>
+                          <strong>Incredit nomaksa (6–36 mēn.):</strong> pieejama jaunu velosipēdu iegādei ar Smart-ID / eParaksts parakstīšanu.
+                        </span>
+                      </li>
+                    )}
                   </ul>
                 </div>
 
@@ -171,7 +174,9 @@ export const SecurityModal: React.FC = () => {
                     <li className="flex items-start gap-1.5">
                       <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                       <span>
-                        Jaunu preču pasūtījumi tiek komplektēti tikai pēc apmaksas vai Incredit līguma apstiprināšanas
+                        {ENABLE_INCREDIT_LEASING
+                          ? 'Jaunu preču pasūtījumi tiek komplektēti tikai pēc apmaksas vai Incredit līguma apstiprināšanas'
+                          : 'Jaunu preču pasūtījumi tiek komplektēti tikai pēc apmaksas saņemšanas'}{' '}
                         (pēcapmaksa skaidrā naudā kurjeram jaunu velosipēdu pasūtījumiem netiek piemērota).
                       </span>
                     </li>
@@ -363,8 +368,8 @@ export const SecurityModal: React.FC = () => {
                   <a href="mailto:ventspilsvelo@gmail.com" className="underline font-medium text-stone-900">
                     ventspilsvelo@gmail.com
                   </a>
-                  ), kā arī klātienē veikalā-darbnīcā Rindas ielā 44, Ventspilī, noformējot servisa pieņemšanas
-                  pieteikumus, pirkuma vai nomaksas dokumentus un veicot saziņu pa tālruni vai WhatsApp.
+                  ), kā arī klātienē veikalā-darbnīcā Rindas ielā 44, Ventspilī, noformējot servisa pieņemšanas{' '}
+                  {ENABLE_INCREDIT_LEASING ? 'pieteikumus, pirkuma vai nomaksas dokumentus' : 'pieteikumus un pirkuma dokumentus'} un veicot saziņu pa tālruni vai WhatsApp.
                 </p>
                 <p>
                   <strong>2.2.</strong> Apmeklējot un izmantojot internetveikalā sniegtos pakalpojumus, Jūs piekrītat, ka
@@ -472,8 +477,8 @@ export const SecurityModal: React.FC = () => {
                   <p>
                     <strong>3.5.</strong> Lai pildītu savas saistības pret Jums, Datu pārzinim ir tiesības nodot Jūsu
                     personas datus sadarbības partneriem, datu apstrādātājiem, kas veic nepieciešamo datu apstrādi mūsu
-                    uzdevumā, piemēram, grāmatvežiem, kurjerdienestiem, Incredit nomaksas pakalpojumu sniedzējam (ja
-                    izvēlaties pirkumu nomaksā) u.c. Datu apstrādātājs ir personas datu pārzinis.{' '}
+                    uzdevumā, piemēram, grāmatvežiem, kurjerdienestiem
+                    {ENABLE_INCREDIT_LEASING ? ', Incredit nomaksas pakalpojumu sniedzējam (ja izvēlaties pirkumu nomaksā)' : ''} u.c. Datu apstrādātājs ir personas datu pārzinis.{' '}
                     <strong className="text-stone-950">
                       Maksājumu apstrādi nodrošina maksājumu platforma{' '}
                       <a

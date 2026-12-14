@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { ENABLE_INCREDIT_LEASING } from '../../config/features';
 import { CartItem, OrderRecord } from '../../types';
 import { BikeImage } from '../common/BikeImage';
 import {
@@ -406,8 +407,8 @@ export const PaymentGatewayModal: React.FC = () => {
 
   const handleStep3Continue = () => {
     setStepError(null);
-    if (isRentalCheckout && paymentMethod === 'incredit') {
-      setPaymentMethod('card');
+    if ((!ENABLE_INCREDIT_LEASING || isRentalCheckout) && paymentMethod === 'incredit') {
+      setPaymentMethod('banklink');
     }
     setUnlockedStep(4);
     setActiveStep(4);
@@ -421,12 +422,15 @@ export const PaymentGatewayModal: React.FC = () => {
     const orderNum = `VV-ORD-${Math.floor(1000 + Math.random() * 9000)}`;
     const fullName = `${firstName.trim()} ${lastName.trim()}`.trim() || 'Klients';
 
+    const activeMethod: PaymentMethodType =
+      !ENABLE_INCREDIT_LEASING && paymentMethod === 'incredit' ? 'banklink' : paymentMethod;
+
     const resolvedMethod =
-      paymentMethod === 'incredit'
+      activeMethod === 'incredit'
         ? `Incredit nomaksa (${leaseTermMonths} mēn. · ~${formatPrice(monthlyIncreditEur)}/mēn.${
             clampedFirstPayment > 0 ? ` · Pirmā iemaksa ${formatPrice(clampedFirstPayment)}` : ''
           })`
-        : paymentMethod === 'card'
+        : activeMethod === 'card'
           ? 'Bankas karte (Visa / Mastercard · MakeCommerce)'
           : `${selectedBank.toUpperCase()} internetbanka (MakeCommerce)`;
 
@@ -527,7 +531,7 @@ export const PaymentGatewayModal: React.FC = () => {
     };
 
     try {
-      if ((paymentMethod === 'card' || paymentMethod === 'banklink') && makeCommerceReady) {
+      if ((activeMethod === 'card' || activeMethod === 'banklink') && makeCommerceReady) {
         const tx = await createMakeCommerceTransaction({
           amountEur: grandTotalEur,
           currency: 'EUR',
@@ -543,7 +547,7 @@ export const PaymentGatewayModal: React.FC = () => {
           transactionId: tx.id,
         });
 
-        if (paymentMethod === 'banklink') {
+        if (activeMethod === 'banklink') {
           const bankUrl = findBanklinkUrl(tx.paymentMethods, selectedBank);
           if (!bankUrl) {
             throw new Error(`Izvēlētā banka (${selectedBank.toUpperCase()}) šobrīd nav pieejama MakeCommerce sarakstā.`);
@@ -643,7 +647,7 @@ export const PaymentGatewayModal: React.FC = () => {
 
   const getSubmitButtonLabel = () => {
     if (isProcessing) return 'Sagatavo pasūtījumu...';
-    if (paymentMethod === 'incredit') {
+    if (ENABLE_INCREDIT_LEASING && paymentMethod === 'incredit') {
       return `Apstiprināt un noformēt Incredit nomaksu (~${formatPrice(monthlyIncreditEur)}/mēn.)`;
     }
     if (paymentMethod === 'card') {
@@ -691,7 +695,7 @@ export const PaymentGatewayModal: React.FC = () => {
 
               <div className="space-y-1.5">
                 <h3 className="text-2xl font-bold text-stone-950 font-heading">
-                  {paymentMethod === 'incredit'
+                  {ENABLE_INCREDIT_LEASING && paymentMethod === 'incredit'
                     ? 'Pasūtījums reģistrēts Incredit nomaksai!'
                     : confirmedOrder.paymentStatus === 'paid'
                       ? 'Maksājums apstiprināts un pasūtījums pieņemts!'
@@ -703,7 +707,7 @@ export const PaymentGatewayModal: React.FC = () => {
                 </p>
               </div>
 
-              {paymentMethod === 'incredit' && (
+              {ENABLE_INCREDIT_LEASING && paymentMethod === 'incredit' && (
                 <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-left text-xs text-stone-800 space-y-1">
                   <div className="font-bold text-stone-950">
                     Nākamais solis (Incredit nomaksa):
@@ -926,7 +930,7 @@ export const PaymentGatewayModal: React.FC = () => {
                       </span>
                     </div>
 
-                    {activeStep === 4 && !isRentalCheckout && paymentMethod === 'incredit' && (
+                    {ENABLE_INCREDIT_LEASING && activeStep === 4 && !isRentalCheckout && paymentMethod === 'incredit' && (
                       <div className="mt-2 pt-2.5 border-t border-dashed border-stone-200 space-y-1 text-[11px]">
                         {clampedFirstPayment > 0 && (
                           <div className="flex justify-between text-stone-600">
@@ -1160,7 +1164,9 @@ export const PaymentGatewayModal: React.FC = () => {
                             className="w-full px-3 py-2.5 bg-white border border-stone-300 rounded-lg text-xs focus:outline-none focus:border-stone-900"
                           />
                           <p className="text-[11px] text-stone-500 mt-1">
-                            Rēķinam, līzinga saitei un garantijas sertifikātam
+                            {ENABLE_INCREDIT_LEASING
+                              ? 'Rēķinam, līzinga saitei un garantijas sertifikātam'
+                              : 'Rēķinam un garantijas sertifikātam'}
                           </p>
                         </div>
                         <div>
@@ -1540,7 +1546,7 @@ export const PaymentGatewayModal: React.FC = () => {
                         <h3 className="font-bold text-sm sm:text-base text-stone-950 font-heading">Maksājums</h3>
                         {activeStep !== 4 && (
                           <p className="text-xs text-stone-500 mt-0.5">
-                            {isRentalCheckout
+                            {isRentalCheckout || !ENABLE_INCREDIT_LEASING
                               ? 'Internetbanka · Bankas karte'
                               : 'Internetbanka · Bankas karte · Incredit nomaksa'}
                           </p>
@@ -1554,7 +1560,9 @@ export const PaymentGatewayModal: React.FC = () => {
                       <p className="text-stone-600 leading-relaxed">
                         {isRentalCheckout
                           ? 'Izvēlies sev piemērotāko apmaksas veidu velosipēda nomai.'
-                          : 'Izvēlies sev piemērotāko norēķinu veidu — atverot konkrēto sadaļu, redzēsi precīzus nosacījumus un mēneša maksājumu aprēķinu.'}
+                          : ENABLE_INCREDIT_LEASING
+                            ? 'Izvēlies sev piemērotāko norēķinu veidu — atverot konkrēto sadaļu, redzēsi precīzus nosacījumus un mēneša maksājumu aprēķinu.'
+                            : 'Izvēlies sev piemērotāko norēķinu veidu caur MakeCommerce.'}
                       </p>
 
                       {/* 1. INTERNETBANKA (BANKLINK) */}
@@ -1686,7 +1694,7 @@ export const PaymentGatewayModal: React.FC = () => {
                       </div>
 
                       {/* 3. INCREDIT NOMAKSA UN LĪZINGS */}
-                      {!isRentalCheckout && (
+                      {ENABLE_INCREDIT_LEASING && !isRentalCheckout && (
                       <div
                         className={`rounded-xl border transition-all overflow-hidden ${
                           paymentMethod === 'incredit'

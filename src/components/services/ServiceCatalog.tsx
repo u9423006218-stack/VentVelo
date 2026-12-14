@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
+import { ENABLE_INCREDIT_LEASING } from '../../config/features';
 import { SERVICE_PACKAGES, CUSTOM_REPAIR_ITEMS, VAN_PICKUP_ZONES, WORKSHOP_BRANCHES, BIKES_FOR_SALE } from '../../data/mockData';
 import { 
   Check, 
@@ -98,25 +99,29 @@ export const ServiceCatalog: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] font-semibold text-emerald-400 tabular-nums">
-                      no {formatPrice(Math.max(12, Math.round(bike.priceEur / 24)))}/mēn.
-                    </span>
+                    {ENABLE_INCREDIT_LEASING && (
+                      <span className="text-[11px] font-semibold text-emerald-400 tabular-nums">
+                        no {formatPrice(Math.max(12, Math.round(bike.priceEur / 24)))}/mēn.
+                      </span>
+                    )}
                   </div>
                 </div>
               ))}
           </div>
 
           {/* Highlighted Incredit & Trade-in Strip right under Bike Previews */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-            <div className="bg-emerald-950/90 border border-emerald-700/70 rounded-xl p-4 flex items-start gap-3">
-              <CreditCard className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-              <div className="text-xs space-y-1">
-                <div className="font-bold text-white text-sm">Incredit nomaksa · 6–36 mēn.</div>
-                <p className="text-emerald-100/80 leading-relaxed">
-                  Līgums attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44. Pirmā iemaksa no €0.
-                </p>
+          <div className={`grid grid-cols-1 ${ENABLE_INCREDIT_LEASING ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-4 pt-2`}>
+            {ENABLE_INCREDIT_LEASING && (
+              <div className="bg-emerald-950/90 border border-emerald-700/70 rounded-xl p-4 flex items-start gap-3">
+                <CreditCard className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="text-xs space-y-1">
+                  <div className="font-bold text-white text-sm">Incredit nomaksa · 6–36 mēn.</div>
+                  <p className="text-emerald-100/80 leading-relaxed">
+                    Līgums attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44. Pirmā iemaksa no €0.
+                  </p>
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="bg-amber-500 text-stone-950 rounded-xl p-4 flex items-start gap-3">
               <CreditCard className="w-5 h-5 text-stone-900 shrink-0 mt-0.5" />

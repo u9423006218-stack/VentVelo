@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
+import { ENABLE_INCREDIT_LEASING } from '../../config/features';
 import { ChatMessage } from '../../types';
 import { 
   MessageSquare, 
@@ -23,12 +24,14 @@ export const SupportChat: React.FC = () => {
       id: 'm_1',
       sender: 'assistant',
       senderName: 'Raivis (VentVelo galvenais meistars)',
-      text: 'Čau! Esmu Raivis no VentVelo darbnīcas (strādājam Ventspilī jau 18 gadus!). Kā varu palīdzēt – meklē jaunu MTB, Gravel, pilsētas vai bērnu riteni, interesē salikšana par €35 ar garantiju, līzings vai servisa busiņš?',
+      text: ENABLE_INCREDIT_LEASING
+        ? 'Čau! Esmu Raivis no VentVelo darbnīcas (strādājam Ventspilī jau 18 gadus!). Kā varu palīdzēt – meklē jaunu MTB, Gravel, pilsētas vai bērnu riteni, interesē salikšana par €35 ar garantiju, līzings vai servisa busiņš?'
+        : 'Čau! Esmu Raivis no VentVelo darbnīcas (strādājam Ventspilī jau 18 gadus!). Kā varu palīdzēt – meklē jaunu MTB, Gravel, pilsētas vai bērnu riteni, interesē salikšana par €35 ar garantiju vai servisa busiņš?',
       timestamp: 'Tikko',
       quickReplies: [
         'Kaste €0 vai salikts €35?',
         'Vecais ritenis kā pirmā iemaksa',
-        'Incredit nomaksa',
+        ...(ENABLE_INCREDIT_LEASING ? ['Incredit nomaksa'] : []),
         'Kā darbojas servisa busiņš?',
       ],
     },
@@ -76,7 +79,9 @@ export const SupportChat: React.FC = () => {
 
     if (q.includes('īr') || q.includes('iznomāt') || q.includes('rent') || (q.includes('nom') && !q.includes('nomaks'))) {
       return {
-        text: 'Velosipēdu noma pašlaik īslaicīgi nav pieejama, kamēr atjaunojam nomas parku. Tikmēr vari apskatīt jaunus un pārbaudītus velosipēdus pārdošanā ar Incredit nomaksu vai pieteikt velosipēda servisu un busiņu!',
+        text: ENABLE_INCREDIT_LEASING
+          ? 'Velosipēdu noma pašlaik īslaicīgi nav pieejama, kamēr atjaunojam nomas parku. Tikmēr vari apskatīt jaunus un pārbaudītus velosipēdus pārdošanā ar Incredit nomaksu vai pieteikt velosipēda servisu un busiņu!'
+          : 'Velosipēdu noma pašlaik īslaicīgi nav pieejama, kamēr atjaunojam nomas parku. Tikmēr vari apskatīt jaunus un pārbaudītus velosipēdus pārdošanā vai pieteikt velosipēda servisu un busiņu!',
         quickReplies: ['Velosipēdi pārdošanā', 'Pieteikt servisa busiņu'],
       };
     }
@@ -84,18 +89,28 @@ export const SupportChat: React.FC = () => {
     if (q.includes('kast') || q.includes('salik') || q.includes('mont') || q.includes('35')) {
       return {
         text: 'Piedāvājam divus velosipēda saņemšanas veidus:\n1. Oriģinālajā iepakojumā (kastē) par €0 – pašam jāsamontē un jānoregulē, taču šajā variantā bez darbnīcas garantijas.\n2. Meistara pilnībā salikts un noregulēts par €35 – ar oficiālu 24 mēnešu garantiju, bremžu un pārslēdzēju pārbaudi, kā arī piegādi ar mūsu busiņu vai gatavu saņemšanai Rindas ielā 44!',
-        quickReplies: ['Skatīt velosipēdus', 'Incredit nomaksa'],
+        quickReplies: ENABLE_INCREDIT_LEASING
+          ? ['Skatīt velosipēdus', 'Incredit nomaksa']
+          : ['Skatīt velosipēdus', 'Vecais ritenis kā pirmā iemaksa'],
       };
     }
 
     if (q.includes('vec') || q.includes('maiņ') || q.includes('novērt')) {
       return {
         text: 'Jā! Savu veco velosipēdu vari nodot kā pirmo iemaksu tikai klātienē mūsu veikalā Rindas ielā 44, Ventspilī. 15 minūšu laikā uz vietas novērtēsim tā stāvokli un uzreiz samazināsim jaunā Raymon, Unibike, Romet, Tabou vai Ecobike riteņa cenu.',
-        quickReplies: ['Skatīt velosipēdus', 'Incredit nomaksa'],
+        quickReplies: ENABLE_INCREDIT_LEASING
+          ? ['Skatīt velosipēdus', 'Incredit nomaksa']
+          : ['Skatīt velosipēdus', 'Kā darbojas servisa busiņš?'],
       };
     }
 
     if (q.includes('incredit') || q.includes('līzing') || q.includes('nomaks')) {
+      if (!ENABLE_INCREDIT_LEASING) {
+        return {
+          text: 'Nomaksas un līzinga opcija tiešsaistē pašlaik ir īslaicīgi atspējota. Šobrīd vari ērti apmaksāt caur Internetbanku (BankLink: Swedbank, SEB, Citadele, Luminor u.c.) vai nodot veco riteni kā iemaksu klātienē Rindas ielā 44!',
+          quickReplies: ['Skatīt velosipēdus', 'Vecais ritenis kā pirmā iemaksa'],
+        };
+      }
       return {
         text: 'Visus jaunos velosipēdus (kalnu MTB, gravel, pilsētas un bērnu) vari iegādāties ar ērtu Incredit nomaksu:\n• Atmaksas termiņš no 6 līdz 36 mēnešiem, pirmā iemaksa no €0.\n• Līguma parakstīšana attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44.',
         quickReplies: ['Skatīt velosipēdus', 'Vecais ritenis kā pirmā iemaksa'],
@@ -145,7 +160,9 @@ export const SupportChat: React.FC = () => {
     }
 
     return {
-      text: 'Paldies par jautājumu! VentVelo darbojas jau 18 gadus Ventspilī, Rindas ielā 44. Piedāvājam jaunus velosipēdus ar Incredit nomaksu un pilnu servisu ar busiņu Kurzemē. Saziņai ar meistaru Raivi raksti mums arī tieši WhatsApp!',
+      text: ENABLE_INCREDIT_LEASING
+        ? 'Paldies par jautājumu! VentVelo darbojas jau 18 gadus Ventspilī, Rindas ielā 44. Piedāvājam jaunus velosipēdus ar Incredit nomaksu un pilnu servisu ar busiņu Kurzemē. Saziņai ar meistaru Raivi raksti mums arī tieši WhatsApp!'
+        : 'Paldies par jautājumu! VentVelo darbojas jau 18 gadus Ventspilī, Rindas ielā 44. Piedāvājam jaunus velosipēdus ar ātru tiešsaistes apmaksu un pilnu servisu ar busiņu Kurzemē. Saziņai ar meistaru Raivi raksti mums arī tieši WhatsApp!',
       quickReplies: ['Kaste €0 vai salikts €35?', 'Velosipēdi pārdošanā', 'Pieteikt servisa busiņu'],
     };
   };

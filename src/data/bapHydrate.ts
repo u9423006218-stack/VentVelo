@@ -1,4 +1,5 @@
 import { BikeCategory, BikeProduct } from '../types';
+import { ENABLE_INCREDIT_LEASING } from '../config/features';
 import catMtbImg from '../assets/images/cat_mtb_bike_1795451175318.jpg';
 import catGravelImg from '../assets/images/cat_gravel_bike_1795451176389.jpg';
 import catCityImg from '../assets/images/cat_city_bike_1795451176543.jpg';
@@ -24,7 +25,9 @@ const CATEGORY_FALLBACK_IMAGES: Record<BikeCategory, string> = {
 
 const DEFAULT_FEATURES = [
   'Pasūti kastē pašmontāžai (€0, bez garantijas) vai par +€35 saņem pilnībā meistara saliktu ar garantiju',
-  'Vecā velosipēda nodošana kā pirmā iemaksa tikai klātienē Rindas ielā 44, vai pērc ar Incredit nomaksu (6–36 mēn.)',
+  ENABLE_INCREDIT_LEASING
+    ? 'Vecā velosipēda nodošana kā pirmā iemaksa tikai klātienē Rindas ielā 44, vai pērc ar Incredit nomaksu (6–36 mēn.)'
+    : 'Vecā velosipēda nodošana kā pirmā iemaksa tikai klātienē Rindas ielā 44',
 ];
 
 export interface BapCatalogEntry {

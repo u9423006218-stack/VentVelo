@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
+import { ENABLE_INCREDIT_LEASING } from '../../config/features';
 import { BIKES_FOR_SALE } from '../../data/mockData';
 import { BikeCategory, BikeProduct } from '../../types';
 import {
@@ -624,13 +625,19 @@ export const BikesShowcase: React.FC = () => {
               <span>18 gadu pieredze kopš 2008. gada</span>
             </div>
             <p className="text-stone-400 leading-relaxed">
-              Nodod savu veco riteni kā pirmo iemaksu klātienē veikalā Rindas ielā 44 vai sadali maksājumu ar Incredit nomaksu. Piegāde ar servisa busiņu Ventspilī, Usmā un Talsos.
+              {ENABLE_INCREDIT_LEASING
+                ? 'Nodod savu veco riteni kā pirmo iemaksu klātienē veikalā Rindas ielā 44 vai sadali maksājumu ar Incredit nomaksu. Piegāde ar servisa busiņu Ventspilī, Usmā un Talsos.'
+                : 'Nodod savu veco riteni kā pirmo iemaksu klātienē veikalā Rindas ielā 44. Piegāde ar servisa busiņu Ventspilī, Usmā un Talsos.'}
             </p>
           </div>
         </div>
 
         {/* 4 Key VentVelo Purchase Guarantees Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-stone-800 text-xs">
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 ${
+            ENABLE_INCREDIT_LEASING ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+          } gap-4 pt-6 border-t border-stone-800 text-xs`}
+        >
           <div className="space-y-1">
             <div className="font-bold text-white flex items-center gap-1.5">
               <Package className="w-4 h-4 text-amber-400 shrink-0" />
@@ -651,15 +658,17 @@ export const BikesShowcase: React.FC = () => {
             </p>
           </div>
 
-          <div className="space-y-1">
-            <div className="font-bold text-white flex items-center gap-1.5">
-              <CreditCard className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Incredit nomaksa</span>
+          {ENABLE_INCREDIT_LEASING && (
+            <div className="space-y-1">
+              <div className="font-bold text-white flex items-center gap-1.5">
+                <CreditCard className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>Incredit nomaksa</span>
+              </div>
+              <p className="text-stone-400 leading-relaxed">
+                Ātra nomaksa no 6 līdz 36 mēnešiem ar pirmo iemaksu no €0. Visas cenas norādītas skaidri bez centiem.
+              </p>
             </div>
-            <p className="text-stone-400 leading-relaxed">
-              Ātra nomaksa no 6 līdz 36 mēnešiem ar pirmo iemaksu no €0. Visas cenas norādītas skaidri bez centiem.
-            </p>
-          </div>
+          )}
 
           <div className="space-y-1">
             <div className="font-bold text-white flex items-center gap-1.5">
@@ -674,30 +683,32 @@ export const BikesShowcase: React.FC = () => {
       </div>
 
       {/* Prominent Incredit & Assembly Offer Banner */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-emerald-950 text-white rounded-2xl p-6 border border-emerald-800/80 flex flex-col justify-between gap-4 shadow-sm">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-1.5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
-                Incredit Nomaksa · No 6 līdz 36 mēnešiem
+      <section className={`grid grid-cols-1 ${ENABLE_INCREDIT_LEASING ? 'md:grid-cols-2' : ''} gap-4`}>
+        {ENABLE_INCREDIT_LEASING && (
+          <div className="bg-emerald-950 text-white rounded-2xl p-6 border border-emerald-800/80 flex flex-col justify-between gap-4 shadow-sm">
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                  Incredit Nomaksa · No 6 līdz 36 mēnešiem
+                </div>
+                <h2 className="text-xl font-bold font-heading text-white">
+                  Pērc jaunu riteni ar Incredit no €12 mēnesī
+                </h2>
+                <p className="text-xs text-emerald-100/85 leading-relaxed">
+                  Noformē Incredit nomaksu attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44. Atmaksas termiņš 6–36 mēneši ar pirmo iemaksu no €0.
+                </p>
               </div>
-              <h2 className="text-xl font-bold font-heading text-white">
-                Pērc jaunu riteni ar Incredit no €12 mēnesī
-              </h2>
-              <p className="text-xs text-emerald-100/85 leading-relaxed">
-                Noformē Incredit nomaksu attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44. Atmaksas termiņš 6–36 mēneši ar pirmo iemaksu no €0.
-              </p>
+              <CreditCard className="w-8 h-8 text-emerald-400 shrink-0" />
             </div>
-            <CreditCard className="w-8 h-8 text-emerald-400 shrink-0" />
+            <div className="flex flex-wrap items-center gap-4 text-[11px] text-emerald-200 pt-2 border-t border-emerald-800/70">
+              <span>Ātra pieteikuma izskatīšana</span>
+              <span>·</span>
+              <span>Pirmā iemaksa no €0</span>
+              <span>·</span>
+              <span>Parakstīšana ar Smart-ID</span>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-4 text-[11px] text-emerald-200 pt-2 border-t border-emerald-800/70">
-            <span>Ātra pieteikuma izskatīšana</span>
-            <span>·</span>
-            <span>Pirmā iemaksa no €0</span>
-            <span>·</span>
-            <span>Parakstīšana ar Smart-ID</span>
-          </div>
-        </div>
+        )}
 
         <div className="bg-amber-500 text-stone-950 rounded-2xl p-6 border border-amber-400 flex flex-col justify-between gap-4 shadow-sm">
           <div className="flex items-start justify-between gap-4">
@@ -945,9 +956,11 @@ export const BikesShowcase: React.FC = () => {
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-stone-500 mt-0.5 tabular-nums">
-                              Incredit no <strong className="text-stone-800">{formatPrice(monthlyEstimate(bike.priceEur))}/mēn.</strong>
-                            </div>
+                            {ENABLE_INCREDIT_LEASING && (
+                              <div className="text-[11px] text-stone-500 mt-0.5 tabular-nums">
+                                Incredit no <strong className="text-stone-800">{formatPrice(monthlyEstimate(bike.priceEur))}/mēn.</strong>
+                              </div>
+                            )}
                           </div>
 
                           <div className="text-xs text-emerald-700 font-medium flex items-center gap-1 shrink-0">
@@ -956,10 +969,12 @@ export const BikesShowcase: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="bg-emerald-50 border border-emerald-200/80 text-emerald-950 px-3 py-1.5 rounded-lg text-[11px] flex items-center justify-between tabular-nums">
-                          <span className="font-bold">Incredit nomaksa</span>
-                          <span>no {formatPrice(monthlyEstimate(bike.priceEur))}/mēn. · €0 pirmā iemaksa</span>
-                        </div>
+                        {ENABLE_INCREDIT_LEASING && (
+                          <div className="bg-emerald-50 border border-emerald-200/80 text-emerald-950 px-3 py-1.5 rounded-lg text-[11px] flex items-center justify-between tabular-nums">
+                            <span className="font-bold">Incredit nomaksa</span>
+                            <span>no {formatPrice(monthlyEstimate(bike.priceEur))}/mēn. · €0 pirmā iemaksa</span>
+                          </div>
+                        )}
 
                         <div className="text-[11px] text-stone-500 bg-stone-50 px-2.5 py-1.5 rounded-lg border border-stone-100">
                           Kastē (€0, bez garantijas) vai <strong className="text-stone-800">+€35 salikts ar garantiju</strong>
@@ -1149,8 +1164,13 @@ export const BikesShowcase: React.FC = () => {
                         </span>
                       )}
                       <span className="text-xs text-stone-600 tabular-nums">
-                        ar PVN · Incredit nomaksa no{' '}
-                        <strong>{formatPrice(monthlyEstimate(getFinalPrice(selectedBike)))}/mēn.</strong>
+                        ar PVN
+                        {ENABLE_INCREDIT_LEASING && (
+                          <>
+                            {' '}· Incredit nomaksa no{' '}
+                            <strong>{formatPrice(monthlyEstimate(getFinalPrice(selectedBike)))}/mēn.</strong>
+                          </>
+                        )}
                       </span>
                     </div>
                   </div>
@@ -1304,7 +1324,7 @@ export const BikesShowcase: React.FC = () => {
               )}
 
               {/* Features & 18 years proof */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-stone-200 text-xs">
+              <div className={`grid grid-cols-1 ${ENABLE_INCREDIT_LEASING ? 'md:grid-cols-2' : ''} gap-6 pt-4 border-t border-stone-200 text-xs`}>
                 <div className="space-y-2">
                   <h4 className="font-bold text-stone-900 text-sm font-heading">Galvenās priekšrocības</h4>
                   <ul className="space-y-1.5 text-stone-600">
@@ -1317,28 +1337,30 @@ export const BikesShowcase: React.FC = () => {
                   </ul>
                 </div>
 
-                <div className="bg-emerald-950 text-white border border-emerald-800 rounded-xl p-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <h4 className="font-bold text-white text-sm font-heading flex items-center gap-1.5">
-                      <CreditCard className="w-4 h-4 text-amber-400" />
-                      <span>Incredit Nomaksas piedāvājums</span>
-                    </h4>
-                  </div>
-                  <div className="bg-emerald-900/70 border border-emerald-700/70 rounded-lg p-3 flex items-center justify-between text-xs">
-                    <div>
-                      <div className="font-bold text-emerald-200">Incredit nomaksa (6–36 mēn.)</div>
-                      <div className="text-[11px] text-emerald-200/80 mt-0.5">
-                        €0 pirmā iemaksa · Smart-ID vai eParaksts
+                {ENABLE_INCREDIT_LEASING && (
+                  <div className="bg-emerald-950 text-white border border-emerald-800 rounded-xl p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-bold text-white text-sm font-heading flex items-center gap-1.5">
+                        <CreditCard className="w-4 h-4 text-amber-400" />
+                        <span>Incredit Nomaksas piedāvājums</span>
+                      </h4>
+                    </div>
+                    <div className="bg-emerald-900/70 border border-emerald-700/70 rounded-lg p-3 flex items-center justify-between text-xs">
+                      <div>
+                        <div className="font-bold text-emerald-200">Incredit nomaksa (6–36 mēn.)</div>
+                        <div className="text-[11px] text-emerald-200/80 mt-0.5">
+                          €0 pirmā iemaksa · Smart-ID vai eParaksts
+                        </div>
+                      </div>
+                      <div className="text-base font-bold font-mono text-white tabular-nums shrink-0">
+                        no {formatPrice(monthlyEstimate(getFinalPrice(selectedBike)))} / mēn.
                       </div>
                     </div>
-                    <div className="text-base font-bold font-mono text-white tabular-nums shrink-0">
-                      no {formatPrice(monthlyEstimate(getFinalPrice(selectedBike)))} / mēn.
-                    </div>
+                    <p className="text-[11px] text-emerald-100/85 leading-relaxed">
+                      Nākamajā solī vari ērti apmaksāt ar Internetbanku (BankLink), bankas karti vai izvēlēties Incredit nomaksu (6–36 mēn.). VentVelo — 18 gadi pieredzes Ventspilī!
+                    </p>
                   </div>
-                  <p className="text-[11px] text-emerald-100/85 leading-relaxed">
-                    Nākamajā solī vari ērti apmaksāt ar Internetbanku (BankLink), bankas karti vai izvēlēties Incredit nomaksu (6–36 mēn.). VentVelo — 18 gadi pieredzes Ventspilī!
-                  </p>
-                </div>
+                )}
               </div>
             </div>
 
@@ -1349,7 +1371,11 @@ export const BikesShowcase: React.FC = () => {
                 onClick={() => modalBodyRef.current?.scrollBy({ top: 260, behavior: 'smooth' })}
                 className="w-full py-2 px-4 bg-amber-50 hover:bg-amber-100 border-t border-amber-200 text-amber-900 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-colors"
               >
-                <span>Ritini uz leju: specifikācija, komplektācija (+€35) un līzings</span>
+                <span>
+                  {ENABLE_INCREDIT_LEASING
+                    ? 'Ritini uz leju: specifikācija, komplektācija (+€35) un līzings'
+                    : 'Ritini uz leju: specifikācija un komplektācija (+€35)'}
+                </span>
                 <ChevronDown className="w-4 h-4 animate-bounce shrink-0" />
               </button>
             )}

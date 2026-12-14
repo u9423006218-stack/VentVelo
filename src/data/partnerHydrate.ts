@@ -1,4 +1,5 @@
 import { BikeCategory, BikeProduct } from '../types';
+import { ENABLE_INCREDIT_LEASING } from '../config/features';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -18,7 +19,9 @@ const BRAND_DEFAULT_DESC: Record<string, string> = {
 
 const DEFAULT_FEATURES = [
   'Pasūti kastē pašmontāžai (€0, bez garantijas) vai par +€35 saņem pilnībā meistara saliktu ar garantiju',
-  'Vecā velosipēda nodošana kā pirmā iemaksa tikai klātienē Rindas ielā 44, vai pērc ar Incredit nomaksu (6–36 mēn.)',
+  ENABLE_INCREDIT_LEASING
+    ? 'Vecā velosipēda nodošana kā pirmā iemaksa tikai klātienē Rindas ielā 44, vai pērc ar Incredit nomaksu (6–36 mēn.)'
+    : 'Vecā velosipēda nodošana kā pirmā iemaksa tikai klātienē Rindas ielā 44',
 ];
 
 export type CompactBikeTuple = [
