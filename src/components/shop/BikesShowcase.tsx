@@ -976,7 +976,7 @@ export const BikesShowcase: React.FC = () => {
                             onClick={() => handleOpenBikeDetails(bike)}
                             className="py-2.5 px-3 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer text-center"
                           >
-                            Pirkt / Līzings
+                            Pirkt
                           </button>
                         </div>
                       </div>
@@ -1374,7 +1374,7 @@ export const BikesShowcase: React.FC = () => {
                   onClick={() => handleDirectBuyFromModal(selectedBike)}
                   className="px-3 sm:px-6 py-2.5 text-xs font-semibold text-stone-950 bg-amber-500 hover:bg-amber-400 rounded-lg transition-colors cursor-pointer shadow-md font-heading text-center truncate"
                 >
-                  Pirkt / Līzings ({formatPrice(getFinalPrice(selectedBike))})
+                  Pirkt ({formatPrice(getFinalPrice(selectedBike))})
                 </button>
               </div>
             </div>

@@ -126,7 +126,7 @@ export const PaymentGatewayModal: React.FC = () => {
   const [deliveryOptionId, setDeliveryOptionId] = useState<DeliveryOptionId>('store_pickup');
 
   // Step 4: Maksājums
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('incredit');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('banklink');
   const [selectedBank, setSelectedBank] = useState<'swedbank' | 'seb' | 'citadele' | 'luminor'>('swedbank');
   const [leaseTermMonths, setLeaseTermMonths] = useState<number>(12);
   const [firstPaymentEur, setFirstPaymentEur] = useState<number>(0);
@@ -163,10 +163,7 @@ export const PaymentGatewayModal: React.FC = () => {
     setPromoInput('');
     setAppliedPromo(null);
     setPromoMessage(null);
-    const isRentalOrder =
-      checkoutPayload.type === 'rental' ||
-      (checkoutPayload.type === 'cart' && cart.some((item) => item.type === 'rental'));
-    setPaymentMethod(isRentalOrder ? 'card' : 'incredit');
+    setPaymentMethod('banklink');
     setFirstPaymentEur(0);
 
     if (checkoutPayload.type === 'service' && checkoutPayload.data) {
@@ -1522,8 +1519,8 @@ export const PaymentGatewayModal: React.FC = () => {
                         {activeStep !== 4 && (
                           <p className="text-xs text-stone-500 mt-0.5">
                             {isRentalCheckout
-                              ? 'Bankas karte · Internetbanka'
-                              : 'Incredit nomaksa · Bankas karte · Internetbanka'}
+                              ? 'Internetbanka · Bankas karte'
+                              : 'Internetbanka · Bankas karte · Incredit nomaksa'}
                           </p>
                         )}
                       </div>
@@ -1538,7 +1535,133 @@ export const PaymentGatewayModal: React.FC = () => {
                           : 'Izvēlies sev piemērotāko norēķinu veidu — atverot konkrēto sadaļu, redzēsi precīzus nosacījumus un mēneša maksājumu aprēķinu.'}
                       </p>
 
-                      {/* 1. INCREDIT */}
+                      {/* 1. INTERNETBANKA (BANKLINK) */}
+                      <div
+                        className={`rounded-xl border transition-all overflow-hidden ${
+                          paymentMethod === 'banklink'
+                            ? 'border-stone-900 ring-1 ring-stone-900/20'
+                            : 'border-stone-200'
+                        }`}
+                      >
+                        <label
+                          onClick={() => setPaymentMethod('banklink')}
+                          className={`p-4 flex items-center justify-between gap-3 cursor-pointer ${
+                            paymentMethod === 'banklink' ? 'bg-stone-50' : 'bg-white hover:bg-stone-50'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="radio"
+                              name="paymentMethod"
+                              checked={paymentMethod === 'banklink'}
+                              onChange={() => setPaymentMethod('banklink')}
+                              className="accent-stone-900"
+                            />
+                            <div>
+                              <div className="font-bold text-sm text-stone-950 flex items-center gap-1.5">
+                                <Building className="w-4 h-4 text-stone-700" />
+                                <span>Internetbanka (BankLink)</span>
+                              </div>
+                              <div className="text-[11px] text-stone-500">
+                                Swedbank · SEB · Citadele · Luminor caur MakeCommerce (Smart-ID)
+                              </div>
+                            </div>
+                          </div>
+                          <span className="font-mono font-bold text-stone-950 shrink-0 tabular-nums">
+                            {formatPrice(grandTotalEur)}
+                          </span>
+                        </label>
+
+                        {paymentMethod === 'banklink' && (
+                          <div className="p-4 bg-stone-50 border-t border-stone-200 space-y-3">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                              {[
+                                { id: 'swedbank', name: 'Swedbank' },
+                                { id: 'seb', name: 'SEB banka' },
+                                { id: 'citadele', name: 'Citadele' },
+                                { id: 'luminor', name: 'Luminor' },
+                              ].map((bank) => (
+                                <button
+                                  key={bank.id}
+                                  type="button"
+                                  onClick={() => setSelectedBank(bank.id as typeof selectedBank)}
+                                  className={`p-2.5 rounded-lg border text-center cursor-pointer transition-colors ${
+                                    selectedBank === bank.id
+                                      ? 'border-stone-900 bg-white font-bold text-stone-950 shadow-xs'
+                                      : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300'
+                                  }`}
+                                >
+                                  {bank.name}
+                                </button>
+                              ))}
+                            </div>
+                            <p className="text-[11px] text-stone-500">
+                              Maksājums tiek apstiprināts caur Tavas izvēlētās bankas drošo autentifikāciju (Smart-ID /
+                              kodu kalkulators).
+                            </p>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 2. BANKAS KARTE */}
+                      <div
+                        className={`rounded-xl border transition-all overflow-hidden ${
+                          paymentMethod === 'card' ? 'border-stone-900 ring-1 ring-stone-900/20' : 'border-stone-200'
+                        }`}
+                      >
+                        <label
+                          onClick={() => setPaymentMethod('card')}
+                          className={`p-4 flex items-center justify-between gap-3 cursor-pointer ${
+                            paymentMethod === 'card' ? 'bg-stone-50' : 'bg-white hover:bg-stone-50'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="radio"
+                              name="paymentMethod"
+                              checked={paymentMethod === 'card'}
+                              onChange={() => setPaymentMethod('card')}
+                              className="accent-stone-900"
+                            />
+                            <div>
+                              <div className="font-bold text-sm text-stone-950 flex items-center gap-1.5">
+                                <CreditCard className="w-4 h-4 text-stone-700" />
+                                <span>Bankas karte (Visa / Mastercard)</span>
+                              </div>
+                              <div className="text-[11px] text-stone-500">
+                                Tūlītēja tiešsaistes apmaksa ar debetkarti vai kredītkarti caur MakeCommerce
+                              </div>
+                            </div>
+                          </div>
+                          <span className="font-mono font-bold text-stone-950 shrink-0 tabular-nums">
+                            {formatPrice(grandTotalEur)}
+                          </span>
+                        </label>
+
+                        {paymentMethod === 'card' && (
+                          <div className="p-4 bg-stone-50 border-t border-stone-200 space-y-2.5">
+                            <div className="bg-white border border-stone-200 rounded-lg p-3 space-y-1.5 text-xs text-stone-700">
+                              <div className="font-bold text-stone-950 flex items-center gap-1.5">
+                                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                                <span>Droša MakeCommerce (PCI-DSS) kartes apmaksa</span>
+                              </div>
+                              <p className="text-[11px] text-stone-600 leading-relaxed">
+                                Nospiežot apmaksas pogu, atvērsies drošs MakeCommerce (Maksekeskus AS) šifrēts logs
+                                karšu datu ievadei un 3D Secure apstiprinājumam (Visa / Mastercard). VentVelo neievāc un
+                                neglabā Jūsu kartes numuru vai CVC kodu.
+                              </p>
+                              {!makeCommerceReady && (
+                                <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5">
+                                  Tiešsaistes MakeCommerce karšu vārteja tiks pieslēgta tūlīt pēc HTTPS aktivizēšanas —
+                                  šobrīd pasūtījums tiks reģistrēts ar rēķina nosūtīšanu uz Jūsu e-pastu.
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 3. INCREDIT NOMAKSA UN LĪZINGS */}
                       {!isRentalCheckout && (
                       <div
                         className={`rounded-xl border transition-all overflow-hidden ${
@@ -1637,132 +1760,6 @@ export const PaymentGatewayModal: React.FC = () => {
                         )}
                       </div>
                       )}
-
-                      {/* 3. BANKAS KARTE */}
-                      <div
-                        className={`rounded-xl border transition-all overflow-hidden ${
-                          paymentMethod === 'card' ? 'border-stone-900 ring-1 ring-stone-900/20' : 'border-stone-200'
-                        }`}
-                      >
-                        <label
-                          onClick={() => setPaymentMethod('card')}
-                          className={`p-4 flex items-center justify-between gap-3 cursor-pointer ${
-                            paymentMethod === 'card' ? 'bg-stone-50' : 'bg-white hover:bg-stone-50'
-                          }`}
-                        >
-                          <div className="flex items-center gap-3">
-                            <input
-                              type="radio"
-                              name="paymentMethod"
-                              checked={paymentMethod === 'card'}
-                              onChange={() => setPaymentMethod('card')}
-                              className="accent-stone-900"
-                            />
-                            <div>
-                              <div className="font-bold text-sm text-stone-950 flex items-center gap-1.5">
-                                <CreditCard className="w-4 h-4 text-stone-700" />
-                                <span>Bankas karte (Visa / Mastercard)</span>
-                              </div>
-                              <div className="text-[11px] text-stone-500">
-                                Tūlītēja tiešsaistes apmaksa ar debetkarti vai kredītkarti caur MakeCommerce
-                              </div>
-                            </div>
-                          </div>
-                          <span className="font-mono font-bold text-stone-950 shrink-0 tabular-nums">
-                            {formatPrice(grandTotalEur)}
-                          </span>
-                        </label>
-
-                        {paymentMethod === 'card' && (
-                          <div className="p-4 bg-stone-50 border-t border-stone-200 space-y-2.5">
-                            <div className="bg-white border border-stone-200 rounded-lg p-3 space-y-1.5 text-xs text-stone-700">
-                              <div className="font-bold text-stone-950 flex items-center gap-1.5">
-                                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                                <span>Droša MakeCommerce (PCI-DSS) kartes apmaksa</span>
-                              </div>
-                              <p className="text-[11px] text-stone-600 leading-relaxed">
-                                Nospiežot apmaksas pogu, atvērsies drošs MakeCommerce (Maksekeskus AS) šifrēts logs
-                                karšu datu ievadei un 3D Secure apstiprinājumam (Visa / Mastercard). VentVelo neievāc un
-                                neglabā Jūsu kartes numuru vai CVC kodu.
-                              </p>
-                              {!makeCommerceReady && (
-                                <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5">
-                                  Tiešsaistes MakeCommerce karšu vārteja tiks pieslēgta tūlīt pēc HTTPS aktivizēšanas —
-                                  šobrīd pasūtījums tiks reģistrēts ar rēķina nosūtīšanu uz Jūsu e-pastu.
-                                </p>
-                              )}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* 4. INTERNETBANKA */}
-                      <div
-                        className={`rounded-xl border transition-all overflow-hidden ${
-                          paymentMethod === 'banklink'
-                            ? 'border-stone-900 ring-1 ring-stone-900/20'
-                            : 'border-stone-200'
-                        }`}
-                      >
-                        <label
-                          onClick={() => setPaymentMethod('banklink')}
-                          className={`p-4 flex items-center justify-between gap-3 cursor-pointer ${
-                            paymentMethod === 'banklink' ? 'bg-stone-50' : 'bg-white hover:bg-stone-50'
-                          }`}
-                        >
-                          <div className="flex items-center gap-3">
-                            <input
-                              type="radio"
-                              name="paymentMethod"
-                              checked={paymentMethod === 'banklink'}
-                              onChange={() => setPaymentMethod('banklink')}
-                              className="accent-stone-900"
-                            />
-                            <div>
-                              <div className="font-bold text-sm text-stone-950 flex items-center gap-1.5">
-                                <Building className="w-4 h-4 text-stone-700" />
-                                <span>Internetbanka (BankLink)</span>
-                              </div>
-                              <div className="text-[11px] text-stone-500">
-                                Swedbank · SEB · Citadele · Luminor caur MakeCommerce (Smart-ID)
-                              </div>
-                            </div>
-                          </div>
-                          <span className="font-mono font-bold text-stone-950 shrink-0 tabular-nums">
-                            {formatPrice(grandTotalEur)}
-                          </span>
-                        </label>
-
-                        {paymentMethod === 'banklink' && (
-                          <div className="p-4 bg-stone-50 border-t border-stone-200 space-y-3">
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                              {[
-                                { id: 'swedbank', name: 'Swedbank' },
-                                { id: 'seb', name: 'SEB banka' },
-                                { id: 'citadele', name: 'Citadele' },
-                                { id: 'luminor', name: 'Luminor' },
-                              ].map((bank) => (
-                                <button
-                                  key={bank.id}
-                                  type="button"
-                                  onClick={() => setSelectedBank(bank.id as typeof selectedBank)}
-                                  className={`p-2.5 rounded-lg border text-center cursor-pointer transition-colors ${
-                                    selectedBank === bank.id
-                                      ? 'border-stone-900 bg-white font-bold text-stone-950 shadow-xs'
-                                      : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300'
-                                  }`}
-                                >
-                                  {bank.name}
-                                </button>
-                              ))}
-                            </div>
-                            <p className="text-[11px] text-stone-500">
-                              Maksājums tiek apstiprināts caur Tavas izvēlētās bankas drošo autentifikāciju (Smart-ID /
-                              kodu kalkulators).
-                            </p>
-                          </div>
-                        )}
-                      </div>
 
                       <button
                         type="submit"
