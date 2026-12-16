@@ -6,9 +6,9 @@
     "name": "Velosipēds DRAG 26 C1 14,5 brūns",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 446.28,
-    "custPriceNoVat": 334.71,
-    "priceEur": 540,
+    "retPriceNoVat": 347.22,
+    "custPriceNoVat": 282.92,
+    "priceEur": 420,
     "inStockCount": 2,
     "availRaw": "2",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -66,7 +66,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG C1 — leģendārais pump-track, dirt jump un ielas triku velosipēds ar īpaši izturīgu alumīnija rāmi.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01000634",
@@ -76,10 +76,10 @@
     "brand": "DRAG",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 235.54,
-    "custPriceNoVat": 176.66,
+    "custPriceNoVat": 169.59,
     "priceEur": 285,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01000634_0bffdb3d4e.jpg",
     "frameMaterial": "Tērauds Hi-Ten",
@@ -135,7 +135,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Hacker Lady 26\" — vienkāršs un izturīgs ikdienas velosipēds par draudzīgu cenu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01000833",
@@ -144,11 +144,11 @@
     "name": "Velosipēds DRAG Decade BMX zils",
     "brand": "DRAG",
     "category": "BMX VELOSIPĒDI",
-    "retPriceNoVat": 322.31,
-    "custPriceNoVat": 241.73,
-    "priceEur": 390,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "retPriceNoVat": 338.84,
+    "custPriceNoVat": 243.96,
+    "priceEur": 410,
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:BMX VELOSIPĒDI",
     "frameMaterial": "Tērauds Hi-Ten / Cr-Mo BMX",
@@ -204,7 +204,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Decade BMX — izturīgs 20\" triku un skeitparka BMX velosipēds.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01000875",
@@ -214,10 +214,10 @@
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 301.65,
-    "custPriceNoVat": 226.24,
+    "custPriceNoVat": 217.19,
     "priceEur": 365,
-    "inStockCount": 3,
-    "availRaw": "3",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01000634_0bffdb3d4e.jpg",
     "frameMaterial": "DRAG KidFit Alloy 6061",
@@ -273,7 +273,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Viegls un drošs DRAG bērnu un pusaudžu velosipēds ar pielāgotu rāmja ģeometriju un Shimano pārnesumiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001091",
@@ -282,11 +282,11 @@
     "name": "Velosipēds DRAG Sterrato 3.0 M 49 cm",
     "brand": "DRAG",
     "category": "GRAVEL VELOSIPĒDI",
-    "retPriceNoVat": 818.18,
-    "custPriceNoVat": 613.64,
-    "priceEur": 990,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "retPriceNoVat": 793.39,
+    "custPriceNoVat": 571.24,
+    "priceEur": 960,
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001091_795402a7da.jpg",
     "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted",
@@ -342,7 +342,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Sterrato 3.0 — uzticams grants (gravel) un piedzīvojumu velosipēds ar vieglu 6061 alumīnija rāmi, Shimano Claris 2x8 pārnesumiem un disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001226",
@@ -351,11 +351,11 @@
     "name": "Velosipēds DRAG Grand Canyon Lady TE 1",
     "brand": "DRAG",
     "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
-    "retPriceNoVat": 557.85,
-    "custPriceNoVat": 418.39,
-    "priceEur": 675,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "retPriceNoVat": 504.13,
+    "custPriceNoVat": 362.97,
+    "priceEur": 610,
+    "inStockCount": 3,
+    "availRaw": "3",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001226_fb4c35c06a.jpg",
     "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
@@ -411,7 +411,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001249",
@@ -420,11 +420,11 @@
     "name": "Velosipēds DRAG Sterrato 3.0 S 47 cm",
     "brand": "DRAG",
     "category": "GRAVEL VELOSIPĒDI",
-    "retPriceNoVat": 818.18,
-    "custPriceNoVat": 613.64,
-    "priceEur": 990,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "retPriceNoVat": 793.39,
+    "custPriceNoVat": 571.24,
+    "priceEur": 960,
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001091_795402a7da.jpg",
     "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted",
@@ -480,7 +480,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Sterrato 3.0 — uzticams grants (gravel) un piedzīvojumu velosipēds ar vieglu 6061 alumīnija rāmi, Shimano Claris 2x8 pārnesumiem un disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001290",
@@ -490,10 +490,10 @@
     "brand": "DRAG",
     "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
     "retPriceNoVat": 301.65,
-    "custPriceNoVat": 226.24,
+    "custPriceNoVat": 217.19,
     "priceEur": 365,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 3,
+    "availRaw": "3",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
     "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
@@ -549,7 +549,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001291",
@@ -559,10 +559,10 @@
     "brand": "DRAG",
     "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
     "retPriceNoVat": 301.65,
-    "custPriceNoVat": 226.24,
+    "custPriceNoVat": 217.19,
     "priceEur": 365,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 2,
+    "availRaw": "2",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
     "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
@@ -618,7 +618,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001531",
@@ -627,9 +627,9 @@
     "name": "Velosipēds DRAG Grand Canyon Lady TE 1",
     "brand": "DRAG",
     "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
-    "retPriceNoVat": 557.85,
-    "custPriceNoVat": 418.39,
-    "priceEur": 675,
+    "retPriceNoVat": 504.13,
+    "custPriceNoVat": 362.97,
+    "priceEur": 610,
     "inStockCount": 2,
     "availRaw": "2",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -687,7 +687,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001539",
@@ -697,10 +697,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 404.96,
-    "custPriceNoVat": 303.72,
+    "custPriceNoVat": 291.57,
     "priceEur": 490,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001539_8e1354818d.jpg",
     "frameMaterial": "DRAG Hardy Alloy 6061 Hydroformed",
@@ -756,7 +756,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 3.0 — viegls alumīnija 29\" kalnu velosipēds ar amortizācijas dakšu un 21 ātruma Shimano pārnesumiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001580",
@@ -765,9 +765,9 @@
     "name": "Velosipēds DRAG Sterrato 5.0 S 47 cm",
     "brand": "DRAG",
     "category": "GRAVEL VELOSIPĒDI",
-    "retPriceNoVat": 1074.38,
-    "custPriceNoVat": 805.79,
-    "priceEur": 1300,
+    "retPriceNoVat": 846.79,
+    "custPriceNoVat": 689.98,
+    "priceEur": 1025,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -825,7 +825,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Sterrato 5.0 — universāls gravel velosipēds ar karbona dakšu, Shimano Sora 18 ātrumu sistēmu un plašu riepu klīrensu grants ceļiem un ikdienai.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001585",
@@ -834,9 +834,9 @@
     "name": "Velosipēds DRAG Sterrato 7.0 L 52 cm",
     "brand": "DRAG",
     "category": "GRAVEL VELOSIPĒDI",
-    "retPriceNoVat": 1528.93,
-    "custPriceNoVat": 1146.7,
-    "priceEur": 1850,
+    "retPriceNoVat": 1202.07,
+    "custPriceNoVat": 979.46,
+    "priceEur": 1455,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -894,7 +894,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Sterrato 7.0 — augstas klases alumīnija gravel velosipēds ar karbona dakšu, Shimano GRX 2x10 transmisiju un hidrauliskajām disku bremzēm gariem grants un asfalta braucieniem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001586",
@@ -903,11 +903,11 @@
     "name": "Velosipēds DRAG Sterrato 7.0 M 47 cm",
     "brand": "DRAG",
     "category": "GRAVEL VELOSIPĒDI",
-    "retPriceNoVat": 1528.93,
-    "custPriceNoVat": 1146.7,
-    "priceEur": 1850,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "retPriceNoVat": 1446.28,
+    "custPriceNoVat": 1041.32,
+    "priceEur": 1750,
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001585_6bcfd93756.jpg",
     "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted · Karbona dakša",
@@ -963,7 +963,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Sterrato 7.0 — augstas klases alumīnija gravel velosipēds ar karbona dakšu, Shimano GRX 2x10 transmisiju un hidrauliskajām disku bremzēm gariem grants un asfalta braucieniem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001600",
@@ -972,11 +972,11 @@
     "name": "Velosipēds DRAG 26 C1 PUMP 13.5",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 487.6,
-    "custPriceNoVat": 365.7,
-    "priceEur": 590,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "retPriceNoVat": 528.93,
+    "custPriceNoVat": 380.83,
+    "priceEur": 640,
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001600_7356af2f6b.jpg",
     "frameMaterial": "DRAG C1 Alloy 6061 Dirt/Street pastiprināts",
@@ -1032,7 +1032,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG C1 — leģendārais pump-track, dirt jump un ielas triku velosipēds ar īpaši izturīgu alumīnija rāmi.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001677",
@@ -1042,10 +1042,10 @@
     "brand": "DRAG",
     "category": "ŠOSEJAS VELOSIPĒDI",
     "retPriceNoVat": 636.36,
-    "custPriceNoVat": 477.27,
+    "custPriceNoVat": 458.18,
     "priceEur": 770,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001677_75288c5d13.jpg",
     "frameMaterial": "DRAG Storm Alloy / Karbona dakša",
@@ -1101,7 +1101,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Storm 7.0 — dinamisks šosejas un all-road velosipēds ar vieglu alumīnija rāmi un hidrauliskajām disku bremzēm ātriem asfalta treniņiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001678",
@@ -1111,10 +1111,10 @@
     "brand": "DRAG",
     "category": "ŠOSEJAS VELOSIPĒDI",
     "retPriceNoVat": 636.36,
-    "custPriceNoVat": 477.27,
+    "custPriceNoVat": 458.18,
     "priceEur": 770,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001677_75288c5d13.jpg",
     "frameMaterial": "DRAG Storm Alloy / Karbona dakša",
@@ -1170,7 +1170,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Storm 7.0 — dinamisks šosejas un all-road velosipēds ar vieglu alumīnija rāmi un hidrauliskajām disku bremzēm ātriem asfalta treniņiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001679",
@@ -1180,10 +1180,10 @@
     "brand": "DRAG",
     "category": "ŠOSEJAS VELOSIPĒDI",
     "retPriceNoVat": 636.36,
-    "custPriceNoVat": 477.27,
+    "custPriceNoVat": 458.18,
     "priceEur": 770,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001677_75288c5d13.jpg",
     "frameMaterial": "DRAG Storm Alloy / Karbona dakša",
@@ -1239,7 +1239,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Storm 7.0 — dinamisks šosejas un all-road velosipēds ar vieglu alumīnija rāmi un hidrauliskajām disku bremzēm ātriem asfalta treniņiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001738",
@@ -1248,11 +1248,11 @@
     "name": "Velosipēds DRAG Badger Lite Disc 26 pelēks/zaļš",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 454.54,
-    "custPriceNoVat": 340.9,
-    "priceEur": 550,
-    "inStockCount": 3,
-    "availRaw": "3",
+    "retPriceNoVat": 483.47,
+    "custPriceNoVat": 348.1,
+    "priceEur": 585,
+    "inStockCount": 4,
+    "availRaw": "4",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001738_db84531365.jpg",
     "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
@@ -1308,7 +1308,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001739",
@@ -1318,10 +1318,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 371.07,
-    "custPriceNoVat": 278.3,
+    "custPriceNoVat": 267.17,
     "priceEur": 449,
-    "inStockCount": 6,
-    "availRaw": "5+",
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001738_db84531365.jpg",
     "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
@@ -1377,7 +1377,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001740",
@@ -1387,10 +1387,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 454.54,
-    "custPriceNoVat": 340.9,
+    "custPriceNoVat": 327.27,
     "priceEur": 550,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001738_db84531365.jpg",
     "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
@@ -1446,7 +1446,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001749",
@@ -1455,9 +1455,9 @@
     "name": "Velosipēds DRAG Grand Canyon 7.0 19",
     "brand": "DRAG",
     "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
-    "retPriceNoVat": 557.85,
-    "custPriceNoVat": 418.39,
-    "priceEur": 675,
+    "retPriceNoVat": 426.38,
+    "custPriceNoVat": 347.42,
+    "priceEur": 516,
     "inStockCount": 2,
     "availRaw": "2",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -1515,7 +1515,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001778",
@@ -1525,10 +1525,10 @@
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 268.59,
-    "custPriceNoVat": 201.44,
+    "custPriceNoVat": 193.38,
     "priceEur": 325,
-    "inStockCount": 4,
-    "availRaw": "4",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001778_b1c07bb4a0.jpg",
     "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
@@ -1584,7 +1584,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001908",
@@ -1593,11 +1593,11 @@
     "name": "Velosipēds DRAG 27,5 GRACE 1,0 M pelēks",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 338.84,
-    "custPriceNoVat": 254.13,
-    "priceEur": 410,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "retPriceNoVat": 371.9,
+    "custPriceNoVat": 267.77,
+    "priceEur": 450,
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001908_9187685ed9.jpg",
     "frameMaterial": "DRAG Grace Lady Alloy 6061",
@@ -1653,7 +1653,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001912",
@@ -1663,10 +1663,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 429.75,
-    "custPriceNoVat": 322.31,
+    "custPriceNoVat": 309.42,
     "priceEur": 520,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001908_9187685ed9.jpg",
     "frameMaterial": "DRAG Grace Lady Alloy 6061",
@@ -1722,7 +1722,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01001917",
@@ -1731,9 +1731,9 @@
     "name": "Velosipēds DRAG 27,5 Grace 7,0 M zaļš",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 702.48,
-    "custPriceNoVat": 526.86,
-    "priceEur": 850,
+    "retPriceNoVat": 600.09,
+    "custPriceNoVat": 488.96,
+    "priceEur": 726,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -1791,7 +1791,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grace 7.0 — sieviešu ģeometrijas kalnu velosipēds ar 27.5\" ratiem, ērtu sēdpozīciju un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002047",
@@ -1801,10 +1801,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 338.84,
-    "custPriceNoVat": 254.13,
+    "custPriceNoVat": 243.96,
     "priceEur": 410,
-    "inStockCount": 6,
-    "availRaw": "5+",
+    "inStockCount": 4,
+    "availRaw": "4",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001908_9187685ed9.jpg",
     "frameMaterial": "DRAG Grace Lady Alloy 6061",
@@ -1860,7 +1860,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002048",
@@ -1870,10 +1870,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 338.84,
-    "custPriceNoVat": 254.13,
+    "custPriceNoVat": 243.96,
     "priceEur": 410,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001908_9187685ed9.jpg",
     "frameMaterial": "DRAG Grace Lady Alloy 6061",
@@ -1929,7 +1929,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002049",
@@ -1939,10 +1939,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 338.84,
-    "custPriceNoVat": 254.13,
+    "custPriceNoVat": 243.96,
     "priceEur": 410,
-    "inStockCount": 3,
-    "availRaw": "3",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001908_9187685ed9.jpg",
     "frameMaterial": "DRAG Grace Lady Alloy 6061",
@@ -1998,7 +1998,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002052",
@@ -2007,11 +2007,11 @@
     "name": "Velosipēds DRAG GRACE 3,0 27,5 L 19",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 404.96,
-    "custPriceNoVat": 303.72,
-    "priceEur": 490,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "retPriceNoVat": 438.02,
+    "custPriceNoVat": 315.37,
+    "priceEur": 530,
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001908_9187685ed9.jpg",
     "frameMaterial": "DRAG Grace Lady Alloy 6061",
@@ -2067,7 +2067,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grace — viegls sieviešu kalnu un brīvā laika velosipēds ar zemu rāmja pārkāpšanu un Shimano 21 ātruma sistēmu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002267",
@@ -2077,10 +2077,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 710.74,
-    "custPriceNoVat": 533.06,
+    "custPriceNoVat": 511.73,
     "priceEur": 860,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01002267_eb53e8536c.jpg",
     "frameMaterial": "DRAG Trigger Alloy 6061 Hydroformed",
@@ -2136,7 +2136,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Trigger — moderns 29\" MTB kalnu velosipēds ar amortizācijas dakšu un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002272",
@@ -2146,10 +2146,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 825.62,
-    "custPriceNoVat": 619.22,
+    "custPriceNoVat": 594.45,
     "priceEur": 999,
-    "inStockCount": 3,
-    "availRaw": "3",
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01002272_7578f38bca.jpg",
     "frameMaterial": "DRAG Trigger Alloy 6061 Hydroformed",
@@ -2205,7 +2205,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Trigger — moderns 29\" MTB kalnu velosipēds ar amortizācijas dakšu un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002273",
@@ -2214,9 +2214,9 @@
     "name": "Velosipēds DRAG Trigger 5.1 M (17)",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 825.62,
-    "custPriceNoVat": 619.22,
-    "priceEur": 999,
+    "retPriceNoVat": 659.87,
+    "custPriceNoVat": 537.67,
+    "priceEur": 798,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -2274,7 +2274,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Trigger — moderns 29\" MTB kalnu velosipēds ar amortizācijas dakšu un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002275",
@@ -2284,10 +2284,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 950.41,
-    "custPriceNoVat": 712.81,
+    "custPriceNoVat": 684.3,
     "priceEur": 1150,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01002275_17fe774439.png",
     "frameMaterial": "DRAG Trigger Alloy 6061 Hydroformed",
@@ -2343,7 +2343,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Trigger 7.1 — sportisks 29\" MTB kalnu velosipēds ar gaisa/hidraulisko amortizāciju un Shimano Deore transmisiju meža takām un sacensībām.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002294",
@@ -2353,10 +2353,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 570.25,
-    "custPriceNoVat": 427.69,
+    "custPriceNoVat": 410.58,
     "priceEur": 690,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001917_2dc133f7ed.jpg",
     "frameMaterial": "DRAG Grace Lady Alloy 6061 Hydroformed",
@@ -2412,7 +2412,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grace 5.0 — komfortabls sieviešu MTB velosipēds ar pielāgotu rāmja ģeometriju un hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002295",
@@ -2421,9 +2421,9 @@
     "name": "Velosipēds DRAG Grace 5.0 27.5 17 gray",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 570.25,
-    "custPriceNoVat": 427.69,
-    "priceEur": 690,
+    "retPriceNoVat": 471.19,
+    "custPriceNoVat": 383.93,
+    "priceEur": 570,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -2481,7 +2481,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grace 5.0 — komfortabls sieviešu MTB velosipēds ar pielāgotu rāmja ģeometriju un hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002487",
@@ -2490,9 +2490,9 @@
     "name": "Velosipēds DRAG 27,5 Grace 7,0 V2 S zaļš",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 636.36,
-    "custPriceNoVat": 477.27,
-    "priceEur": 770,
+    "retPriceNoVat": 500.63,
+    "custPriceNoVat": 407.92,
+    "priceEur": 606,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -2550,7 +2550,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grace 7.0 — sieviešu ģeometrijas kalnu velosipēds ar 27.5\" ratiem, ērtu sēdpozīciju un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01002716",
@@ -2560,10 +2560,10 @@
     "brand": "DRAG",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 271.9,
-    "custPriceNoVat": 203.92,
+    "custPriceNoVat": 195.77,
     "priceEur": 329,
-    "inStockCount": 4,
-    "availRaw": "4",
+    "inStockCount": 2,
+    "availRaw": "2",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001226_fb4c35c06a.jpg",
     "frameMaterial": "DRAG Caprice Alumīnijs",
@@ -2619,7 +2619,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Caprice 28\" — elegants pilsētas velosipēds ar Shimano Nexus 3 iekšējiem ātrumiem rumbā un zemu rāmi.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01BBIP0006BBY",
@@ -2629,10 +2629,10 @@
     "brand": "Bellelli",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 56.2,
-    "custPriceNoVat": 42.15,
+    "custPriceNoVat": 41.03,
     "priceEur": 68,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:BĒRNU VELOSIPĒDI",
     "frameMaterial": "Triecienizturīgs polimērs / kompozīts",
@@ -2688,7 +2688,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Bellelli līdzsvara velosipēds mazākajiem braucējiem (2–5 gadi) — palīdz viegli un droši apgūt līdzsvaru pirms pirmā pedāļu velosipēda.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01BBIP0016Y",
@@ -2698,10 +2698,10 @@
     "brand": "Bellelli",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 56.2,
-    "custPriceNoVat": 42.15,
+    "custPriceNoVat": 41.03,
     "priceEur": 68,
-    "inStockCount": 3,
-    "availRaw": "3",
+    "inStockCount": 2,
+    "availRaw": "2",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:BĒRNU VELOSIPĒDI",
     "frameMaterial": "Triecienizturīgs polimērs / kompozīts",
@@ -2757,7 +2757,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Bellelli līdzsvara velosipēds mazākajiem braucējiem (2–5 gadi) — palīdz viegli un droši apgūt līdzsvaru pirms pirmā pedāļu velosipēda.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01BBIP0028G",
@@ -2767,10 +2767,10 @@
     "brand": "Bellelli",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 56.2,
-    "custPriceNoVat": 42.15,
+    "custPriceNoVat": 41.03,
     "priceEur": 68,
-    "inStockCount": 3,
-    "availRaw": "3",
+    "inStockCount": 2,
+    "availRaw": "2",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:BĒRNU VELOSIPĒDI",
     "frameMaterial": "Triecienizturīgs polimērs / kompozīts",
@@ -2826,7 +2826,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Bellelli līdzsvara velosipēds mazākajiem braucējiem (2–5 gadi) — palīdz viegli un droši apgūt līdzsvaru pirms pirmā pedāļu velosipēda.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-01BBIP0028Y",
@@ -2836,10 +2836,10 @@
     "brand": "Bellelli",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 56.2,
-    "custPriceNoVat": 42.15,
+    "custPriceNoVat": 41.03,
     "priceEur": 68,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:BĒRNU VELOSIPĒDI",
     "frameMaterial": "Triecienizturīgs polimērs / kompozīts",
@@ -2895,7 +2895,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Bellelli līdzsvara velosipēds mazākajiem braucējiem (2–5 gadi) — palīdz viegli un droši apgūt līdzsvaru pirms pirmā pedāļu velosipēda.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-030312150117",
@@ -2905,10 +2905,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 305.79,
-    "custPriceNoVat": 229.34,
+    "custPriceNoVat": 220.17,
     "priceEur": 370,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001539_8e1354818d.jpg",
     "frameMaterial": "DRAG ZX Alloy 6061",
@@ -2964,7 +2964,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG ZX — pārbaudīts ikdienas un meža taku kalnu velosipēds ar vieglu alumīnija rāmi un 21 ātruma Shimano sistēmu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-030751400218",
@@ -2973,11 +2973,11 @@
     "name": "Velosipēds DRAG RUSH 14 zils",
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
-    "retPriceNoVat": 169.42,
-    "custPriceNoVat": 127.06,
-    "priceEur": 205,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "retPriceNoVat": 223.14,
+    "custPriceNoVat": 160.66,
+    "priceEur": 270,
+    "inStockCount": 6,
+    "availRaw": "5+",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-030751400218_83e009284a.jpg",
     "frameMaterial": "Tērauds Hi-Ten ar pazeminātu rāmi",
@@ -3033,7 +3033,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG bērnu velosipēds ar ķēdes sargu, ērtiem bremžu rokturiem un izturīgu rāmi drošai braukšanai.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-030761600118",
@@ -3043,10 +3043,10 @@
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 172.73,
-    "custPriceNoVat": 129.55,
+    "custPriceNoVat": 124.37,
     "priceEur": 209,
-    "inStockCount": 6,
-    "availRaw": "5+",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-030761600118_0efc23a812.jpg",
     "frameMaterial": "Tērauds Hi-Ten ar pazeminātu rāmi",
@@ -3102,7 +3102,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG bērnu velosipēds ar ķēdes sargu, ērtiem bremžu rokturiem un izturīgu rāmi drošai braukšanai.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-030761600218",
@@ -3112,10 +3112,10 @@
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 172.73,
-    "custPriceNoVat": 129.55,
+    "custPriceNoVat": 124.37,
     "priceEur": 209,
-    "inStockCount": 5,
-    "availRaw": "5",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-030761600118_0efc23a812.jpg",
     "frameMaterial": "Tērauds Hi-Ten ar pazeminātu rāmi",
@@ -3171,7 +3171,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG bērnu velosipēds ar ķēdes sargu, ērtiem bremžu rokturiem un izturīgu rāmi drošai braukšanai.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-030971600618",
@@ -3181,10 +3181,10 @@
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 198.35,
-    "custPriceNoVat": 148.76,
+    "custPriceNoVat": 142.81,
     "priceEur": 240,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-030971600618_b1326e6c1f.jpg",
     "frameMaterial": "Tērauds Hi-Ten ar pazeminātu rāmi",
@@ -3240,7 +3240,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG bērnu velosipēds ar ķēdes sargu, ērtiem bremžu rokturiem un izturīgu rāmi drošai braukšanai.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-30402000219",
@@ -3249,9 +3249,9 @@
     "name": "Velosipēds DRAG CUB zaļš/neon",
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
-    "retPriceNoVat": 371.9,
-    "custPriceNoVat": 278.92,
-    "priceEur": 450,
+    "retPriceNoVat": 286.11,
+    "custPriceNoVat": 233.12,
+    "priceEur": 346,
     "inStockCount": 2,
     "availRaw": "2",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -3309,7 +3309,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Viegls un drošs DRAG bērnu un pusaudžu velosipēds ar pielāgotu rāmja ģeometriju un Shimano pārnesumiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-30432400117",
@@ -3319,10 +3319,10 @@
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 301.65,
-    "custPriceNoVat": 226.24,
+    "custPriceNoVat": 217.19,
     "priceEur": 365,
-    "inStockCount": 4,
-    "availRaw": "4",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01000634_0bffdb3d4e.jpg",
     "frameMaterial": "DRAG KidFit Alloy 6061",
@@ -3378,7 +3378,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Viegls un drošs DRAG bērnu un pusaudžu velosipēds ar pielāgotu rāmja ģeometriju un Shimano pārnesumiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990004230",
@@ -3387,11 +3387,11 @@
     "name": "Velosipēds DRAG Sterrato 3.0 L 52 cm",
     "brand": "DRAG",
     "category": "GRAVEL VELOSIPĒDI",
-    "retPriceNoVat": 818.18,
-    "custPriceNoVat": 613.64,
-    "priceEur": 990,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "retPriceNoVat": 793.39,
+    "custPriceNoVat": 571.24,
+    "priceEur": 960,
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001091_795402a7da.jpg",
     "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted",
@@ -3447,7 +3447,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Sterrato 3.0 — uzticams grants (gravel) un piedzīvojumu velosipēds ar vieglu 6061 alumīnija rāmi, Shimano Claris 2x8 pārnesumiem un disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990004921",
@@ -3457,10 +3457,10 @@
     "brand": "DRAG",
     "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
     "retPriceNoVat": 329.75,
-    "custPriceNoVat": 247.31,
+    "custPriceNoVat": 237.42,
     "priceEur": 399,
-    "inStockCount": 4,
-    "availRaw": "4",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
     "frameMaterial": "DRAG Glide Alloy 6061",
@@ -3516,7 +3516,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Glide Lady — ērts sieviešu tūrisma un pilsētas hibrīda velosipēds ar 28\" ratiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990004957",
@@ -3525,11 +3525,11 @@
     "name": "Velosipēds DRAG Sterrato 3.0 55 cm ( XL)",
     "brand": "DRAG",
     "category": "GRAVEL VELOSIPĒDI",
-    "retPriceNoVat": 818.18,
-    "custPriceNoVat": 613.64,
-    "priceEur": 990,
-    "inStockCount": 3,
-    "availRaw": "3",
+    "retPriceNoVat": 793.39,
+    "custPriceNoVat": 571.24,
+    "priceEur": 960,
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001091_795402a7da.jpg",
     "frameMaterial": "DRAG Sterrato Alloy 6061 Triple-Butted",
@@ -3585,7 +3585,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Sterrato 3.0 — uzticams grants (gravel) un piedzīvojumu velosipēds ar vieglu 6061 alumīnija rāmi, Shimano Claris 2x8 pārnesumiem un disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990005000",
@@ -3594,9 +3594,9 @@
     "name": "Velosipēds DRAG Grand Canyon 1.0 Lady 17",
     "brand": "DRAG",
     "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
-    "retPriceNoVat": 301.65,
-    "custPriceNoVat": 226.24,
-    "priceEur": 365,
+    "retPriceNoVat": 268.59,
+    "custPriceNoVat": 193.38,
+    "priceEur": 325,
     "inStockCount": 4,
     "availRaw": "4",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -3654,7 +3654,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990005001",
@@ -3663,11 +3663,11 @@
     "name": "Velosipēds DRAG Grand Canyon Lady 19",
     "brand": "DRAG",
     "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
-    "retPriceNoVat": 301.65,
-    "custPriceNoVat": 226.24,
-    "priceEur": 365,
-    "inStockCount": 3,
-    "availRaw": "3",
+    "retPriceNoVat": 268.59,
+    "custPriceNoVat": 193.38,
+    "priceEur": 325,
+    "inStockCount": 5,
+    "availRaw": "5",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001290_0277f3feb5.jpg",
     "frameMaterial": "DRAG Grand Canyon Alloy 6061 Hydroformed",
@@ -3723,7 +3723,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990005017",
@@ -3733,10 +3733,10 @@
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 371.07,
-    "custPriceNoVat": 278.3,
+    "custPriceNoVat": 267.17,
     "priceEur": 449,
-    "inStockCount": 6,
-    "availRaw": "5+",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001738_db84531365.jpg",
     "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
@@ -3792,7 +3792,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990005020",
@@ -3801,11 +3801,11 @@
     "name": "Velosipēds DRAG Badger Lite 20",
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
-    "retPriceNoVat": 338.84,
-    "custPriceNoVat": 254.13,
-    "priceEur": 410,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "retPriceNoVat": 347.11,
+    "custPriceNoVat": 249.92,
+    "priceEur": 420,
+    "inStockCount": 6,
+    "availRaw": "5+",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001778_b1c07bb4a0.jpg",
     "frameMaterial": "DRAG Badger SL Ultra-Light Alloy 6061",
@@ -3861,7 +3861,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Badger Lite — īpaši viegls bērnu un jauniešu velosipēds ar DRAG KidFit ergonomiku, kas pielāgota bērnu roku izmēram un svaram.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990007464",
@@ -3871,10 +3871,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 404.96,
-    "custPriceNoVat": 303.72,
+    "custPriceNoVat": 291.57,
     "priceEur": 490,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001539_8e1354818d.jpg",
     "frameMaterial": "DRAG Hardy Alloy 6061 Hydroformed",
@@ -3930,7 +3930,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 3.0 — viegls alumīnija 29\" kalnu velosipēds ar amortizācijas dakšu un 21 ātruma Shimano pārnesumiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990007469",
@@ -3939,9 +3939,9 @@
     "name": "Velosipēds DRAG 29 HARDY 3.0 19 orange",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 404.96,
-    "custPriceNoVat": 303.72,
-    "priceEur": 490,
+    "retPriceNoVat": 438.02,
+    "custPriceNoVat": 315.37,
+    "priceEur": 530,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -3999,7 +3999,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 3.0 — viegls alumīnija 29\" kalnu velosipēds ar amortizācijas dakšu un 21 ātruma Shimano pārnesumiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990007472",
@@ -4009,10 +4009,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 471.07,
-    "custPriceNoVat": 353.3,
+    "custPriceNoVat": 339.17,
     "priceEur": 570,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-990007472_a1b281c40f.jpg",
     "frameMaterial": "DRAG Hardy Alloy 6061 Hydroformed",
@@ -4068,7 +4068,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 5.0 — universāls 29\" kalnu velosipēds ikdienas braukšanai pa meža takām un grants ceļiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990007476",
@@ -4078,10 +4078,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 520.66,
-    "custPriceNoVat": 390.5,
+    "custPriceNoVat": 374.88,
     "priceEur": 630,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-990007476_b28a718191.png",
     "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
@@ -4137,7 +4137,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990007477",
@@ -4147,10 +4147,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 520.66,
-    "custPriceNoVat": 390.5,
+    "custPriceNoVat": 374.88,
     "priceEur": 630,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-990007476_b28a718191.png",
     "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
@@ -4206,7 +4206,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990007478",
@@ -4216,10 +4216,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 520.66,
-    "custPriceNoVat": 390.5,
+    "custPriceNoVat": 374.88,
     "priceEur": 630,
-    "inStockCount": 4,
-    "availRaw": "4",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-990007476_b28a718191.png",
     "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
@@ -4275,7 +4275,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990007484",
@@ -4285,10 +4285,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 570.25,
-    "custPriceNoVat": 427.69,
+    "custPriceNoVat": 410.58,
     "priceEur": 690,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-990007484_f1c816410e.jpg",
     "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
@@ -4344,7 +4344,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 9.0 — izturīgs 29\" kalnu velosipēds ar dubulto butēto alumīnija rāmi, slēdzamu dakšu un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990007489",
@@ -4354,7 +4354,7 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 570.25,
-    "custPriceNoVat": 427.69,
+    "custPriceNoVat": 410.58,
     "priceEur": 690,
     "inStockCount": 1,
     "availRaw": "1",
@@ -4413,7 +4413,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 9.0 — izturīgs 29\" kalnu velosipēds ar dubulto butēto alumīnija rāmi, slēdzamu dakšu un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990007496",
@@ -4423,10 +4423,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 351.24,
-    "custPriceNoVat": 263.43,
+    "custPriceNoVat": 252.89,
     "priceEur": 425,
-    "inStockCount": 6,
-    "availRaw": "5+",
+    "inStockCount": 3,
+    "availRaw": "3",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001539_8e1354818d.jpg",
     "frameMaterial": "DRAG ZX Alloy 6061",
@@ -4482,7 +4482,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG ZX — pārbaudīts ikdienas un meža taku kalnu velosipēds ar vieglu alumīnija rāmi un 21 ātruma Shimano sistēmu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990007987",
@@ -4491,9 +4491,9 @@
     "name": "Velosipēds DRAG 27,5 ZX1 pelēks L",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 276.83,
-    "custPriceNoVat": 207.62,
-    "priceEur": 335,
+    "retPriceNoVat": 214.2,
+    "custPriceNoVat": 174.54,
+    "priceEur": 259,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -4551,7 +4551,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG ZX — pārbaudīts ikdienas un meža taku kalnu velosipēds ar vieglu alumīnija rāmi un 21 ātruma Shimano sistēmu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990008267",
@@ -4560,9 +4560,9 @@
     "name": "Velosipēds DRAG Grand Canyon 3.0 Comp",
     "brand": "DRAG",
     "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
-    "retPriceNoVat": 347.11,
-    "custPriceNoVat": 260.33,
-    "priceEur": 420,
+    "retPriceNoVat": 267.76,
+    "custPriceNoVat": 218.17,
+    "priceEur": 324,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -4620,7 +4620,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990008268",
@@ -4629,9 +4629,9 @@
     "name": "Velosipēds DRAG Grand Canyon 3.0 Comp",
     "brand": "DRAG",
     "category": "HIBRĪDA UN TŪRISMA VELOSIPĒDI",
-    "retPriceNoVat": 347.11,
-    "custPriceNoVat": 260.33,
-    "priceEur": 420,
+    "retPriceNoVat": 267.76,
+    "custPriceNoVat": 218.17,
+    "priceEur": 324,
     "inStockCount": 2,
     "availRaw": "2",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -4689,7 +4689,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "DRAG Grand Canyon — ātrs un ērts 28\" hibrīda un tūrisma velosipēds pilsētas ielām, veloceliņiem un grants ceļiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990008767",
@@ -4699,10 +4699,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 285.12,
-    "custPriceNoVat": 213.84,
+    "custPriceNoVat": 205.29,
     "priceEur": 345,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-01001539_8e1354818d.jpg",
     "frameMaterial": "DRAG ZX Alloy 6061",
@@ -4758,7 +4758,7 @@
     "year": "2024",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG ZX — pārbaudīts ikdienas un meža taku kalnu velosipēds ar vieglu alumīnija rāmi un 21 ātruma Shimano sistēmu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990011574",
@@ -4768,10 +4768,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 520.66,
-    "custPriceNoVat": 390.5,
+    "custPriceNoVat": 374.88,
     "priceEur": 630,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-990007476_b28a718191.png",
     "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
@@ -4827,7 +4827,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990011575",
@@ -4837,10 +4837,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 520.66,
-    "custPriceNoVat": 390.5,
+    "custPriceNoVat": 374.88,
     "priceEur": 630,
-    "inStockCount": 3,
-    "availRaw": "3",
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-990007476_b28a718191.png",
     "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
@@ -4896,7 +4896,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990011769",
@@ -4906,10 +4906,10 @@
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 520.66,
-    "custPriceNoVat": 390.5,
+    "custPriceNoVat": 374.88,
     "priceEur": 630,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-990007476_b28a718191.png",
     "frameMaterial": "DRAG Hardy Alloy 6061 Double Butted",
@@ -4965,7 +4965,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-990011770",
@@ -4974,9 +4974,9 @@
     "name": "Velosipēds DRAG 29 HARDY 7.0 V6 17",
     "brand": "DRAG",
     "category": "KALNU VELOSIPĒDI (MTB)",
-    "retPriceNoVat": 520.66,
-    "custPriceNoVat": 390.5,
-    "priceEur": 630,
+    "retPriceNoVat": 400.6,
+    "custPriceNoVat": 326.41,
+    "priceEur": 485,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -5034,7 +5034,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "DRAG Hardy 7.0 — populārais DRAG 29\" kalnu velosipēds ar Suntour amortizācijas dakšu, 27 ātrumiem un Shimano hidrauliskajām disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BBEV16N01DY-V",
@@ -5044,10 +5044,10 @@
     "brand": "Cicli Adriatica",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 285.12,
-    "custPriceNoVat": 213.84,
+    "custPriceNoVat": 205.29,
     "priceEur": 345,
-    "inStockCount": 4,
-    "availRaw": "4",
+    "inStockCount": 1,
+    "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:PILSĒTAS VELOSIPĒDI",
     "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
@@ -5103,7 +5103,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BELEN035DY-G",
@@ -5112,9 +5112,9 @@
     "name": "Velosipēds Cicli Adriatica New Age Lady pelēks",
     "brand": "Cicli Adriatica",
     "category": "E-Velosipēdi",
-    "retPriceNoVat": 1471.07,
-    "custPriceNoVat": 1103.3,
-    "priceEur": 1780,
+    "retPriceNoVat": 1164.04,
+    "custPriceNoVat": 948.48,
+    "priceEur": 1408,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -5172,7 +5172,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Cicli Adriatica New Age Lady — elegants Itālijā ražots elektrovelosipēds pilsētai un tūrismam ar ērtu zemu rāmi, dubļusargiem un bagāžnieku.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BELEN035DY-N",
@@ -5181,9 +5181,9 @@
     "name": "Velosipēds Cicli Adriatica New Age Lady melns",
     "brand": "Cicli Adriatica",
     "category": "E-Velosipēdi",
-    "retPriceNoVat": 1471.07,
-    "custPriceNoVat": 1103.3,
-    "priceEur": 1780,
+    "retPriceNoVat": 1164.04,
+    "custPriceNoVat": 948.48,
+    "priceEur": 1408,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -5241,7 +5241,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Cicli Adriatica New Age Lady — elegants Itālijā ražots elektrovelosipēds pilsētai un tūrismam ar ērtu zemu rāmi, dubļusargiem un bagāžnieku.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BELEN078DY-G",
@@ -5250,9 +5250,9 @@
     "name": "Velosipēds Cicli Adriatica E-Retro 28 Lady pelēks",
     "brand": "Cicli Adriatica",
     "category": "E-Velosipēdi",
-    "retPriceNoVat": 1140.5,
-    "custPriceNoVat": 855.38,
-    "priceEur": 1380,
+    "retPriceNoVat": 901.76,
+    "custPriceNoVat": 734.77,
+    "priceEur": 1091,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -5310,7 +5310,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Cicli Adriatica E-Retrò 28\" Lady — klasiskā itāļu dizaina elektriskais pilsētas velosipēds ar pilnu aprīkojumu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BELEN078DY-V",
@@ -5319,9 +5319,9 @@
     "name": "Velosipēds Cicli Adriatica E-Retro 28 Lady zaļš",
     "brand": "Cicli Adriatica",
     "category": "E-Velosipēdi",
-    "retPriceNoVat": 1140.5,
-    "custPriceNoVat": 855.38,
-    "priceEur": 1380,
+    "retPriceNoVat": 901.76,
+    "custPriceNoVat": 734.77,
+    "priceEur": 1091,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -5379,7 +5379,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Cicli Adriatica E-Retrò 28\" Lady — klasiskā itāļu dizaina elektriskais pilsētas velosipēds ar pilnu aprīkojumu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BGIR21B020DY-N",
@@ -5389,10 +5389,10 @@
     "brand": "Cicli Adriatica",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 194.21,
-    "custPriceNoVat": 145.66,
+    "custPriceNoVat": 139.83,
     "priceEur": 235,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:BĒRNU VELOSIPĒDI",
     "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
@@ -5448,7 +5448,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BPAN18N01DY-ARO",
@@ -5458,10 +5458,10 @@
     "brand": "Cicli Adriatica",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 289.25,
-    "custPriceNoVat": 216.94,
+    "custPriceNoVat": 208.26,
     "priceEur": 350,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-BPAN18N01DY-ARO_74881439a7.jpg",
     "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
@@ -5517,7 +5517,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BPAN18N01DY-LO",
@@ -5527,10 +5527,10 @@
     "brand": "Cicli Adriatica",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 289.25,
-    "custPriceNoVat": 216.94,
+    "custPriceNoVat": 208.26,
     "priceEur": 350,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-BPAN18N01DY-LO_a477a02d47.jpg",
     "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
@@ -5586,7 +5586,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BPAN18N01DY-NO",
@@ -5596,10 +5596,10 @@
     "brand": "Cicli Adriatica",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 289.25,
-    "custPriceNoVat": 216.94,
+    "custPriceNoVat": 208.26,
     "priceEur": 350,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:PILSĒTAS VELOSIPĒDI",
     "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
@@ -5655,7 +5655,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BPAN21N01DY-N",
@@ -5665,10 +5665,10 @@
     "brand": "Cicli Adriatica",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 247.11,
-    "custPriceNoVat": 185.33,
+    "custPriceNoVat": 177.92,
     "priceEur": 299,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:BĒRNU VELOSIPĒDI",
     "frameMaterial": "Cicli Adriatica Hi-Ten Tērauds",
@@ -5724,7 +5724,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BPUN19N01DY-BAV",
@@ -5734,10 +5734,10 @@
     "brand": "Cicli Adriatica",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 322.31,
-    "custPriceNoVat": 241.73,
+    "custPriceNoVat": 232.06,
     "priceEur": 390,
-    "inStockCount": 2,
-    "availRaw": "2",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:PILSĒTAS VELOSIPĒDI",
     "frameMaterial": "Cicli Adriatica Alumīnijs",
@@ -5793,7 +5793,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BPUN19N01DY-VA",
@@ -5803,10 +5803,10 @@
     "brand": "Cicli Adriatica",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 322.31,
-    "custPriceNoVat": 241.73,
+    "custPriceNoVat": 232.06,
     "priceEur": 390,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:PILSĒTAS VELOSIPĒDI",
     "frameMaterial": "Cicli Adriatica Alumīnijs",
@@ -5862,7 +5862,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BROC18M024UY-NA",
@@ -5872,10 +5872,10 @@
     "brand": "Cicli Adriatica",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 239.67,
-    "custPriceNoVat": 179.75,
+    "custPriceNoVat": 172.56,
     "priceEur": 290,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-BROC18M024UY-NA_eb34673a6c.jpg",
     "frameMaterial": "Cicli Adriatica Alloy / Steel MTB 24\"",
@@ -5931,7 +5931,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Cicli Adriatica Rock 24\" — pusaudžu MTB velosipēds ar 18 Shimano ātrumiem un priekšējo amortizatoru.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BROC18M024UY-NG",
@@ -5941,10 +5941,10 @@
     "brand": "Cicli Adriatica",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 239.67,
-    "custPriceNoVat": 179.75,
+    "custPriceNoVat": 172.56,
     "priceEur": 290,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-BROC18M024UY-NA_eb34673a6c.jpg",
     "frameMaterial": "Cicli Adriatica Alloy / Steel MTB 24\"",
@@ -6000,7 +6000,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Cicli Adriatica Rock 24\" — pusaudžu MTB velosipēds ar 18 Shimano ātrumiem un priekšējo amortizatoru.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BROC22M01UY-V",
@@ -6010,10 +6010,10 @@
     "brand": "Cicli Adriatica",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 359.5,
-    "custPriceNoVat": 269.62,
+    "custPriceNoVat": 258.84,
     "priceEur": 435,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:KALNU VELOSIPĒDI (MTB)",
     "frameMaterial": "Cicli Adriatica Alloy 6061 Hydroformed",
@@ -6069,7 +6069,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "Cicli Adriatica 29\" kalnu velosipēds ar Itālijā komplektētu alumīnija rāmi, amortizācijas dakšu un disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BSIT17N03DY-R",
@@ -6079,10 +6079,10 @@
     "brand": "Cicli Adriatica",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 371.9,
-    "custPriceNoVat": 278.92,
+    "custPriceNoVat": 267.77,
     "priceEur": 450,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:PILSĒTAS VELOSIPĒDI",
     "frameMaterial": "Cicli Adriatica Alumīnijs",
@@ -6138,7 +6138,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BSIT18N010DY-P",
@@ -6148,10 +6148,10 @@
     "brand": "Cicli Adriatica",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 363.63,
-    "custPriceNoVat": 272.72,
+    "custPriceNoVat": 261.81,
     "priceEur": 440,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-BSIT18N010DY-P_4d76d99f09.jpg",
     "frameMaterial": "Cicli Adriatica Alumīnijs",
@@ -6207,7 +6207,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BWEN21N01DY-AZ",
@@ -6217,10 +6217,10 @@
     "brand": "Cicli Adriatica",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 238.84,
-    "custPriceNoVat": 179.13,
+    "custPriceNoVat": 171.96,
     "priceEur": 289,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:PILSĒTAS VELOSIPĒDI",
     "frameMaterial": "Cicli Adriatica Alumīnijs",
@@ -6276,7 +6276,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BWEN21N01DY-P",
@@ -6286,10 +6286,10 @@
     "brand": "Cicli Adriatica",
     "category": "PILSĒTAS VELOSIPĒDI",
     "retPriceNoVat": 238.84,
-    "custPriceNoVat": 179.13,
+    "custPriceNoVat": 171.96,
     "priceEur": 289,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:PILSĒTAS VELOSIPĒDI",
     "frameMaterial": "Cicli Adriatica Alumīnijs",
@@ -6345,7 +6345,7 @@
     "year": "2025",
     "riderType": "Sieviešu",
     "descriptionText": "Itālijā ražots Cicli Adriatica pilsētas vai bērnu velosipēds ar klasisku dizainu, ērtu sēdpozīciju un dubļusargiem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BWIN21M04UZ-NR",
@@ -6355,10 +6355,10 @@
     "brand": "Cicli Adriatica",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 404.96,
-    "custPriceNoVat": 303.72,
+    "custPriceNoVat": 291.57,
     "priceEur": 490,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-BWIN21M04UZ-NR_5e728d5964.jpg",
     "frameMaterial": "Cicli Adriatica Alloy 6061 Hydroformed",
@@ -6414,7 +6414,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "Cicli Adriatica 29\" kalnu velosipēds ar Itālijā komplektētu alumīnija rāmi, amortizācijas dakšu un disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-BWIN21M04UZZ-GG",
@@ -6424,10 +6424,10 @@
     "brand": "Cicli Adriatica",
     "category": "KALNU VELOSIPĒDI (MTB)",
     "retPriceNoVat": 404.96,
-    "custPriceNoVat": 303.72,
+    "custPriceNoVat": 291.57,
     "priceEur": 490,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:KALNU VELOSIPĒDI (MTB)",
     "frameMaterial": "Cicli Adriatica Alloy 6061 Hydroformed",
@@ -6483,7 +6483,7 @@
     "year": "2025",
     "riderType": "Vīriešu",
     "descriptionText": "Cicli Adriatica 29\" kalnu velosipēds ar Itālijā komplektētu alumīnija rāmi, amortizācijas dakšu un disku bremzēm.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-KICK-O",
@@ -6493,10 +6493,10 @@
     "brand": "DRAG",
     "category": "BĒRNU VELOSIPĒDI",
     "retPriceNoVat": 81.82,
-    "custPriceNoVat": 61.36,
+    "custPriceNoVat": 58.91,
     "priceEur": 99,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "bikes/bap/01-KICK-O_fe7d7441fd.jpg",
     "frameMaterial": "Viegls alumīnijs / Tērauds",
@@ -6552,7 +6552,7 @@
     "year": "2024",
     "riderType": "Unisex",
     "descriptionText": "DRAG līdzsvara velosipēds mazākajiem braucējiem (2–5 gadi) — palīdz viegli un droši apgūt līdzsvaru pirms pirmā pedāļu velosipēda.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-N26-45SH",
@@ -6561,11 +6561,11 @@
     "name": "Velosipēds ABENI 1-ātr. zils",
     "brand": "Abeni",
     "category": "PILSĒTAS VELOSIPĒDI",
-    "retPriceNoVat": 92.56,
-    "custPriceNoVat": 75.79,
-    "priceEur": 112,
-    "inStockCount": 1,
-    "availRaw": "1",
+    "retPriceNoVat": 85.91,
+    "custPriceNoVat": 62.71,
+    "priceEur": 104,
+    "inStockCount": 0,
+    "availRaw": "0",
     "availabilityStatus": "Piegāde 2–3 d.d.",
     "image": "cat:PILSĒTAS VELOSIPĒDI",
     "frameMaterial": "Tērauds Hi-Ten",
@@ -6621,7 +6621,7 @@
     "year": "2025",
     "riderType": "Unisex",
     "descriptionText": "Abeni klasiskais 1-ātruma velosipēds vienkāršiem ikdienas pārbraucieniem.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   },
   {
     "baoCode": "01-YMB07I571J",
@@ -6630,9 +6630,9 @@
     "name": "Velosipēds Bianchi Sempre Pro ULTEGRA 11SP Carbon",
     "brand": "Bianchi",
     "category": "ŠOSEJAS VELOSIPĒDI",
-    "retPriceNoVat": 2230.58,
-    "custPriceNoVat": 1537.19,
-    "priceEur": 2699,
+    "retPriceNoVat": 1523.35,
+    "custPriceNoVat": 1523.35,
+    "priceEur": 1843,
     "inStockCount": 1,
     "availRaw": "1",
     "availabilityStatus": "Piegāde 2–3 d.d.",
@@ -6690,6 +6690,6 @@
     "year": "2024",
     "riderType": "Vīriešu",
     "descriptionText": "Bianchi Sempre Pro Ultegra — sacīkšu līmeņa karbona šosejas velosipēds no leģendārā itāļu ražotāja Bianchi ar Shimano Ultegra 11-speed grupu.",
-    "lastSyncedAt": "2026-12-01T17:15:54.481Z"
+    "lastSyncedAt": "2026-12-16T17:42:05.513Z"
   }
 ]
