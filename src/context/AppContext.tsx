@@ -4,7 +4,8 @@ import {
   CartItem, 
   MaintenanceJob, 
   OrderRecord, 
-  AccessoryProduct 
+  AccessoryProduct,
+  BikeProduct
 } from '../types';
 import { 
   CURRENCY_RATES, 
@@ -56,6 +57,11 @@ interface AppContextType {
     title: string;
   } | null;
   openCheckout: (payload: { type: 'cart' | 'single_bike' | 'service' | 'rental'; data?: any; totalEur: number; title: string }) => void;
+
+  // Direct Bike Detail Navigation
+  pendingSelectedBike: BikeProduct | null;
+  setPendingSelectedBike: (bike: BikeProduct | null) => void;
+  openBikeDetail: (bike: BikeProduct) => void;
   
   // Security Modal
   isSecurityModalOpen: boolean;
@@ -92,6 +98,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   } | null>(null);
   const [isSecurityModalOpen, setIsSecurityModalOpen] = useState(false);
   const [securityModalSection, setSecurityModalSection] = useState<SecuritySectionType>('all');
+  const [pendingSelectedBike, setPendingSelectedBike] = useState<BikeProduct | null>(null);
   const [accessories, setAccessories] = useState<AccessoryProduct[]>(ACCESSORY_INVENTORY);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -183,6 +190,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsSecurityModalOpen(true);
   };
 
+  const openBikeDetail = (bike: BikeProduct) => {
+    setPendingSelectedBike(bike);
+    setActiveTab('bikes');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
   return (
     <AppContext.Provider value={{
       activeTab,
@@ -217,6 +230,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       securityModalSection,
       setSecurityModalSection,
       openSecurityModal,
+      pendingSelectedBike,
+      setPendingSelectedBike,
+      openBikeDetail,
       accessories,
       toastMessage,
       showToast,

@@ -24,7 +24,8 @@ export const ServiceCatalog: React.FC = () => {
   const { 
     formatPrice, 
     openBookingWithService, 
-    setActiveTab
+    setActiveTab,
+    openBikeDetail
   } = useApp();
 
   return (
@@ -63,7 +64,15 @@ export const ServiceCatalog: React.FC = () => {
               .map((bike) => (
                 <div
                   key={bike.id}
-                  onClick={() => setActiveTab('bikes')}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => openBikeDetail(bike)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openBikeDetail(bike);
+                    }
+                  }}
                   className="group bg-stone-900 border border-stone-800 hover:border-amber-400 rounded-xl overflow-hidden flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-0.5"
                 >
                   <div>

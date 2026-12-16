@@ -107,7 +107,7 @@ function matchesSizeFilter(sizes: string[], filterVal: string): boolean {
 }
 
 export const BikesShowcase: React.FC = () => {
-  const { formatPrice, openCheckout, addToCart } = useApp();
+  const { formatPrice, openCheckout, addToCart, pendingSelectedBike, setPendingSelectedBike } = useApp();
 
   // Filter & Search states
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -155,6 +155,15 @@ export const BikesShowcase: React.FC = () => {
       setShowScrollHint(false);
     }
   }, [selectedBike]);
+
+  useEffect(() => {
+    if (pendingSelectedBike) {
+      setSelectedBike(pendingSelectedBike);
+      setSelectedSize(pendingSelectedBike.sizesAvailable[0] || 'One Size');
+      setAssemblyOption('assembled');
+      setPendingSelectedBike(null);
+    }
+  }, [pendingSelectedBike, setPendingSelectedBike]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
