@@ -209,6 +209,18 @@ export const Footer: React.FC = () => {
             >
               Privātuma politika
             </button>
+            <span>·</span>
+            <span className="text-stone-500">
+              Mājas lapa izveidota:{' '}
+              <a
+                href="https://www.autoglancis.lv/web-izstrade.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-stone-400 hover:text-stone-300 transition-colors underline decoration-stone-700"
+              >
+                autoglancis.lv
+              </a>
+            </span>
           </div>
         </div>
       </div>
