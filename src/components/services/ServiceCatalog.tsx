@@ -50,10 +50,15 @@ export const ServiceCatalog: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('bikes')}
-              className="w-full sm:w-auto px-6 py-3.5 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 shadow-lg cursor-pointer shrink-0"
+              className="group animate-ventvelo-cta w-full sm:w-auto px-7 sm:px-8 py-4 bg-amber-500 text-stone-950 font-extrabold text-sm sm:text-base rounded-xl ring-2 ring-amber-200/70 transition-transform hover:scale-[1.03] active:scale-[0.99] flex items-center justify-center gap-2.5 cursor-pointer shrink-0"
             >
-              <span>Atvērt visu velosipēdu katalogu</span>
-              <ArrowRight className="w-4 h-4" />
+              <span className="relative z-10 flex items-center gap-2">
+                <span>Atvērt visu velosipēdu katalogu</span>
+                <span className="text-xs font-bold bg-stone-950 text-amber-300 px-2 py-0.5 rounded-md tabular-nums">
+                  {BIKES_FOR_SALE.length}
+                </span>
+                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              </span>
             </button>
           </div>
 
