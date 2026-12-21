@@ -18,6 +18,7 @@ import {
   Award,
   CreditCard,
   Search,
+  SlidersHorizontal,
 } from 'lucide-react';
 import catMtbImg from '../../assets/images/cat_mtb_bike_1795451175318.jpg';
 import catGravelImg from '../../assets/images/cat_gravel_bike_1795451176389.jpg';
@@ -278,7 +279,7 @@ export const BikesShowcase: React.FC = () => {
           image: matches[0]?.image || def.fallbackImage,
         };
       })
-      .filter((c) => c.count > 0);
+      .filter((c) => c.count > 0 || c.id === 'Pārbaudīti lietotie');
   }, []);
 
   const availableBrands = useMemo(() => {
@@ -326,7 +327,13 @@ export const BikesShowcase: React.FC = () => {
       }
       if (selectedCategory !== 'Visi' && bike.category !== selectedCategory) return false;
       if (selectedBrand !== 'Visi' && bike.brand !== selectedBrand) return false;
-      if (selectedRiderType !== 'Visi' && (bike.riderType || 'Unisex') !== selectedRiderType) return false;
+      if (selectedRiderType !== 'Visi') {
+        if (selectedRiderType === 'Bērnu') {
+          if (bike.riderType !== 'Bērnu' && bike.category !== 'BĒRNU VELOSIPĒDI') return false;
+        } else if ((bike.riderType || 'Unisex') !== selectedRiderType) {
+          return false;
+        }
+      }
       if (!matchesSizeFilter(bike.sizesAvailable, selectedSizeFilter)) return false;
       if (selectedAvailability !== 'Visi' && bike.availabilityStatus !== selectedAvailability) return false;
       if (selectedSuspension !== 'Visi' && bike.suspension !== selectedSuspension) return false;
@@ -440,7 +447,7 @@ export const BikesShowcase: React.FC = () => {
 
   const handleCategoryTileClick = (catId: string) => {
     setSelectedCategory((prev) => (prev === catId ? 'Visi' : catId));
-    catalogGridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    filterBarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const monthlyEstimate = (priceEur: number) => Math.max(12, Math.round(priceEur / 24));
@@ -471,7 +478,7 @@ export const BikesShowcase: React.FC = () => {
       label: 'Modelis',
       value: selectedRiderType,
       onChange: setSelectedRiderType,
-      options: ['Visi', 'Vīriešu', 'Sieviešu', 'Unisex'],
+      options: ['Visi', 'Vīriešu', 'Sieviešu', 'Unisex', 'Bērnu'],
     },
     {
       key: 'size',
@@ -548,19 +555,22 @@ export const BikesShowcase: React.FC = () => {
     return pages;
   }, [totalPages, safePage]);
 
+  const activeFilterCount = filterConfigs.filter((c) => c.value !== 'Visi').length + (searchQuery.trim() !== '' ? 1 : 0);
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
-      {/* All Bicycle Category Showcase Cards — Placed at the very top */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
+      {/* Compact Bicycle Category Showcase Cards */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-stone-900 font-heading">Velosipēdu kategorijas</h1>
             <p className="text-xs text-stone-500 mt-0.5">
-              Visi {BIKES_FOR_SALE.length} pieejamie modeļi no kalnu un gravel līdz pilsētas, bērnu, BMX un E-velosipēdiem
+              Izvēlies kategoriju vai izmanto zemāk esošos filtrus — kopā {BIKES_FOR_SALE.length} modeļi
             </p>
           </div>
           {selectedCategory !== 'Visi' && (
             <button
+              type="button"
               onClick={() => setSelectedCategory('Visi')}
               className="text-xs font-semibold text-amber-700 hover:text-amber-800 cursor-pointer shrink-0"
             >
@@ -569,7 +579,7 @@ export const BikesShowcase: React.FC = () => {
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
           {mainCategories.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -577,35 +587,34 @@ export const BikesShowcase: React.FC = () => {
                 key={cat.id}
                 type="button"
                 onClick={() => handleCategoryTileClick(cat.id)}
-                className={`group text-left bg-white rounded-xl overflow-hidden border transition-all cursor-pointer flex flex-col ${
+                className={`group text-left bg-white rounded-xl overflow-hidden border transition-all cursor-pointer flex items-center gap-2.5 p-2 ${
                   isActive
-                    ? 'border-amber-500 ring-2 ring-amber-500/20 shadow-md'
-                    : 'border-stone-200 hover:border-stone-300 shadow-xs hover:shadow-md'
+                    ? 'border-amber-500 bg-amber-50/40 ring-2 ring-amber-500/20 shadow-sm'
+                    : 'border-stone-200 hover:border-stone-300 shadow-xs hover:shadow-sm'
                 }`}
               >
-                <div className="aspect-4/3 bg-white overflow-hidden relative p-2.5 border-b border-stone-100">
+                <div className="w-12 h-11 sm:w-14 sm:h-12 shrink-0 bg-white rounded-lg overflow-hidden border border-stone-100 p-0.5">
                   <BikeImage
                     src={cat.image}
                     alt={cat.title}
                     loading="lazy"
                     decoding="async"
                     className={`w-full h-full ${
-                      cat.id === 'Pārbaudīti lietotie' ? 'object-cover rounded-lg' : 'object-contain'
-                    } group-hover:scale-103 transition-transform duration-300`}
+                      cat.id === 'Pārbaudīti lietotie' ? 'object-cover rounded-md' : 'object-contain'
+                    } group-hover:scale-105 transition-transform duration-300`}
                   />
-                  <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-stone-900/85 text-white text-[10px] font-bold tabular-nums">
-                    {cat.count}
-                  </span>
                 </div>
-                <div className="p-2.5 sm:p-3 text-center space-y-0.5 flex-1 flex flex-col justify-center">
+                <div className="min-w-0 flex-1">
                   <div
-                    className={`text-xs sm:text-sm font-bold tracking-tight font-heading leading-tight ${
-                      isActive ? 'text-amber-700' : 'text-stone-800 group-hover:text-stone-950'
+                    className={`text-xs font-bold tracking-tight font-heading leading-tight line-clamp-2 ${
+                      isActive ? 'text-amber-800' : 'text-stone-800 group-hover:text-stone-950'
                     }`}
                   >
                     {cat.title}
                   </div>
-                  <div className="text-[11px] text-stone-500 truncate">{cat.subtitle}</div>
+                  <div className="text-[11px] text-stone-500 tabular-nums mt-0.5">
+                    {cat.count} mod.
+                  </div>
                 </div>
               </button>
             );
@@ -613,141 +622,40 @@ export const BikesShowcase: React.FC = () => {
         </div>
       </section>
 
-      {/* Header Banner */}
-      <div className="bg-stone-900 text-white rounded-2xl p-6 sm:p-10 border border-stone-800 space-y-8 shadow-md">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="text-xs font-semibold text-amber-400 tracking-wide">
-              VentVelo darbojas jau 18 gadus · Rindas iela 44, Ventspils
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white font-heading text-balance">
-              Velosipēdu salons un katalogs ar garantiju
-            </h2>
-            <p className="text-stone-300 text-sm leading-relaxed">
-              Pieejamie KTM, DRAG, Cicli Adriatica, Bianchi, Raymon, Unibike, Romet, Tabou, Ecobike, PUKY, S&apos;COOL un Karbon modeļi ar tiešo noliktavas uzskaiti. Izvēlies pasūtīt riteni oriģinālajā kastē vai uztici meistaram pilnu montāžu ar oficiālu garantiju par €35.
-            </p>
+      {/* Search & Multi-Parameter Filter Bar — Immediately visible under categories */}
+      <section
+        ref={filterBarRef}
+        className="scroll-mt-24 bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <SlidersHorizontal className="w-4 h-4 text-amber-600 shrink-0" />
+            <h2 className="text-sm font-bold text-stone-900 font-heading">Ātrie filtri</h2>
+            {activeFilterCount > 0 && (
+              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold tabular-nums">
+                {activeFilterCount} aktīvi
+              </span>
+            )}
           </div>
-
-          <div className="bg-stone-800/80 border border-stone-700/80 rounded-xl p-5 text-xs space-y-2.5 shrink-0 lg:w-80">
-            <div className="font-semibold text-stone-100 flex items-center gap-2">
-              <Award className="w-4 h-4 text-amber-400" />
-              <span>18 gadu pieredze kopš 2008. gada</span>
-            </div>
-            <p className="text-stone-400 leading-relaxed">
-              {ENABLE_INCREDIT_LEASING
-                ? 'Nodod savu veco riteni kā pirmo iemaksu klātienē veikalā Rindas ielā 44 vai sadali maksājumu ar Incredit nomaksu. Piegāde ar servisa busiņu Ventspilī, Usmā un Talsos.'
-                : 'Nodod savu veco riteni kā pirmo iemaksu klātienē veikalā Rindas ielā 44. Piegāde ar servisa busiņu Ventspilī, Usmā un Talsos.'}
-            </p>
-          </div>
-        </div>
-
-        {/* 4 Key VentVelo Purchase Guarantees Strip */}
-        <div
-          className={`grid grid-cols-1 sm:grid-cols-2 ${
-            ENABLE_INCREDIT_LEASING ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
-          } gap-4 pt-6 border-t border-stone-800 text-xs`}
-        >
-          <div className="space-y-1">
-            <div className="font-bold text-white flex items-center gap-1.5">
-              <Package className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Kastē vai salikts ar garantiju</span>
-            </div>
-            <p className="text-stone-400 leading-relaxed">
-              Oriģinālajā kastē pašu montāžai (bez garantijas) vai par €35 meistara samontēts ar garantiju veikalā vai piegādē.
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <div className="font-bold text-white flex items-center gap-1.5">
-              <RefreshCw className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Vecais ritenis pirmajai iemaksai (tikai klātienē)</span>
-            </div>
-            <p className="text-stone-400 leading-relaxed">
-              Atved savu esošo velosipēdu uz Rindas ielu 44 — novērtēsim tikai klātienē un ieskaitīsim kā pirmo iemaksu.
-            </p>
-          </div>
-
-          {ENABLE_INCREDIT_LEASING && (
-            <div className="space-y-1">
-              <div className="font-bold text-white flex items-center gap-1.5">
-                <CreditCard className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>Incredit nomaksa</span>
-              </div>
-              <p className="text-stone-400 leading-relaxed">
-                Ātra nomaksa no 6 līdz 36 mēnešiem ar pirmo iemaksu no €0. Visas cenas norādītas skaidri bez centiem.
-              </p>
-            </div>
-          )}
-
-          <div className="space-y-1">
-            <div className="font-bold text-white flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>18 gadu darbnīcas pieredze</span>
-            </div>
-            <p className="text-stone-400 leading-relaxed">
-              Jau 18 gadus apkalpojam un pārdodam kvalitatīvus velosipēdus Kurzemē ar uzticamu pēcpārdošanas servisu.
-            </p>
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-stone-600 font-medium tabular-nums">
+              Atrasti <strong className="text-stone-950">{filteredBikes.length}</strong> modeļi
+            </span>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Notīrīt filtrus</span>
+              </button>
+            )}
           </div>
         </div>
-      </div>
 
-      {/* Prominent Incredit & Assembly Offer Banner */}
-      <section className={`grid grid-cols-1 ${ENABLE_INCREDIT_LEASING ? 'md:grid-cols-2' : ''} gap-4`}>
-        {ENABLE_INCREDIT_LEASING && (
-          <div className="bg-emerald-950 text-white rounded-2xl p-6 border border-emerald-800/80 flex flex-col justify-between gap-4 shadow-sm">
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-1.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
-                  Incredit Nomaksa · No 6 līdz 36 mēnešiem
-                </div>
-                <h2 className="text-xl font-bold font-heading text-white">
-                  Pērc jaunu riteni ar Incredit no €12 mēnesī
-                </h2>
-                <p className="text-xs text-emerald-100/85 leading-relaxed">
-                  Noformē Incredit nomaksu attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44. Atmaksas termiņš 6–36 mēneši ar pirmo iemaksu no €0.
-                </p>
-              </div>
-              <CreditCard className="w-8 h-8 text-emerald-400 shrink-0" />
-            </div>
-            <div className="flex flex-wrap items-center gap-4 text-[11px] text-emerald-200 pt-2 border-t border-emerald-800/70">
-              <span>Ātra pieteikuma izskatīšana</span>
-              <span>·</span>
-              <span>Pirmā iemaksa no €0</span>
-              <span>·</span>
-              <span>Parakstīšana ar Smart-ID</span>
-            </div>
-          </div>
-        )}
-
-        <div className="bg-amber-500 text-stone-950 rounded-2xl p-6 border border-amber-400 flex flex-col justify-between gap-4 shadow-sm">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-1.5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-stone-900">
-                Vecā riteņa nodošana · Tikai klātienē
-              </div>
-              <h2 className="text-xl font-bold font-heading text-stone-950">
-                Samaini veco riteni un samazini jaunā cenu
-              </h2>
-              <p className="text-xs text-stone-900/90 leading-relaxed">
-                Atved savu esošo velosipēdu uz mūsu veikalu Rindas ielā 44, Ventspilī — tikai klātienē 15 minūtēs novērtēsim to un ieskaitīsim jaunā velosipēda cenā.
-              </p>
-            </div>
-            <Award className="w-8 h-8 text-stone-900 shrink-0" />
-          </div>
-          <div className="flex flex-wrap items-center gap-4 text-[11px] font-semibold text-stone-900 pt-2 border-t border-stone-950/15">
-            <span>Tikai klātienē Rindas ielā 44</span>
-            <span>·</span>
-            <span>Tūlītējs cenas samazinājums</span>
-            <span>·</span>
-            <span>Der arī ar +€35 montāžu</span>
-          </div>
-        </div>
-      </section>
-
-      {/* Search & Multi-Parameter Filter Bar */}
-      <section ref={filterBarRef} className="space-y-4">
-        {/* Search Input & Quick Counter */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        {/* Search Input & Sort */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -755,7 +663,7 @@ export const BikesShowcase: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Meklēt modeli, zīmolu vai aprīkojumu (piem., Raymon, Unibike, Gravel, Bosch, PUKY, Deore...)"
-              className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm bg-white border border-stone-200 rounded-xl text-stone-900 placeholder-stone-400 focus:outline-none focus:border-stone-900 shadow-xs"
+              className="w-full pl-10 pr-9 py-2 text-xs sm:text-sm bg-stone-50/70 border border-stone-200 rounded-xl text-stone-900 placeholder-stone-400 focus:outline-none focus:bg-white focus:border-stone-900"
             />
             {searchQuery && (
               <button
@@ -769,50 +677,58 @@ export const BikesShowcase: React.FC = () => {
             )}
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-            <span className="text-xs text-stone-600 font-medium tabular-nums">
-              Atrasti <strong className="text-stone-950">{filteredBikes.length}</strong> modeļi
-            </span>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'featured' | 'price_asc' | 'price_desc' | 'name')}
-              aria-label="Kārtot velosipēdus"
-              className="px-3 py-2.5 text-xs font-medium bg-white border border-stone-200 rounded-xl text-stone-800 cursor-pointer focus:outline-none focus:border-stone-900 shadow-xs"
-            >
-              <option value="featured">Ieteicamie vispirms</option>
-              <option value="price_asc">Cena, no lētākās</option>
-              <option value="price_desc">Cena, no dārgākās</option>
-              <option value="name">Nosaukums A–Ž</option>
-            </select>
-          </div>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as 'featured' | 'price_asc' | 'price_desc' | 'name')}
+            aria-label="Kārtot velosipēdus"
+            className="px-3 py-2 text-xs font-medium bg-stone-50/70 border border-stone-200 rounded-xl text-stone-800 cursor-pointer focus:outline-none focus:bg-white focus:border-stone-900 shrink-0"
+          >
+            <option value="featured">Ieteicamie vispirms</option>
+            <option value="price_asc">Cena, no lētākās</option>
+            <option value="price_desc">Cena, no dārgākās</option>
+            <option value="name">Nosaukums A–Ž</option>
+          </select>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+        {/* Multi-Parameter Filter Dropdowns */}
+        <div className="flex flex-wrap items-center gap-2 pt-1">
           {filterConfigs.map((cfg) => {
             const isSelected = cfg.value !== 'Visi';
             const isOpen = openDropdown === cfg.key;
             return (
               <div key={cfg.key} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setOpenDropdown(isOpen ? null : cfg.key)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
-                    isSelected
-                      ? 'bg-stone-900 text-white border-stone-900 shadow-xs'
-                      : isOpen
-                      ? 'bg-stone-100 text-stone-900 border-stone-400'
-                      : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400 hover:bg-stone-50'
-                  }`}
-                >
-                  <span>
-                    {cfg.label}
-                    {isSelected ? `: ${cfg.value}` : ''}
-                  </span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                </button>
+                <div className="inline-flex items-center">
+                  <button
+                    type="button"
+                    onClick={() => setOpenDropdown(isOpen ? null : cfg.key)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                      isSelected
+                        ? 'bg-stone-900 text-white border-stone-900 shadow-xs rounded-l-lg border-r-stone-700'
+                        : isOpen
+                        ? 'bg-stone-100 text-stone-900 border-stone-400 rounded-lg'
+                        : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400 hover:bg-stone-50 rounded-lg'
+                    }`}
+                  >
+                    <span>
+                      {cfg.label}
+                      {isSelected ? `: ${cfg.value}` : ''}
+                    </span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {isSelected && (
+                    <button
+                      type="button"
+                      onClick={() => cfg.onChange('Visi')}
+                      className="px-1.5 py-1.5 text-xs bg-stone-900 hover:bg-stone-700 text-stone-300 hover:text-white border border-l-0 border-stone-900 rounded-r-lg transition-colors cursor-pointer"
+                      aria-label={`Notīrīt filtru ${cfg.label}`}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
 
                 {isOpen && (
-                  <div className="absolute left-0 top-full mt-1.5 z-30 min-w-[220px] max-w-[85vw] max-h-72 overflow-y-auto bg-white border border-stone-200 rounded-xl shadow-xl p-1.5 space-y-0.5">
+                  <div className="absolute left-0 top-full mt-1.5 z-40 min-w-[220px] max-w-[85vw] max-h-72 overflow-y-auto bg-white border border-stone-200 rounded-xl shadow-xl p-1.5 space-y-0.5">
                     {cfg.options.map((opt) => (
                       <button
                         key={opt}
@@ -836,29 +752,22 @@ export const BikesShowcase: React.FC = () => {
               </div>
             );
           })}
-
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={resetAllFilters}
-              className="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-amber-700 hover:text-amber-800 hover:bg-amber-50 rounded-lg transition-colors cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Notīrīt filtrus</span>
-            </button>
-          )}
         </div>
       </section>
 
       {/* Product Grid */}
-      <div ref={catalogGridRef} className="space-y-8">
+      <div ref={catalogGridRef} className="scroll-mt-24 space-y-8">
         {filteredBikes.length === 0 ? (
           <div className="bg-white border border-stone-200 rounded-2xl p-12 text-center space-y-3">
             <p className="text-sm font-semibold text-stone-900">
-              Pēc izvēlētajiem filtriem velosipēdi netika atrasti.
+              {selectedCategory === 'Pārbaudīti lietotie'
+                ? 'Sadaļā «Pārbaudīti lietotie» pašlaik nav pieejamu velosipēdu.'
+                : 'Pēc izvēlētajiem filtriem velosipēdi netika atrasti.'}
             </p>
             <p className="text-xs text-stone-500">
-              Pamēģini noņemt kādu no filtriem vai sazinies ar mūsu meistaru par individuālu pasūtījumu.
+              {selectedCategory === 'Pārbaudīti lietotie'
+                ? 'Tiklīdz darbnīcā būs sagatavoti pārbaudīti lietotie velosipēdi, tie parādīsies šeit. Vari apskatīt citus modeļus vai uzrakstīt meistaram.'
+                : 'Pamēģini noņemt kādu no filtriem vai sazinies ar mūsu meistaru par individuālu pasūtījumu.'}
             </p>
             <div className="flex flex-wrap justify-center gap-2 pt-1">
               <button
@@ -1064,6 +973,137 @@ export const BikesShowcase: React.FC = () => {
             )}
           </>
         )}
+      </div>
+
+      {/* Prominent Incredit & Trade-In Offer Banner */}
+      <section className={`grid grid-cols-1 ${ENABLE_INCREDIT_LEASING ? 'md:grid-cols-2' : ''} gap-4 pt-4`}>
+        {ENABLE_INCREDIT_LEASING && (
+          <div className="bg-emerald-950 text-white rounded-2xl p-6 border border-emerald-800/80 flex flex-col justify-between gap-4 shadow-sm">
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                  Incredit Nomaksa · No 6 līdz 36 mēnešiem
+                </div>
+                <h2 className="text-xl font-bold font-heading text-white">
+                  Pērc jaunu riteni ar Incredit no €12 mēnesī
+                </h2>
+                <p className="text-xs text-emerald-100/85 leading-relaxed">
+                  Noformē Incredit nomaksu attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44. Atmaksas termiņš 6–36 mēneši ar pirmo iemaksu no €0.
+                </p>
+              </div>
+              <CreditCard className="w-8 h-8 text-emerald-400 shrink-0" />
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-[11px] text-emerald-200 pt-2 border-t border-emerald-800/70">
+              <span>Ātra pieteikuma izskatīšana</span>
+              <span>·</span>
+              <span>Pirmā iemaksa no €0</span>
+              <span>·</span>
+              <span>Parakstīšana ar Smart-ID</span>
+            </div>
+          </div>
+        )}
+
+        <div className="bg-amber-500 text-stone-950 rounded-2xl p-6 border border-amber-400 flex flex-col justify-between gap-4 shadow-sm">
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-stone-900">
+                Vecā riteņa nodošana · Tikai klātienē
+              </div>
+              <h2 className="text-xl font-bold font-heading text-stone-950">
+                Samaini veco riteni un samazini jaunā cenu
+              </h2>
+              <p className="text-xs text-stone-900/90 leading-relaxed">
+                Atved savu esošo velosipēdu uz mūsu veikalu Rindas ielā 44, Ventspilī — tikai klātienē 15 minūtēs novērtēsim to un ieskaitīsim jaunā velosipēda cenā.
+              </p>
+            </div>
+            <Award className="w-8 h-8 text-stone-900 shrink-0" />
+          </div>
+          <div className="flex flex-wrap items-center gap-4 text-[11px] font-semibold text-stone-900 pt-2 border-t border-stone-950/15">
+            <span>Tikai klātienē Rindas ielā 44</span>
+            <span>·</span>
+            <span>Tūlītējs cenas samazinājums</span>
+            <span>·</span>
+            <span>Der arī ar +€35 montāžu</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Salon & Guarantees Info Banner */}
+      <div className="bg-stone-900 text-white rounded-2xl p-6 sm:p-10 border border-stone-800 space-y-8 shadow-md">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <div className="text-xs font-semibold text-amber-400 tracking-wide">
+              VentVelo darbojas jau 18 gadus · Rindas iela 44, Ventspils
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white font-heading text-balance">
+              Velosipēdu salons un katalogs ar garantiju
+            </h2>
+            <p className="text-stone-300 text-sm leading-relaxed">
+              Pieejamie KTM, DRAG, Cicli Adriatica, Bianchi, Raymon, Unibike, Romet, Tabou, Ecobike, PUKY, S&apos;COOL un Karbon modeļi ar tiešo noliktavas uzskaiti. Izvēlies pasūtīt riteni oriģinālajā kastē vai uztici meistaram pilnu montāžu ar oficiālu garantiju par €35.
+            </p>
+          </div>
+
+          <div className="bg-stone-800/80 border border-stone-700/80 rounded-xl p-5 text-xs space-y-2.5 shrink-0 lg:w-80">
+            <div className="font-semibold text-stone-100 flex items-center gap-2">
+              <Award className="w-4 h-4 text-amber-400" />
+              <span>18 gadu pieredze kopš 2008. gada</span>
+            </div>
+            <p className="text-stone-400 leading-relaxed">
+              {ENABLE_INCREDIT_LEASING
+                ? 'Nodod savu veco riteni kā pirmo iemaksu klātienē veikalā Rindas ielā 44 vai sadali maksājumu ar Incredit nomaksu. Bezmaksas piegāde ar servisa busiņu Ventspilī, Usmā, Talsos un Stendē.'
+                : 'Nodod savu veco riteni kā pirmo iemaksu klātienē veikalā Rindas ielā 44. Bezmaksas piegāde ar servisa busiņu Ventspilī, Usmā, Talsos un Stendē.'}
+            </p>
+          </div>
+        </div>
+
+        {/* Key VentVelo Purchase Guarantees Strip */}
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 ${
+            ENABLE_INCREDIT_LEASING ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+          } gap-4 pt-6 border-t border-stone-800 text-xs`}
+        >
+          <div className="space-y-1">
+            <div className="font-bold text-white flex items-center gap-1.5">
+              <Package className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Kastē vai salikts ar garantiju</span>
+            </div>
+            <p className="text-stone-400 leading-relaxed">
+              Oriģinālajā kastē pašu montāžai (bez garantijas) vai par €35 meistara samontēts ar garantiju veikalā vai piegādē.
+            </p>
+          </div>
+
+          <div className="space-y-1">
+            <div className="font-bold text-white flex items-center gap-1.5">
+              <RefreshCw className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Vecais ritenis pirmajai iemaksai (tikai klātienē)</span>
+            </div>
+            <p className="text-stone-400 leading-relaxed">
+              Atved savu esošo velosipēdu uz Rindas ielu 44 — novērtēsim tikai klātienē un ieskaitīsim kā pirmo iemaksu.
+            </p>
+          </div>
+
+          {ENABLE_INCREDIT_LEASING && (
+            <div className="space-y-1">
+              <div className="font-bold text-white flex items-center gap-1.5">
+                <CreditCard className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>Incredit nomaksa</span>
+              </div>
+              <p className="text-stone-400 leading-relaxed">
+                Ātra nomaksa no 6 līdz 36 mēnešiem ar pirmo iemaksu no €0. Visas cenas norādītas skaidri bez centiem.
+              </p>
+            </div>
+          )}
+
+          <div className="space-y-1">
+            <div className="font-bold text-white flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>18 gadu darbnīcas pieredze</span>
+            </div>
+            <p className="text-stone-400 leading-relaxed">
+              Jau 18 gadus apkalpojam un pārdodam kvalitatīvus velosipēdus Kurzemē ar uzticamu pēcpārdošanas servisu.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Detailed Bike Modal */}

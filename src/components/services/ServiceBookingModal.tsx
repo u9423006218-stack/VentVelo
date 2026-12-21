@@ -621,7 +621,7 @@ export const ServiceBookingModal: React.FC = () => {
                     <span>Izbraukuma servisa buss līdz namdurvīm</span>
                   </div>
                   <p className="text-xs text-stone-600 leading-relaxed">
-                    Mūsu busiņš atbrauks pakaļ uz Tavu adresi Ventspilī, Usmā vai Talsos un atvedīs atpakaļ noregulētu un gatavu.
+                    Mūsu busiņš bez maksas atbrauks pakaļ uz Tavu adresi Ventspilī, Usmā, Talsos vai Stendē un atvedīs atpakaļ noregulētu un gatavu.
                   </p>
                 </button>
 
@@ -657,7 +657,7 @@ export const ServiceBookingModal: React.FC = () => {
                   {/* Region Choice */}
                   <div>
                     <label className="block text-xs font-medium text-stone-700 mb-1">Reģionālā zona</label>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {VAN_PICKUP_ZONES.map(zone => (
                         <button
                           key={zone.region}
@@ -667,6 +667,7 @@ export const ServiceBookingModal: React.FC = () => {
                             if (zone.region === 'Ventspils') setVanCity('Ventspils');
                             if (zone.region === 'Usma') setVanCity('Usma');
                             if (zone.region === 'Talsi') setVanCity('Talsi');
+                            if (zone.region === 'Stende') setVanCity('Stende');
                           }}
                           className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                             vanRegion === zone.region
@@ -675,9 +676,10 @@ export const ServiceBookingModal: React.FC = () => {
                           }`}
                         >
                           <div className="text-xs font-bold">{zone.region}</div>
-                          <div className="text-[11px] text-stone-500">{zone.distanceKm}</div>
-                          <div className="text-[10px] text-amber-600 font-medium mt-1">
-                            {formatPrice(zone.feeEur)} (Brīvs &gt;{formatPrice(zone.freeThresholdEur)})
+                          <div className="text-[10px] text-emerald-700 font-semibold mt-1">
+                            {zone.feeEur === 0
+                              ? `Bezmaksas (${formatPrice(0)})`
+                              : `${formatPrice(zone.feeEur)} (Brīvs >${formatPrice(zone.freeThresholdEur)})`}
                           </div>
                         </button>
                       ))}

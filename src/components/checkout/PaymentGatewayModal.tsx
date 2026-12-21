@@ -41,7 +41,7 @@ import {
 
 type CheckoutStep = 1 | 2 | 3 | 4;
 type PaymentMethodType = 'incredit' | 'card' | 'banklink';
-type DeliveryOptionId = 'store_pickup' | 'van_ventspils' | 'van_usma' | 'van_talsi' | 'service_included';
+type DeliveryOptionId = 'store_pickup' | 'van_ventspils' | 'van_usma' | 'van_talsi' | 'van_stende' | 'service_included';
 
 interface DeliveryOptionConfig {
   id: DeliveryOptionId;
@@ -64,24 +64,32 @@ const DELIVERY_OPTIONS: DeliveryOptionConfig[] = [
   {
     id: 'van_ventspils',
     title: 'VentVelo servisa busa piegāde Ventspilī un novadā',
-    subtitle: 'Piegāde līdz mājas durvīm Ventspilī un Pārventā · 1 darba dienas laikā',
-    baseFeeEur: 8,
+    subtitle: 'Bezmaksas izbraukums līdz mājas durvīm Ventspilī un Pārventā · 1 darba dienas laikā',
+    baseFeeEur: 0,
     freeThresholdEur: null,
     methodType: 'van_delivery',
   },
   {
     id: 'van_usma',
     title: 'VentVelo servisa busa piegāde uz Usmu',
-    subtitle: 'Regulārie reisi Pirmd., Trešd., Piektd. · Arī viesu namiem un kempingiem',
-    baseFeeEur: 18,
+    subtitle: 'Bezmaksas izbraukums Pirmd., Trešd., Piektd. · Arī viesu namiem un kempingiem',
+    baseFeeEur: 0,
     freeThresholdEur: null,
     methodType: 'van_delivery',
   },
   {
     id: 'van_talsi',
     title: 'VentVelo servisa busa piegāde Talsu rajonā',
-    subtitle: 'Otrd. un Ceturtd. maršruts · Talsi, Stende, Pastende, Sabile un Talsu novads',
-    baseFeeEur: 22,
+    subtitle: 'Bezmaksas izbraukums Otrd. un Ceturtd. · Talsi, Pastende, Sabile un Talsu novads',
+    baseFeeEur: 0,
+    freeThresholdEur: null,
+    methodType: 'van_delivery',
+  },
+  {
+    id: 'van_stende',
+    title: 'VentVelo servisa busa piegāde uz Stendi',
+    subtitle: 'Bezmaksas izbraukums Otrd. un Ceturtd. · Stende, Dižstende un tuvākā apkārtne',
+    baseFeeEur: 0,
     freeThresholdEur: null,
     methodType: 'van_delivery',
   },
@@ -390,7 +398,9 @@ export const PaymentGatewayModal: React.FC = () => {
         const c = city.trim().toLowerCase();
         if (c.includes('usm')) {
           setDeliveryOptionId('van_usma');
-        } else if (c.includes('tals') || c.includes('stend') || c.includes('pastend') || c.includes('sabil')) {
+        } else if (c.includes('stend')) {
+          setDeliveryOptionId('van_stende');
+        } else if (c.includes('tals') || c.includes('pastend') || c.includes('sabil')) {
           setDeliveryOptionId('van_talsi');
         } else {
           setDeliveryOptionId('van_ventspils');
@@ -1334,7 +1344,7 @@ export const PaymentGatewayModal: React.FC = () => {
                             <span>Vēlos piegādi uz adresi</span>
                           </div>
                           <p className="text-[11px] text-stone-500 mt-1">
-                            VentVelo servisa buss (Ventspils, Usma un Talsu rajons)
+                            VentVelo servisa buss (Ventspils, Usma, Talsi un Stende — bez maksas)
                           </p>
                         </button>
                       </div>
@@ -1361,7 +1371,7 @@ export const PaymentGatewayModal: React.FC = () => {
                                 type="text"
                                 value={city}
                                 onChange={(e) => setCity(e.target.value)}
-                                placeholder="piem., Ventspils, Usma, Talsi"
+                                placeholder="piem., Ventspils, Usma, Talsi, Stende"
                                 className="w-full px-3 py-2.5 bg-white border border-stone-300 rounded-lg text-xs focus:outline-none focus:border-stone-900"
                               />
                             </div>

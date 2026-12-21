@@ -6,7 +6,7 @@ export interface CurrencyRate {
   label: string;
 }
 
-export type VanRegion = 'Ventspils' | 'Usma' | 'Talsi';
+export type VanRegion = 'Ventspils' | 'Usma' | 'Talsi' | 'Stende';
 
 export interface VanPickupZone {
   region: VanRegion;
@@ -83,7 +83,7 @@ export interface BikeProduct {
   };
   specsList?: { label: string; value: string }[];
   year?: string;
-  riderType?: 'Vīriešu' | 'Sieviešu' | 'Unisex';
+  riderType?: 'Vīriešu' | 'Sieviešu' | 'Unisex' | 'Bērnu';
   sku?: string;
   descriptionText?: string;
   features: string[];

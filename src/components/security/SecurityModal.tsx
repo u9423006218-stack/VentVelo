@@ -234,20 +234,26 @@ export const SecurityModal: React.FC = () => {
                     <tr>
                       <td className="py-2 px-3 font-medium text-stone-900">Servisa buss — Ventspils pilsēta</td>
                       <td className="py-2 px-3">Katru darba dienu</td>
-                      <td className="py-2 px-3 font-mono font-semibold">€8</td>
-                      <td className="py-2 px-3">€8 (apkopei virs €50 — bezmaksas)</td>
+                      <td className="py-2 px-3 font-mono font-semibold text-emerald-700">€0</td>
+                      <td className="py-2 px-3 text-emerald-700 font-medium">Bezmaksas izbraukums</td>
                     </tr>
                     <tr>
                       <td className="py-2 px-3 font-medium text-stone-900">Servisa buss — Usma un pagasts</td>
                       <td className="py-2 px-3">Pirmd., Trešd., Piektd.</td>
-                      <td className="py-2 px-3 font-mono font-semibold">€18</td>
-                      <td className="py-2 px-3">€18 (apkopei virs €120 — bezmaksas)</td>
+                      <td className="py-2 px-3 font-mono font-semibold text-emerald-700">€0</td>
+                      <td className="py-2 px-3 text-emerald-700 font-medium">Bezmaksas izbraukums</td>
                     </tr>
                     <tr>
                       <td className="py-2 px-3 font-medium text-stone-900">Servisa buss — Talsi un koridors</td>
                       <td className="py-2 px-3">Otrd., Ceturtd.</td>
-                      <td className="py-2 px-3 font-mono font-semibold">€22</td>
-                      <td className="py-2 px-3">€22 (apkopei virs €150 — bezmaksas)</td>
+                      <td className="py-2 px-3 font-mono font-semibold text-emerald-700">€0</td>
+                      <td className="py-2 px-3 text-emerald-700 font-medium">Bezmaksas izbraukums</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 px-3 font-medium text-stone-900">Servisa buss — Stende un apkārtne</td>
+                      <td className="py-2 px-3">Otrd., Ceturtd.</td>
+                      <td className="py-2 px-3 font-mono font-semibold text-emerald-700">€0</td>
+                      <td className="py-2 px-3 text-emerald-700 font-medium">Bezmaksas izbraukums</td>
                     </tr>
                   </tbody>
                 </table>

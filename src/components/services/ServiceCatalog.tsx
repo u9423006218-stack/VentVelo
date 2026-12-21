@@ -169,7 +169,7 @@ export const ServiceCatalog: React.FC = () => {
             </h2>
 
             <p className="text-stone-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              VentVelo darbojas jau <strong className="text-white">18 gadus</strong> – no precīzas ratu spieķošanas un pilnas rāmja pārlasīšanas līdz jaunu kalnu, gravel, pilsētas, bērnu un E-velosipēdu tirdzniecībai ar garantiju. Paņemam un atvedam Tavu ričuku <strong className="text-white">Ventspilī, Usmā un Talsos</strong>.
+              VentVelo darbojas jau <strong className="text-white">18 gadus</strong> – no precīzas ratu spieķošanas un pilnas rāmja pārlasīšanas līdz jaunu kalnu, gravel, pilsētas, bērnu un E-velosipēdu tirdzniecībai ar garantiju. Paņemam un atvedam Tavu ričuku <strong className="text-white">Ventspilī, Usmā, Talsos un Stendē</strong>.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
@@ -227,17 +227,20 @@ export const ServiceCatalog: React.FC = () => {
             </h2>
 
             <p className="text-stone-600 text-sm leading-relaxed">
-              Ar furgonu savācam velosipēdus no Tavām mājām, darba vietas vai kempinga <strong className="text-stone-900">Ventspils pilsētā, Usmas ezera piekrastē un Talsu novadā</strong> un nogādājam uz mūsu darbnīcu. Darbnīcā veicam pilnu remontu un apkopi – gan ar garantiju, gan bez garantijas (par samaksu). Kad darbs pabeigts, atvedam velosipēdu atpakaļ gatavu braukšanai.
+              Ar furgonu savācam velosipēdus no Tavām mājām, darba vietas vai kempinga <strong className="text-stone-900">Ventspils pilsētā, Usmas ezera piekrastē, Talsu novadā un Stendē</strong> un nogādājam uz mūsu darbnīcu. Darbnīcā veicam pilnu remontu un apkopi – gan ar garantiju, gan bez garantijas (par samaksu). Kad darbs pabeigts, atvedam velosipēdu atpakaļ gatavu braukšanai.
             </p>
 
             {/* Zone breakdown mini grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               {VAN_PICKUP_ZONES.map(z => (
                 <div key={z.region} className="bg-white border border-stone-200 rounded-lg p-3 text-xs shadow-xs">
                   <div className="font-bold text-stone-900 text-sm">{z.region}</div>
-                  <div className="text-stone-500 mt-0.5">{z.distanceKm}</div>
-                  <div className="mt-2 text-amber-600 font-semibold">{formatPrice(z.feeEur)} brauciens</div>
-                  <div className="text-[11px] text-stone-400">Bezmaksas no {formatPrice(z.freeThresholdEur)}</div>
+                  <div className="mt-2 text-emerald-700 font-semibold">
+                    {z.feeEur === 0 ? 'Bezmaksas' : `${formatPrice(z.feeEur)} brauciens`}
+                  </div>
+                  <div className="text-[11px] text-stone-400">
+                    {z.feeEur === 0 ? `${formatPrice(0)} izbraukums` : `Bezmaksas no ${formatPrice(z.freeThresholdEur)}`}
+                  </div>
                 </div>
               ))}
             </div>

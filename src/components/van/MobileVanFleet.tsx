@@ -31,7 +31,7 @@ export const MobileVanFleet: React.FC = () => {
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading">
-            Velosipēdu savākšana un piegāde Ventspilī, Usmā un Talsos.
+            Velosipēdu savākšana un piegāde Ventspilī, Usmā, Talsos un Stendē.
           </h1>
 
           <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
@@ -85,16 +85,13 @@ export const MobileVanFleet: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {VAN_PICKUP_ZONES.map(zone => (
             <div key={zone.region} className="bg-white border border-stone-200 rounded-2xl p-6 space-y-5 shadow-xs flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded border border-amber-200 uppercase tracking-wider">
                     {zone.region} zona
-                  </span>
-                  <span className="text-xs text-stone-500 font-mono">
-                    {zone.distanceKm}
                   </span>
                 </div>
 
@@ -123,16 +120,20 @@ export const MobileVanFleet: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="bg-stone-50 border border-stone-100 rounded-xl p-3 text-xs flex items-center justify-between">
+                <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs flex items-center justify-between gap-2">
                   <div>
-                    <span className="text-stone-500 block text-[11px]">Savākšanas un atvešanas maksa</span>
-                    <span className="font-bold text-stone-900 font-mono text-base tabular-nums">
-                      {formatPrice(zone.feeEur)}
+                    <span className="text-stone-500 block text-[11px]">Savākšana un atvešana</span>
+                    <span className="font-bold text-emerald-700 text-base">
+                      {zone.feeEur === 0 ? 'Bezmaksas' : formatPrice(zone.feeEur)}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-emerald-700 font-semibold block text-[11px]">Bezmaksas slieksnis</span>
-                    <span className="text-stone-600">Ja apkope virs {formatPrice(zone.freeThresholdEur)}</span>
+                    <span className="text-emerald-700 font-semibold block text-[11px] font-mono tabular-nums">
+                      {zone.feeEur === 0 ? formatPrice(0) : `Brīvs no ${formatPrice(zone.freeThresholdEur)}`}
+                    </span>
+                    <span className="text-stone-600 text-[11px]">
+                      {zone.feeEur === 0 ? 'Bez papildu maksas' : ''}
+                    </span>
                   </div>
                 </div>
               </div>

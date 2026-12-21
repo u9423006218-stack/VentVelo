@@ -39,7 +39,7 @@ export const Header: React.FC = () => {
                   <span className="inline-flex items-center gap-1.5">
                     <Truck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                     <strong className="text-amber-300">Izbraukuma servisa buss:</strong>
-                    <span>Savācam un atvedam velosipēdu Ventspilī, Usmā un Talsos tieši pie durvīm</span>
+                    <span>Savācam un atvedam velosipēdu bez maksas Ventspilī, Usmā, Talsos un Stendē tieši pie durvīm</span>
                   </span>
                   <span className="text-amber-500">•</span>
                   <span>
@@ -204,7 +204,7 @@ export const Header: React.FC = () => {
               onClick={() => { setActiveTab('van_fleet'); setMobileMenuOpen(false); }}
               className={`text-left py-2 px-3 rounded-md transition-colors ${activeTab === 'van_fleet' ? 'bg-stone-100 font-semibold' : 'hover:bg-stone-50'}`}
             >
-              Servisa busa maršruti (Ventspils, Usma, Talsi)
+              Servisa busa maršruti (Ventspils, Usma, Talsi, Stende)
             </button>
           </div>
 

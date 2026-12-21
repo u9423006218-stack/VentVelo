@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
             <div>
               <h4 className="text-stone-100 font-semibold text-sm">Servisa buss līdz namdurvīm</h4>
               <p className="text-stone-400 text-xs mt-1 leading-relaxed">
-                Savācam un piegādājam Ventspils pilsētā, pie Usmas ezera un Talsu novadā. Droši vedam uz darbnīcu un atpakaļ.
+                Bezmaksas izbraukums un piegāde Ventspils pilsētā, pie Usmas ezera, Talsu novadā un Stendē. Droši vedam uz darbnīcu un atpakaļ.
               </p>
             </div>
           </div>
@@ -116,8 +116,12 @@ export const Footer: React.FC = () => {
               <span className="text-stone-300 font-medium">Talsu pilsēta un koridors</span>
               <span className="text-amber-400">Otrd. · Ceturtd.</span>
             </li>
-            <li className="pt-1 text-[11px] text-stone-500">
-              Avārijas savākšana un tehniska palīdzība ceļā pieejama pa tālruni.
+            <li className="flex items-center justify-between border-b border-stone-800 pb-1.5">
+              <span className="text-stone-300 font-medium">Stende un apkārtne</span>
+              <span className="text-amber-400">Otrd. · Ceturtd.</span>
+            </li>
+            <li className="pt-1 text-[11px] text-emerald-400/90 font-medium">
+              Uz visām norādītajām pilsētām — bezmaksas izbraukums (€0).
             </li>
           </ul>
         </div>

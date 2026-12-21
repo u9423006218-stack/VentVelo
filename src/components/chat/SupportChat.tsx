@@ -117,9 +117,9 @@ export const SupportChat: React.FC = () => {
       };
     }
 
-    if (q.includes('buss') || q.includes('busiņ') || q.includes('savāk') || q.includes('usm') || q.includes('tals') || q.includes('piegād') || q.includes('van')) {
+    if (q.includes('buss') || q.includes('busiņ') || q.includes('savāk') || q.includes('usm') || q.includes('tals') || q.includes('stend') || q.includes('piegād') || q.includes('van')) {
       return {
-        text: 'Mūsu aprīkotais Mercedes Sprinter servisa buss regulāri apkalpo Ventspili (katru darba dienu), Usmas ezera apkārtni (pirmdienās, trešdienās, piektdienās) un Talsu novadu (otrdienās un ceturtdienās). Savācam ričuku tieši pie durvīm un atvedam atpakaļ gatavu braukšanai!\n\nBrauciena maksa: Ventspilī €8 (virs €50 bez maksas), Usmā €18 (virs €120 bez maksas), Talsos €22 (virs €150 bez maksas).',
+        text: 'Mūsu aprīkotais Mercedes Sprinter servisa buss regulāri apkalpo Ventspili (katru darba dienu), Usmas ezera apkārtni (pirmdienās, trešdienās, piektdienās), kā arī Talsu novadu un Stendi (otrdienās un ceturtdienās). Savācam ričuku tieši pie durvīm un atvedam atpakaļ gatavu braukšanai!\n\nBrauciena maksa: Ventspilī, Usmā, Talsos un Stendē — BEZMAKSAS izbraukums (€0).',
         quickReplies: ['Pieteikt servisa busiņu', 'Skatīt pakalpojumu cenas'],
       };
     }

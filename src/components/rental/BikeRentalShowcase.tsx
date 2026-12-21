@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 type RentalDurationKey = '3h' | 'day' | 'weekend' | 'week';
-type RentalDeliveryZone = 'rindas44' | 'ventspils_van' | 'usma_van' | 'talsi_van';
+type RentalDeliveryZone = 'rindas44' | 'ventspils_van' | 'usma_van' | 'talsi_van' | 'stende_van';
 
 export const BikeRentalShowcase: React.FC = () => {
   const { formatPrice, openCheckout, addToCart } = useApp();
@@ -74,17 +74,15 @@ export const BikeRentalShowcase: React.FC = () => {
     setAddChildSeat(false);
   };
 
-  const getDeliveryFeeEur = (zone: RentalDeliveryZone) => {
-    if (zone === 'ventspils_van') return 8;
-    if (zone === 'usma_van') return 18;
-    if (zone === 'talsi_van') return 22;
+  const getDeliveryFeeEur = (_zone: RentalDeliveryZone) => {
     return 0;
   };
 
   const getDeliveryLabel = (zone: RentalDeliveryZone) => {
-    if (zone === 'ventspils_van') return 'Piegāde ar busiņu Ventspilī (+€8)';
-    if (zone === 'usma_van') return 'Piegāde ar busiņu uz Usmas ezeru (+€18)';
-    if (zone === 'talsi_van') return 'Piegāde ar busiņu Talsu novadā (+€22)';
+    if (zone === 'ventspils_van') return 'Piegāde ar busiņu Ventspilī (Bezmaksas, €0)';
+    if (zone === 'usma_van') return 'Piegāde ar busiņu uz Usmas ezeru (Bezmaksas, €0)';
+    if (zone === 'talsi_van') return 'Piegāde ar busiņu Talsu novadā (Bezmaksas, €0)';
+    if (zone === 'stende_van') return 'Piegāde ar busiņu uz Stendi (Bezmaksas, €0)';
     return 'Saņemšana Rindas ielā 44, Ventspilī (€0)';
   };
 
@@ -154,7 +152,7 @@ export const BikeRentalShowcase: React.FC = () => {
               VentVelo Noma · Rindas iela 44, Ventspils · 18 gadu pieredze
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-heading">
-              Velosipēdu noma Ventspilī, Usmā un Talsos
+              Velosipēdu noma Ventspilī, Usmā, Talsos un Stendē
             </h1>
             <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
               Izbaudi Būšnieku ezera takas, Ventspils veloceliņus vai Usmas ezera apkārtni ar koptiem un tehniski pārbaudītiem velosipēdiem. Pieejami kalnu, gravel, pilsētas, bērnu un elektrovelosipēdi.
@@ -190,7 +188,7 @@ export const BikeRentalShowcase: React.FC = () => {
               <span>Piegāde ar busiņu uz galamērķi</span>
             </div>
             <p className="text-stone-400 leading-relaxed">
-              Izņem velosipēdu Rindas ielā 44 (€0) vai pasūti piegādi Ventspilī (+€8), pie Usmas ezera (+€18) vai Talsos (+€22).
+              Izņem velosipēdu Rindas ielā 44 (€0) vai pasūti bezmaksas piegādi Ventspilī, pie Usmas ezera, Talsos vai Stendē (€0).
             </p>
           </div>
 
@@ -439,9 +437,10 @@ export const BikeRentalShowcase: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {[
                     { key: 'rindas44' as const, title: 'Rindas iela 44, Ventspils', fee: 0 },
-                    { key: 'ventspils_van' as const, title: 'Piegāde ar busiņu Ventspilī', fee: 8 },
-                    { key: 'usma_van' as const, title: 'Piegāde uz Usmas ezeru', fee: 18 },
-                    { key: 'talsi_van' as const, title: 'Piegāde uz Talsu novadu', fee: 22 },
+                    { key: 'ventspils_van' as const, title: 'Piegāde ar busiņu Ventspilī', fee: 0 },
+                    { key: 'usma_van' as const, title: 'Piegāde uz Usmas ezeru', fee: 0 },
+                    { key: 'talsi_van' as const, title: 'Piegāde uz Talsu novadu', fee: 0 },
+                    { key: 'stende_van' as const, title: 'Piegāde uz Stendi', fee: 0 },
                   ].map((loc) => (
                     <button
                       key={loc.key}
