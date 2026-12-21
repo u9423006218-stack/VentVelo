@@ -6,7 +6,7 @@ const BASE = import.meta.env.BASE_URL || '/';
 const COMMON_FEATURES = [
   'Pasūti kastē (€0) vai par +€35 saņem saliktu un pārbaudītu',
   ENABLE_INCREDIT_LEASING
-    ? 'Vecā velosipēda nodošana kā pirmā iemaksa tikai klātienē Rindas ielā 44, vai pērc ar Incredit nomaksu (6–36 mēn.)'
+    ? 'Jūsu vecais velosipēds kā pirmā iemaksa tikai klātienē Rindas ielā 44, vai pērc ar Incredit nomaksu (līdz 60 mēn.)'
     : 'Vecā velosipēda nodošana kā pirmā iemaksa tikai klātienē Rindas ielā 44',
 ];
 

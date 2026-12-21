@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { ENABLE_INCREDIT_LEASING } from '../../config/features';
+import { INCREDIT_PTAC_WARNING } from '../../config/incredit';
 import { SERVICE_PACKAGES, CUSTOM_REPAIR_ITEMS, VAN_PICKUP_ZONES, WORKSHOP_BRANCHES, BIKES_FOR_SALE, FEATURED_HOME_BIKE_IDS } from '../../data/mockData';
 import { 
   Check, 
@@ -149,9 +150,12 @@ export const ServiceCatalog: React.FC = () => {
               <div className="bg-emerald-950/90 border border-emerald-700/70 rounded-xl p-4 flex items-start gap-3">
                 <CreditCard className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <div className="text-xs space-y-1">
-                  <div className="font-bold text-white text-sm">Incredit nomaksa · 6–36 mēn.</div>
+                  <div className="font-bold text-white text-sm">Incredit nomaksa · līdz 60 mēn.</div>
                   <p className="text-emerald-100/80 leading-relaxed">
-                    Līgums attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44. Pirmā iemaksa no €0.
+                    Pirkumiem 70–10 000 EUR. Līgums attālināti ar Smart-ID QES / eParaksts mobile vai klātienē Rindas ielā 44.
+                  </p>
+                  <p className="text-[10px] text-emerald-200/75 leading-relaxed pt-1">
+                    {INCREDIT_PTAC_WARNING}
                   </p>
                 </div>
               </div>

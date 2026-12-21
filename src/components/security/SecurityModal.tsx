@@ -163,7 +163,7 @@ export const SecurityModal: React.FC = () => {
                       <li className="flex items-start gap-1.5">
                         <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                         <span>
-                          <strong>Incredit nomaksa (6–36 mēn.):</strong> pieejama jaunu velosipēdu iegādei ar Smart-ID / eParaksts parakstīšanu.
+                          <strong>Incredit nomaksa (līdz 60 mēn.):</strong> pieejama pirkumiem no 70 EUR līdz 10 000 EUR ar Smart-ID QES vai eParaksts mobile parakstīšanu.
                         </span>
                       </li>
                     )}
@@ -198,6 +198,65 @@ export const SecurityModal: React.FC = () => {
                     </li>
                   </ul>
                 </div>
+              </div>
+
+              {/* Pirkšana uz nomaksu (sadarbībā ar Incredit) */}
+              <div className="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-2 text-stone-700">
+                <h5 className="font-bold text-xs sm:text-sm text-stone-950 font-heading">
+                  Pirkšana uz nomaksu (sadarbībā ar Incredit)
+                </h5>
+                <p>
+                  Interneta veikalā <strong>ventvelo.lv</strong> un klātienes salonā{' '}
+                  <strong>Rindas ielā 44, Ventspilī</strong>, ir iespējams iegādāties velosipēdus un aksesuārus uz
+                  nomaksu sadarbībā ar kreditēšanas pakalpojumu sniedzēju{' '}
+                  <strong>SIA &ldquo;InCREDIT GROUP&rdquo;</strong> (reģ. nr.{' '}
+                  <span className="font-mono">40103307404</span>, speciālā atļauja patērētāju kreditēšanas
+                  pakalpojumu sniegšanai Nr. <span className="font-mono">NK-2016-018</span>).
+                </p>
+                <ul className="space-y-1.5 pl-1">
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Nomaksas nosacījumi:</strong> Pakalpojums pieejams pirkumiem no 70 EUR līdz 10 000 EUR
+                      ar atmaksas termiņu līdz 60 mēnešiem. Pirkumiem virs 1400 EUR var tikt piemērota pirmā iemaksa
+                      no 10% (kā pirmo iemaksu klātienē salonā iespējams izmantot arī savu veco velosipēdu).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Prasības pircējam:</strong> Nomaksu var noformēt Latvijas pastāvīgie iedzīvotāji vecumā
+                      no 21 līdz 70 gadiem (70 gadiem jābūt sasniegtiem kredīta termiņa beigās) ar deklarētu
+                      dzīvesvietu Latvijā un regulāriem oficiāliem ienākumiem.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Noformēšanas gaita:</strong> Pēc pasūtījuma un nomaksas pieteikuma iesniegšanas pircējs
+                      saņem kreditēšanas lēmumu īsziņā vai telefoniski. Pozitīva lēmuma gadījumā kredīta līgumu
+                      iespējams parakstīt attālināti ar kvalificētu elektronisko parakstu (Smart-ID QES vai eParaksts
+                      mobile) vai klātienē, uzrādot derīgu pasi vai eID karti.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Preces saņemšana un garantija:</strong> Prece tiek nodota pircējam (oriģinālajā
+                      iepakojumā vai meistara salikta ar garantiju) pēc tam, kad ir parakstīts aizdevuma līgums un
+                      veikta pirmā iemaksa (ja tāda piemērota).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Atteikuma tiesības:</strong> Ja pircējs 14 dienu laikā izmanto likumā noteiktās
+                      atteikuma tiesības attālināti iegādātai precei un atgriež nelietotu preci pilnā komplektācijā,
+                      SIA &ldquo;RGS6&rdquo; informē SIA &ldquo;InCREDIT GROUP&rdquo; par darījuma atcelšanu, un
+                      kredīta līgums tiek izbeigts saskaņā ar tā noteikumiem.
+                    </span>
+                  </li>
+                </ul>
               </div>
             </section>
           )}
@@ -485,8 +544,7 @@ export const SecurityModal: React.FC = () => {
                   <p>
                     <strong>3.5.</strong> Lai pildītu savas saistības pret Jums, Datu pārzinim ir tiesības nodot Jūsu
                     personas datus sadarbības partneriem, datu apstrādātājiem, kas veic nepieciešamo datu apstrādi mūsu
-                    uzdevumā, piemēram, grāmatvežiem, kurjerdienestiem
-                    {ENABLE_INCREDIT_LEASING ? ', Incredit nomaksas pakalpojumu sniedzējam (ja izvēlaties pirkumu nomaksā)' : ''} u.c. Datu apstrādātājs ir personas datu pārzinis.{' '}
+                    uzdevumā, piemēram, grāmatvežiem, kurjerdienestiem u.c. Datu apstrādātājs ir personas datu pārzinis.{' '}
                     <strong className="text-stone-950">
                       Maksājumu apstrādi nodrošina maksājumu platforma{' '}
                       <a
@@ -501,7 +559,35 @@ export const SecurityModal: React.FC = () => {
                       Maksekeskus AS.
                     </strong>
                   </p>
-                  <p className="text-stone-700">
+                  <div className="pt-2 border-t border-emerald-200/80 space-y-1.5 text-stone-800">
+                    <p className="font-bold text-stone-950">
+                      Personas datu nodošana finanšu un kreditēšanas partneriem
+                    </p>
+                    <p>
+                      Gadījumā, ja pircējs izvēlas norēķināties par preci, izmantojot nomaksas pakalpojumu, SIA
+                      &ldquo;RGS6&rdquo; (pamatojoties uz pircēja sniegto piekrišanu un līguma sagatavošanas
+                      nepieciešamību) nodod pircēja vārdu, uzvārdu, personas kodu, kontaktinformāciju, ienākumu un
+                      pasūtījuma datus sadarbības partnerim <strong>SIA &ldquo;InCREDIT GROUP&rdquo;</strong> (reģ. nr.{' '}
+                      <span className="font-mono">40103307404</span>, adrese: Krišjāņa Barona iela 130 k-4, Rīga,
+                      LV-1012).
+                    </p>
+                    <p>
+                      SIA &ldquo;InCREDIT GROUP&rdquo; kā patstāvīgs datu pārzinis apstrādā šos datus klienta
+                      identifikācijai, maksātspējas izvērtēšanai (tostarp veicot pieprasījumus valsts reģistros un
+                      kredītinformācijas birojos) un kreditēšanas līguma noslēgšanai. Plašāka informācija par datu
+                      apstrādi pieejama{' '}
+                      <a
+                        href="https://www.incredit.lv/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline text-emerald-900 hover:text-emerald-700 font-semibold"
+                      >
+                        Incredit privātuma politikā
+                      </a>
+                      .
+                    </p>
+                  </div>
+                  <p className="text-stone-700 pt-1">
                     Pēc pieprasījuma mēs varam nodot Jūsu personas datus valsts un tiesībsargājošajām iestādēm, lai
                     nepieciešamības gadījumā aizstāvētu savas juridiskās intereses, sastādot, iesniedzot un aizstāvot
                     juridiskas prasības.

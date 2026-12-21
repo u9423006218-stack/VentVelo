@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ENABLE_INCREDIT_LEASING } from '../../config/features';
+import { INCREDIT_PTAC_WARNING } from '../../config/incredit';
+import { IncreditWidget } from '../common/IncreditWidget';
 import { BIKES_FOR_SALE, DEFAULT_PROMO_VALID_UNTIL_LABEL, IS_DEFAULT_PROMO_ACTIVE } from '../../data/mockData';
 import { BikeCategory, BikeProduct } from '../../types';
 import {
@@ -996,13 +998,13 @@ export const BikesShowcase: React.FC = () => {
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
-                  Incredit Nomaksa · No 6 līdz 36 mēnešiem
+                  Incredit Nomaksa · Līdz 60 mēnešiem
                 </div>
                 <h2 className="text-xl font-bold font-heading text-white">
-                  Pērc jaunu riteni ar Incredit no €12 mēnesī
+                  Pērc velosipēdu ar Incredit nomaksu (70–10 000 EUR)
                 </h2>
                 <p className="text-xs text-emerald-100/85 leading-relaxed">
-                  Noformē Incredit nomaksu attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44. Atmaksas termiņš 6–36 mēneši ar pirmo iemaksu no €0.
+                  Noformē Incredit nomaksu attālināti ar Smart-ID QES / eParaksts mobile vai klātienē Rindas ielā 44. Atmaksas termiņš līdz 60 mēnešiem.
                 </p>
               </div>
               <CreditCard className="w-8 h-8 text-emerald-400 shrink-0" />
@@ -1010,10 +1012,13 @@ export const BikesShowcase: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4 text-[11px] text-emerald-200 pt-2 border-t border-emerald-800/70">
               <span>Ātra pieteikuma izskatīšana</span>
               <span>·</span>
-              <span>Pirmā iemaksa no €0</span>
+              <span>70–10 000 EUR</span>
               <span>·</span>
-              <span>Parakstīšana ar Smart-ID</span>
+              <span>Parakstīšana ar Smart-ID QES</span>
             </div>
+            <p className="text-[10px] text-emerald-200/75 leading-relaxed">
+              {INCREDIT_PTAC_WARNING}
+            </p>
           </div>
         )}
 
@@ -1103,7 +1108,7 @@ export const BikesShowcase: React.FC = () => {
                 <span>Incredit nomaksa</span>
               </div>
               <p className="text-stone-400 leading-relaxed">
-                Ātra nomaksa no 6 līdz 36 mēnešiem ar pirmo iemaksu no €0. Visas cenas norādītas skaidri bez centiem.
+                Atmaksas termiņš līdz 60 mēnešiem pirkumiem no 70 EUR līdz 10 000 EUR.
               </p>
             </div>
           )}
@@ -1421,17 +1426,26 @@ export const BikesShowcase: React.FC = () => {
                     </div>
                     <div className="bg-emerald-900/70 border border-emerald-700/70 rounded-lg p-3 flex items-center justify-between text-xs">
                       <div>
-                        <div className="font-bold text-emerald-200">Incredit nomaksa (6–36 mēn.)</div>
+                        <div className="font-bold text-emerald-200">Incredit nomaksa (līdz 60 mēn.)</div>
                         <div className="text-[11px] text-emerald-200/80 mt-0.5">
-                          €0 pirmā iemaksa · Smart-ID vai eParaksts
+                          70–10 000 EUR · Smart-ID QES vai eParaksts mobile
                         </div>
                       </div>
                       <div className="text-base font-bold font-mono text-white tabular-nums shrink-0">
                         no {formatPrice(monthlyEstimate(getFinalPrice(selectedBike)))} / mēn.
                       </div>
                     </div>
+                    <IncreditWidget
+                      itemTitle={selectedBike.name}
+                      itemPrice={getFinalPrice(selectedBike)}
+                      customValue={selectedBike.sku || selectedBike.id}
+                      className="pt-1"
+                    />
                     <p className="text-[11px] text-emerald-100/85 leading-relaxed">
-                      Nākamajā solī vari ērti apmaksāt ar Internetbanku (BankLink), bankas karti vai izvēlēties Incredit nomaksu (6–36 mēn.). VentVelo — 18 gadi pieredzes Ventspilī!
+                      Nākamajā solī vari ērti apmaksāt ar Internetbanku (BankLink) vai iesniegt Incredit nomaksas pieteikumu tieši augstāk.
+                    </p>
+                    <p className="text-[10px] text-emerald-200/80 leading-relaxed pt-2 border-t border-emerald-800/80">
+                      {INCREDIT_PTAC_WARNING}
                     </p>
                   </div>
                 )}

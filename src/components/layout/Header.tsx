@@ -53,7 +53,7 @@ export const Header: React.FC = () => {
                     <>
                       <span className="text-amber-500">•</span>
                       <span>
-                        <strong className="text-amber-300">Incredit nomaksa (6–36 mēn.)</strong> · pirmā iemaksa no €0 ar Smart-ID
+                        <strong className="text-amber-300">Incredit nomaksa (līdz 60 mēn.)</strong> · 70–10 000 EUR ar Smart-ID QES
                       </span>
                     </>
                   )}

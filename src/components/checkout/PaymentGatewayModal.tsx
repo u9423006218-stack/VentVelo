@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ENABLE_CARD_PAYMENTS, ENABLE_INCREDIT_LEASING } from '../../config/features';
+import { INCREDIT_CONSENT_TEXT, INCREDIT_PTAC_WARNING } from '../../config/incredit';
+import { buildIncreditPopupUrl, IncreditWidget } from '../common/IncreditWidget';
 import { CartItem, OrderRecord } from '../../types';
 import { BikeImage } from '../common/BikeImage';
 import {
@@ -141,8 +143,9 @@ export const PaymentGatewayModal: React.FC = () => {
   const [selectedBank, setSelectedBank] = useState<
     'swedbank' | 'seb' | 'citadele' | 'luminor' | 'revolut' | 'other'
   >('swedbank');
-  const [leaseTermMonths, setLeaseTermMonths] = useState<number>(12);
+  const [leaseTermMonths, setLeaseTermMonths] = useState<number>(24);
   const [firstPaymentEur, setFirstPaymentEur] = useState<number>(0);
+  const [increditConsentAccepted, setIncreditConsentAccepted] = useState<boolean>(false);
   const makeCommerceReady = isMakeCommerceConfigured();
 
   // Promo code
@@ -178,6 +181,7 @@ export const PaymentGatewayModal: React.FC = () => {
     setPromoMessage(null);
     setPaymentMethod('banklink');
     setFirstPaymentEur(0);
+    setIncreditConsentAccepted(false);
 
     if (checkoutPayload.type === 'service' && checkoutPayload.data) {
       const job = checkoutPayload.data;
@@ -430,16 +434,24 @@ export const PaymentGatewayModal: React.FC = () => {
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setStepError(null);
-    setIsProcessing(true);
-
-    const orderNum = `VV-ORD-${Math.floor(1000 + Math.random() * 9000)}`;
-    const fullName = `${firstName.trim()} ${lastName.trim()}`.trim() || 'Klients';
 
     const activeMethod: PaymentMethodType =
       (!ENABLE_INCREDIT_LEASING && paymentMethod === 'incredit') ||
       (!ENABLE_CARD_PAYMENTS && paymentMethod === 'card')
         ? 'banklink'
         : paymentMethod;
+
+    if (activeMethod === 'incredit' && !increditConsentAccepted) {
+      setStepError(
+        'Lai iesniegtu nomaksas pieteikumu, lūdzu, atzīmējiet piekrišanu personas datu nodošanai SIA "InCREDIT GROUP".'
+      );
+      return;
+    }
+
+    setIsProcessing(true);
+
+    const orderNum = `VV-ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+    const fullName = `${firstName.trim()} ${lastName.trim()}`.trim() || 'Klients';
 
     const resolvedMethod =
       activeMethod === 'incredit'
@@ -668,7 +680,7 @@ export const PaymentGatewayModal: React.FC = () => {
   const getSubmitButtonLabel = () => {
     if (isProcessing) return 'Sagatavo pasūtījumu...';
     if (ENABLE_INCREDIT_LEASING && paymentMethod === 'incredit') {
-      return `Apstiprināt un noformēt Incredit nomaksu (~${formatPrice(monthlyIncreditEur)}/mēn.)`;
+      return 'Iesniegt nomaksas pieteikumu';
     }
     if (paymentMethod === 'card') {
       return `Droši apmaksāt ar karti (${formatPrice(grandTotalEur)})`;
@@ -1745,12 +1757,12 @@ export const PaymentGatewayModal: React.FC = () => {
                             <div>
                               <div className="font-bold text-sm text-stone-950">Incredit nomaksa un līzings</div>
                               <div className="text-[11px] text-stone-600">
-                                Atmaksas termiņš 6–36 mēn. · Pirmā iemaksa no €0 · Parakstīšana ar Smart-ID vai eParaksts
+                                70–10 000 EUR · Atmaksas termiņš līdz 60 mēn. · Parakstīšana ar Smart-ID QES vai eParaksts mobile
                               </div>
                             </div>
                           </div>
                           <span className="font-mono font-bold text-emerald-700 shrink-0 tabular-nums">
-                            No ~{formatPrice(Math.max(10, Math.round(grandTotalEur / 36)))}/mēn.
+                            No ~{formatPrice(Math.max(10, Math.round(grandTotalEur / 60)))}/mēn.
                           </span>
                         </label>
 
@@ -1760,8 +1772,8 @@ export const PaymentGatewayModal: React.FC = () => {
                               <label className="block font-semibold text-stone-700 mb-1.5">
                                 Izvēlies atmaksas termiņu:
                               </label>
-                              <div className="grid grid-cols-4 gap-2">
-                                {[6, 12, 24, 36].map((months) => (
+                              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                                {[6, 12, 24, 36, 48, 60].map((months) => (
                                   <button
                                     key={months}
                                     type="button"
@@ -1806,12 +1818,16 @@ export const PaymentGatewayModal: React.FC = () => {
                               </div>
                             </div>
 
-                            <div className="bg-white border border-stone-200 rounded-lg p-3 text-[11px] text-stone-600 space-y-1">
+                            <div className="bg-white border border-stone-200 rounded-lg p-3 text-[11px] text-stone-600 space-y-1.5">
                               <div className="font-bold text-stone-900">Kā darbojas Incredit nomaksa:</div>
                               <p>
-                                1. Šeit personas kods nav jāievada. 2. Pēc pasūtījuma apstiprināšanas sagatavosim Incredit
-                                nomaksas pieteikumu — lēmumu saņemsi dažu minūšu laikā. 3. Līgumu parakstīsi attālināti ar
-                                Smart-ID / eParaksts vai klātienē Rindas ielā 44.
+                                1. Pēc pasūtījuma un nomaksas pieteikuma iesniegšanas kreditēšanas lēmumu saņemsi
+                                īsziņā vai telefoniski. 2. Pozitīva lēmuma gadījumā kredīta līgumu parakstīsi attālināti
+                                ar kvalificētu elektronisko parakstu (Smart-ID QES vai eParaksts mobile) vai klātienē
+                                Rindas ielā 44.
+                              </p>
+                              <p className="pt-1.5 border-t border-stone-100 text-[10px] text-stone-500 leading-relaxed">
+                                {INCREDIT_PTAC_WARNING}
                               </p>
                             </div>
                           </div>
@@ -1819,10 +1835,71 @@ export const PaymentGatewayModal: React.FC = () => {
                       </div>
                       )}
 
+                      {ENABLE_INCREDIT_LEASING && !isRentalCheckout && paymentMethod === 'incredit' && (
+                        <div className="space-y-3">
+                          <label className="flex items-start gap-2.5 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/70 cursor-pointer text-[11px] text-stone-800 leading-relaxed">
+                            <input
+                              type="checkbox"
+                              checked={increditConsentAccepted}
+                              onChange={(e) => {
+                                setIncreditConsentAccepted(e.target.checked);
+                                if (e.target.checked) setStepError(null);
+                              }}
+                              required
+                              className="mt-0.5 accent-emerald-700 shrink-0"
+                            />
+                            <span>{INCREDIT_CONSENT_TEXT}</span>
+                          </label>
+
+                          {increditConsentAccepted && (
+                            <div className="bg-white border border-emerald-200 rounded-xl p-3.5 space-y-2">
+                              <div className="text-[11px] font-semibold text-stone-700">
+                                Tiešsaistes pieteikums caur Incredit (datoram vai tālrunim):
+                              </div>
+                              <IncreditWidget
+                                itemTitle={summaryItems.map((it) => it.name).join(', ').slice(0, 120)}
+                                itemPrice={financedAmountEur}
+                                period={leaseTermMonths}
+                                clientName={firstName.trim()}
+                                clientSurname={lastName.trim()}
+                                clientPhone={customerPhone.trim()}
+                                clientEmail={customerEmail.trim()}
+                                promo={appliedPromo || ''}
+                                customValue={checkoutPayload.type}
+                              />
+                              <a
+                                href={buildIncreditPopupUrl({
+                                  itemTitle: summaryItems.map((it) => it.name).join(', ').slice(0, 120),
+                                  itemPrice: financedAmountEur,
+                                  period: leaseTermMonths,
+                                  clientName: firstName.trim(),
+                                  clientSurname: lastName.trim(),
+                                  clientPhone: customerPhone.trim(),
+                                  clientEmail: customerEmail.trim(),
+                                  promo: appliedPromo || '',
+                                  customValue: checkoutPayload.type,
+                                })}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-block text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 underline"
+                              >
+                                Atvērt Incredit pieteikuma formu jaunā cilnē →
+                              </a>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
                       <button
                         type="submit"
-                        disabled={isProcessing}
-                        className="w-full py-3.5 px-4 bg-stone-900 hover:bg-stone-800 disabled:opacity-50 text-white rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md font-heading mt-2"
+                        disabled={
+                          isProcessing ||
+                          (ENABLE_INCREDIT_LEASING &&
+                            !isRentalCheckout &&
+                            paymentMethod === 'incredit' &&
+                            !increditConsentAccepted)
+                        }
+                        className="w-full py-3.5 px-4 bg-stone-900 hover:bg-stone-800 disabled:opacity-50 text-white rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed shadow-md font-heading mt-2"
                       >
                         <Lock className="w-4 h-4 text-amber-400 shrink-0" />
                         <span>{getSubmitButtonLabel()}</span>

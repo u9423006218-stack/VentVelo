@@ -112,7 +112,7 @@ export const SupportChat: React.FC = () => {
         };
       }
       return {
-        text: 'Visus jaunos velosipēdus (kalnu MTB, gravel, pilsētas un bērnu) vari iegādāties ar ērtu Incredit nomaksu:\n• Atmaksas termiņš no 6 līdz 36 mēnešiem, pirmā iemaksa no €0.\n• Līguma parakstīšana attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44.',
+        text: 'Velosipēdus un aksesuārus (no 70 EUR līdz 10 000 EUR) vari iegādāties ar Incredit nomaksu:\n• Atmaksas termiņš līdz 60 mēnešiem.\n• Līguma parakstīšana attālināti ar Smart-ID QES / eParaksts mobile vai klātienē Rindas ielā 44.',
         quickReplies: ['Skatīt velosipēdus', 'Jūsu vecais velosipēds kā pirmā iemaksa'],
       };
     }
