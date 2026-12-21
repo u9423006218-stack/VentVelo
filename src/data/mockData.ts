@@ -45,12 +45,12 @@ export const WORKSHOP_BRANCHES = [
 export const VAN_PICKUP_ZONES: VanPickupZone[] = [
   {
     region: 'Ventspils',
-    displayName: 'Ventspils pilsēta un tuvējā apkārtne',
+    displayName: 'Ventspils un apkārtne',
     distanceKm: '0 – 12 km',
     estimatedLeadTime: 'Izbraukums tajā pašā vai nākamajā rītā',
     feeEur: 0,
     freeThresholdEur: 0,
-    coverageNote: 'Visa pilsēta: Centrs, Pārventa, Gāliņciems, Staldzene, kā arī Ventspils brīvostas un rūpnieciskā zona.',
+    coverageNote: 'Centrs, Pārventa, Gāliņciems, Staldzene un Ventspils tuvākā apkārtne.',
     pickupDays: ['Pirmdiena', 'Otrdiena', 'Trešdiena', 'Ceturtdiena', 'Piektdiena'],
   },
   {
@@ -65,7 +65,7 @@ export const VAN_PICKUP_ZONES: VanPickupZone[] = [
   },
   {
     region: 'Talsi',
-    displayName: 'Talsu novads un maršruta koridors',
+    displayName: 'Talsi un apkārtne',
     distanceKm: '55 – 65 km',
     estimatedLeadTime: 'Iknedēļas Kurzemes maršruts (Otrd. un Ceturtd.)',
     feeEur: 0,

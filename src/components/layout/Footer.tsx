@@ -105,7 +105,7 @@ export const Footer: React.FC = () => {
           <h4 className="text-stone-100 font-semibold text-xs tracking-wider uppercase">Busa izbraukuma zonas</h4>
           <ul className="space-y-2 text-xs text-stone-400">
             <li className="flex items-center justify-between border-b border-stone-800 pb-1.5">
-              <span className="text-stone-300 font-medium">Ventspils pilsēta un osta</span>
+              <span className="text-stone-300 font-medium">Ventspils un apkārtne</span>
               <span className="text-amber-400">Katru darba dienu</span>
             </li>
             <li className="flex items-center justify-between border-b border-stone-800 pb-1.5">
@@ -113,7 +113,7 @@ export const Footer: React.FC = () => {
               <span className="text-amber-400">Pirmd. · Trešd. · Piektd.</span>
             </li>
             <li className="flex items-center justify-between border-b border-stone-800 pb-1.5">
-              <span className="text-stone-300 font-medium">Talsu pilsēta un koridors</span>
+              <span className="text-stone-300 font-medium">Talsi un apkārtne</span>
               <span className="text-amber-400">Otrd. · Ceturtd.</span>
             </li>
             <li className="flex items-center justify-between border-b border-stone-800 pb-1.5">

@@ -232,7 +232,7 @@ export const SecurityModal: React.FC = () => {
                       <td className="py-2 px-3">Vienmēr bez maksas</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 font-medium text-stone-900">Servisa buss — Ventspils pilsēta</td>
+                      <td className="py-2 px-3 font-medium text-stone-900">Servisa buss — Ventspils un apkārtne</td>
                       <td className="py-2 px-3">Katru darba dienu</td>
                       <td className="py-2 px-3 font-mono font-semibold text-emerald-700">€0</td>
                       <td className="py-2 px-3 text-emerald-700 font-medium">Bezmaksas izbraukums</td>
@@ -244,7 +244,7 @@ export const SecurityModal: React.FC = () => {
                       <td className="py-2 px-3 text-emerald-700 font-medium">Bezmaksas izbraukums</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 font-medium text-stone-900">Servisa buss — Talsi un koridors</td>
+                      <td className="py-2 px-3 font-medium text-stone-900">Servisa buss — Talsi un apkārtne</td>
                       <td className="py-2 px-3">Otrd., Ceturtd.</td>
                       <td className="py-2 px-3 font-mono font-semibold text-emerald-700">€0</td>
                       <td className="py-2 px-3 text-emerald-700 font-medium">Bezmaksas izbraukums</td>
