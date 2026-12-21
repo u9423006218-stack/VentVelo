@@ -34,9 +34,9 @@ export const Footer: React.FC = () => {
           <div className="flex items-start gap-3.5">
             <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
             <div>
-              <h4 className="text-stone-100 font-semibold text-sm">VentVelo meistara garantija</h4>
+              <h4 className="text-stone-100 font-semibold text-sm">VentVelo veikala un servisa garantija</h4>
               <p className="text-stone-400 text-xs mt-1 leading-relaxed">
-                2 gadu garantija jauniem velosipēdiem, 1 gads pārlasītiem lietotajiem un 2 līdz 12 mēneši visiem veiktajiem darbiem darbnīcā.
+                2 gadu garantija jauniem velosipēdiem, 6 mēneši līdz 1 gadam lietotajiem velosipēdiem un 2 līdz 12 mēneši visiem veiktajiem darbiem darbnīcā.
               </p>
             </div>
           </div>
@@ -64,7 +64,7 @@ export const Footer: React.FC = () => {
             <span className="text-amber-500">Vent</span>Velo
           </div>
           <p className="text-stone-400 text-xs leading-relaxed">
-            Ventspils velosipēdu darbnīca un salons ar <strong className="text-stone-200">18 gadu pieredzi kopš 2008. gada</strong>. Diagnostika, pilna apkope, maiņas programma (vecais ritenis kā pirmā iemaksa), {ENABLE_INCREDIT_LEASING ? 'jauni velo ar Incredit nomaksu' : 'jauni un pārbaudīti velosipēdi'}, kā arī izbraukuma buss Kurzemē.
+            Ventspils velosipēdu darbnīca un salons ar <strong className="text-stone-200">18 gadu pieredzi kopš 2008. gada</strong>. Diagnostika, pilna apkope, maiņas programma (Jūsu vecais velosipēds kā pirmā iemaksa), {ENABLE_INCREDIT_LEASING ? 'jauni velo ar Incredit nomaksu' : 'jauni un pārbaudīti velosipēdi'}, kā arī izbraukuma buss Kurzemē.
           </p>
           <div className="flex items-center gap-2 pt-2 text-xs text-stone-400">
             <CreditCard className="w-4 h-4 text-stone-500 shrink-0" />
@@ -120,7 +120,10 @@ export const Footer: React.FC = () => {
               <span className="text-stone-300 font-medium">Stende un apkārtne</span>
               <span className="text-amber-400">Otrd. · Ceturtd.</span>
             </li>
-            <li className="pt-1 text-[11px] text-emerald-400/90 font-medium">
+            <li className="pt-1 text-[11px] text-amber-400/90 font-medium">
+              Izbraukumi norādītajās dienās vai pēc vienošanās.
+            </li>
+            <li className="text-[11px] text-emerald-400/90 font-medium">
               Uz visām norādītajām pilsētām — bezmaksas izbraukums (€0).
             </li>
           </ul>

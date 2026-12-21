@@ -264,7 +264,7 @@ export const BikesShowcase: React.FC = () => {
     {
       id: 'Pārbaudīti lietotie',
       title: 'Pārbaudīti lietotie',
-      subtitle: 'Darbnīcā pārlasīti ar 12 mēn. garantiju',
+      subtitle: 'Lietoti velosipēdi ar 6–12 mēn. garantiju',
       fallbackImage: heroWorkshopImg,
     },
   ];
@@ -409,8 +409,8 @@ export const BikesShowcase: React.FC = () => {
     const finalTotal = getFinalPrice(bike);
     const assemblyLabel =
       assemblyOption === 'assembled'
-        ? 'Meistara salikts ar garantiju (+€35)'
-        : 'Oriģinālajā kastē (pašu montāžai, bez garantijas)';
+        ? 'Salikts un pārbaudīts (+€35)'
+        : 'Oriģinālajā kastē (€0)';
 
     openCheckout({
       type: 'single_bike',
@@ -430,8 +430,8 @@ export const BikesShowcase: React.FC = () => {
     const finalTotal = getFinalPrice(bike);
     const assemblyLabel =
       assemblyOption === 'assembled'
-        ? 'Meistara salikts (+€35) ar garantiju'
-        : 'Kastē (bez garantijas)';
+        ? 'Salikts un pārbaudīts (+€35)'
+        : 'Kastē (€0)';
 
     addToCart({
       type: 'bike',
@@ -909,7 +909,7 @@ export const BikesShowcase: React.FC = () => {
                         )}
 
                         <div className="text-[11px] text-stone-500 bg-stone-50 px-2.5 py-1.5 rounded-lg border border-stone-100">
-                          Kastē (€0, bez garantijas) vai <strong className="text-stone-800">+€35 salikts ar garantiju</strong>
+                          Kastē (€0) vai <strong className="text-stone-800">+€35 salikts un pārbaudīts</strong>
                         </div>
 
                         <div className="grid grid-cols-2 gap-2 pt-1">
@@ -1053,7 +1053,7 @@ export const BikesShowcase: React.FC = () => {
               Velosipēdu salons un katalogs ar garantiju
             </h2>
             <p className="text-stone-300 text-sm leading-relaxed">
-              Pieejamie KTM, DRAG, Cicli Adriatica, Bianchi, Raymon, Unibike, Romet, Tabou, Ecobike, PUKY, S&apos;COOL un Karbon modeļi ar tiešo noliktavas uzskaiti. Izvēlies pasūtīt riteni oriģinālajā kastē vai uztici meistaram pilnu montāžu ar oficiālu garantiju par €35.
+              Pieejamie KTM, DRAG, Cicli Adriatica, Bianchi, Raymon, Unibike, Romet, Tabou, Ecobike, PUKY, S&apos;COOL un Karbon modeļi ar tiešo noliktavas uzskaiti. Izvēlies pasūtīt riteni oriģinālajā kastē (€0) vai izvēlies pilnu salikšanu un pārbaudi (+€35).
             </p>
           </div>
 
@@ -1079,17 +1079,17 @@ export const BikesShowcase: React.FC = () => {
           <div className="space-y-1">
             <div className="font-bold text-white flex items-center gap-1.5">
               <Package className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Kastē vai salikts ar garantiju</span>
+              <span>Kastē (€0) vai salikts un pārbaudīts (+€35)</span>
             </div>
             <p className="text-stone-400 leading-relaxed">
-              Oriģinālajā kastē pašu montāžai (bez garantijas) vai par €35 meistara samontēts ar garantiju veikalā vai piegādē.
+              Oriģinālajā kastē (€0) vai par €35 salikts un pārbaudīts veikalā vai piegādē.
             </p>
           </div>
 
           <div className="space-y-1">
             <div className="font-bold text-white flex items-center gap-1.5">
               <RefreshCw className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Vecais ritenis pirmajai iemaksai (tikai klātienē)</span>
+              <span>Jūsu vecais velosipēds kā pirmā iemaksa (tikai klātienē)</span>
             </div>
             <p className="text-stone-400 leading-relaxed">
               Atved savu esošo velosipēdu uz Rindas ielu 44 — novērtēsim tikai klātienē un ieskaitīsim kā pirmo iemaksu.
@@ -1171,8 +1171,8 @@ export const BikesShowcase: React.FC = () => {
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                       <span>
                         {assemblyOption === 'assembled'
-                          ? `${selectedBike.guaranteeMonths} mēnešu garantija`
-                          : 'Kastē – bez garantijas'}
+                          ? `${selectedBike.guaranteeMonths} mēnešu veikala un servisa garantija`
+                          : 'Kastē – €0'}
                       </span>
                     </div>
                   </div>
@@ -1296,12 +1296,12 @@ export const BikesShowcase: React.FC = () => {
                           <div className="flex items-center justify-between font-bold text-stone-900">
                             <span className="flex items-center gap-1.5">
                               <Wrench className="w-3.5 h-3.5 text-amber-600" />
-                              Meistara salikts ritenis ar garantiju
+                              Salikts un pārbaudīts
                             </span>
                             <span className="font-mono text-amber-800">+€35</span>
                           </div>
                           <p className="text-stone-600 leading-relaxed">
-                            Pilnībā samontēts un noregulēts ar {selectedBike.guaranteeMonths} mēnešu VentVelo darbnīcas garantiju. Piegāde ar busiņu pēc izvēles vai saņemšana veikalā Rindas ielā 44 jau gatavu braukšanai!
+                            Pilnībā samontēts un noregulēts ar {selectedBike.guaranteeMonths} mēnešu VentVelo veikala un servisa garantiju. Piegāde ar busiņu pēc izvēles vai saņemšana veikalā Rindas ielā 44 jau gatavu braukšanai!
                           </p>
                         </div>
                       </label>
@@ -1329,7 +1329,7 @@ export const BikesShowcase: React.FC = () => {
                             <span className="font-mono text-stone-700">€0</span>
                           </div>
                           <p className="text-stone-600 leading-relaxed">
-                            Rūpnīcas iepakojums — velosipēds būs jāsamontē un jānoregulē pašam pircējam. Uz pašu montētu velosipēdu darbnīcas garantija neattiecas.
+                            Rūpnīcas iepakojums — velosipēds būs jāsamontē un jānoregulē pašam pircējam.
                           </p>
                         </div>
                       </label>
@@ -1341,7 +1341,7 @@ export const BikesShowcase: React.FC = () => {
                     <div className="font-bold text-stone-900 flex items-center justify-between gap-2">
                       <span className="flex items-center gap-1.5">
                         <RefreshCw className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                        Nodod savu veco riteni kā pirmo iemaksu
+                        Jūsu vecais velosipēds kā pirmā iemaksa
                       </span>
                       <span className="text-[10px] font-bold uppercase tracking-wider bg-stone-900 text-amber-400 px-2 py-0.5 rounded shrink-0">
                         Tikai klātienē

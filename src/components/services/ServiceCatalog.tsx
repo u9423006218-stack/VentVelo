@@ -43,7 +43,7 @@ export const ServiceCatalog: React.FC = () => {
                 Velosipēdi pārdošanā
               </h1>
               <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-                Kalnu (MTB), Gravel, šosejas, pilsētas, hibrīda, BMX, Fatbike, saliekamie, bērnu un E-velosipēdi. Pasūti oriģinālajā kastē pašmontāžai (€0, bez garantijas) vai par <strong className="text-amber-400">+€35 saņem pilnībā meistara saliktu ar garantiju</strong>. Nodod savu veco riteni kā pirmo iemaksu tikai klātienē!
+                Kalnu (MTB), Gravel, šosejas, pilsētas, hibrīda, BMX, Fatbike, saliekamie, bērnu un E-velosipēdi. Pasūti oriģinālajā kastē (€0) vai par <strong className="text-amber-400">+€35 saņem saliktu un pārbaudītu</strong>. Jūsu vecais velosipēds kā pirmā iemaksa tikai klātienē!
               </p>
             </div>
 
@@ -160,9 +160,9 @@ export const ServiceCatalog: React.FC = () => {
             <div className="bg-amber-500 text-stone-950 rounded-xl p-4 flex items-start gap-3">
               <CreditCard className="w-5 h-5 text-stone-900 shrink-0 mt-0.5" />
               <div className="text-xs space-y-1">
-                <div className="font-bold text-stone-950 text-sm">Meistara montāža +€35</div>
+                <div className="font-bold text-stone-950 text-sm">Salikts un pārbaudīts +€35</div>
                 <p className="text-stone-900/90 leading-relaxed">
-                  Saņem pilnībā noregulētu velosipēdu ar 24 mēnešu darbnīcas garantiju vai pasūti oriģinālajā kastē (€0).
+                  Saņem pilnībā noregulētu velosipēdu ar 24 mēnešu veikala un servisa garantiju vai pasūti oriģinālajā kastē (€0).
                 </p>
               </div>
             </div>
@@ -170,7 +170,7 @@ export const ServiceCatalog: React.FC = () => {
             <div className="bg-stone-900 border border-stone-700 rounded-xl p-4 flex items-start gap-3">
               <RefreshCw className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
               <div className="text-xs space-y-1">
-                <div className="font-bold text-white text-sm">Vecais ritenis kā pirmā iemaksa (tikai klātienē)</div>
+                <div className="font-bold text-white text-sm">Jūsu vecais velosipēds kā pirmā iemaksa (tikai klātienē)</div>
                 <p className="text-stone-300 leading-relaxed">
                   Tikai klātienē Rindas ielā 44 — samaini esošo velosipēdu pret jaunu un samazini jaunā velosipēda cenu.
                 </p>
@@ -252,7 +252,7 @@ export const ServiceCatalog: React.FC = () => {
             </h2>
 
             <p className="text-stone-600 text-sm leading-relaxed">
-              Ar furgonu savācam velosipēdus no Tavām mājām, darba vietas vai kempinga <strong className="text-stone-900">Ventspils pilsētā, Usmas ezera piekrastē, Talsu novadā un Stendē</strong> un nogādājam uz mūsu darbnīcu. Darbnīcā veicam pilnu remontu un apkopi – gan ar garantiju, gan bez garantijas (par samaksu). Kad darbs pabeigts, atvedam velosipēdu atpakaļ gatavu braukšanai.
+              Paņemsim velosipēdu Jūsu adresē <strong className="text-stone-900">Ventspils pilsētā, Usmas ezera piekrastē, Talsu novadā un Stendē</strong>, veiksim remontu un nogādāsim atpakaļ! Remonts pēc saskaņotas tāmes. Pēc remonta velosipēdu atvedam atpakaļ gatavu braukšanai.
             </p>
 
             {/* Zone breakdown mini grid */}
@@ -290,7 +290,7 @@ export const ServiceCatalog: React.FC = () => {
             Skaidras remonta un apkopju paketes
           </h2>
           <p className="text-stone-600 text-sm">
-            Fiksētas darba izmaksas bez slēptiem pārsteigumiem. Katrai apkopei tiek izsniegts oficiāls meistara garantijas sertifikāts.
+            Fiksētas darba izmaksas bez slēptiem pārsteigumiem. Katrai apkopei tiek izsniegts oficiāls veikala un servisa garantijas sertifikāts.
           </p>
         </div>
 

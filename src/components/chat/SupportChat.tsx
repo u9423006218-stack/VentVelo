@@ -30,7 +30,7 @@ export const SupportChat: React.FC = () => {
       timestamp: 'Tikko',
       quickReplies: [
         'Kaste €0 vai salikts €35?',
-        'Vecais ritenis kā pirmā iemaksa',
+        'Jūsu vecais velosipēds kā pirmā iemaksa',
         ...(ENABLE_INCREDIT_LEASING ? ['Incredit nomaksa'] : []),
         'Kā darbojas servisa busiņš?',
       ],
@@ -88,10 +88,10 @@ export const SupportChat: React.FC = () => {
 
     if (q.includes('kast') || q.includes('salik') || q.includes('mont') || q.includes('35')) {
       return {
-        text: 'Piedāvājam divus velosipēda saņemšanas veidus:\n1. Oriģinālajā iepakojumā (kastē) par €0 – pašam jāsamontē un jānoregulē, taču šajā variantā bez darbnīcas garantijas.\n2. Meistara pilnībā salikts un noregulēts par €35 – ar oficiālu 24 mēnešu garantiju, bremžu un pārslēdzēju pārbaudi, kā arī piegādi ar mūsu busiņu vai gatavu saņemšanai Rindas ielā 44!',
+        text: 'Piedāvājam divus velosipēda saņemšanas veidus:\n1. Oriģinālajā iepakojumā (kastē) — €0, pašam jāsamontē un jānoregulē.\n2. Salikts un pārbaudīts (+€35) — ar 24 mēnešu VentVelo veikala un servisa garantiju, bremžu un pārslēdzēju pārbaudi, kā arī piegādi ar mūsu busiņu vai gatavu saņemšanai Rindas ielā 44!',
         quickReplies: ENABLE_INCREDIT_LEASING
           ? ['Skatīt velosipēdus', 'Incredit nomaksa']
-          : ['Skatīt velosipēdus', 'Vecais ritenis kā pirmā iemaksa'],
+          : ['Skatīt velosipēdus', 'Jūsu vecais velosipēds kā pirmā iemaksa'],
       };
     }
 
@@ -108,12 +108,12 @@ export const SupportChat: React.FC = () => {
       if (!ENABLE_INCREDIT_LEASING) {
         return {
           text: 'Nomaksas un līzinga opcija tiešsaistē pašlaik ir īslaicīgi atspējota. Šobrīd vari ērti apmaksāt caur Internetbanku (BankLink: Swedbank, SEB, Citadele, Luminor u.c.) vai nodot veco riteni kā iemaksu klātienē Rindas ielā 44!',
-          quickReplies: ['Skatīt velosipēdus', 'Vecais ritenis kā pirmā iemaksa'],
+          quickReplies: ['Skatīt velosipēdus', 'Jūsu vecais velosipēds kā pirmā iemaksa'],
         };
       }
       return {
         text: 'Visus jaunos velosipēdus (kalnu MTB, gravel, pilsētas un bērnu) vari iegādāties ar ērtu Incredit nomaksu:\n• Atmaksas termiņš no 6 līdz 36 mēnešiem, pirmā iemaksa no €0.\n• Līguma parakstīšana attālināti ar Smart-ID / eParaksts vai klātienē Rindas ielā 44.',
-        quickReplies: ['Skatīt velosipēdus', 'Vecais ritenis kā pirmā iemaksa'],
+        quickReplies: ['Skatīt velosipēdus', 'Jūsu vecais velosipēds kā pirmā iemaksa'],
       };
     }
 
@@ -140,7 +140,7 @@ export const SupportChat: React.FC = () => {
 
     if (q.includes('garantij') || q.includes('drošīb') || q.includes('sertifikāt')) {
       return {
-        text: 'Izvēloties meistara saliktu velosipēdu par €35, saņem 24 mēnešu garantiju un gatavu braucamo. Pasūtot velosipēdu oriģinālajā kastē (€0), montāža jāveic pašam un garantija netiek nodrošināta. Remontdarbiem dodam 2 līdz 12 mēnešu garantiju.',
+        text: 'Izvēloties saliktu un pārbaudītu velosipēdu (+€35), saņem 24 mēnešu VentVelo veikala un servisa garantiju un gatavu braucamo. Pasūtot velosipēdu oriģinālajā kastē (€0), montāža jāveic pašam. Remontdarbiem nodrošinām 2 līdz 12 mēnešu veikala un servisa garantiju.',
         quickReplies: ['Skatīt velosipēdus', 'Pieteikt apkopi'],
       };
     }

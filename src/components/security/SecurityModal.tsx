@@ -311,11 +311,11 @@ export const SecurityModal: React.FC = () => {
                   <li className="flex items-start gap-2">
                     <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                     <span>
-                      <strong>Garantija:</strong> Meistara pilnībā saliktiem jauniem velosipēdiem (+€35 komplektācija)
-                      tiek nodrošināta <strong>24 mēnešu garantija</strong>, pārlasītiem lietotajiem velosipēdiem —{' '}
-                      <strong>12 mēnešu garantija</strong>, bet servisa darbiem — <strong>2 līdz 12 mēnešu</strong>{' '}
-                      garantija. Jauniem velosipēdiem, kas iegādāti nesalikti kastē (€0), darbnīcas salikšanas un
-                      regulēšanas garantija neattiecas.
+                      <strong>Garantija:</strong> VentVelo veikala un servisa garantija: saliktiem un pārbaudītiem
+                      jauniem velosipēdiem (+€35) tiek nodrošināta <strong>24 mēnešu garantija</strong>, lietotajiem
+                      velosipēdiem — <strong>6 mēnešu līdz 1 gada garantija</strong>, bet servisa darbiem —{' '}
+                      <strong>2 līdz 12 mēnešu</strong> garantija. Jauniem velosipēdiem oriģinālajā kastē (€0)
+                      montāžu un regulēšanu veic pircējs.
                     </span>
                   </li>
                 </ul>

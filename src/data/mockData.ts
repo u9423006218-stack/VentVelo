@@ -131,7 +131,7 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
     priceEur: 119,
     durationHours: 14,
     guaranteeMonths: 12,
-    description: 'Ričuks tiek pilnībā izjaukts līdz plikam rāmim. Visi gultņi, troses, apvalki un šķidrumi tiek atjaunoti. Komplektā oficiāls 12 mēnešu meistara garantijas sertifikāts.',
+    description: 'Ričuks tiek pilnībā izjaukts līdz plikam rāmim. Visi gultņi, troses, apvalki un šķidrumi tiek atjaunoti. Komplektā oficiāls 12 mēnešu veikala un servisa garantijas sertifikāts.',
     idealFor: 'Intensīvi lietotiem sporta velosipēdiem, retro modeļu restaurācijai un sacensību tehnikai.',
     checklist: [
       'Pilnīga velosipēda demontāža līdz kailam rāmim un rāmja ģeometrijas pārbaude',

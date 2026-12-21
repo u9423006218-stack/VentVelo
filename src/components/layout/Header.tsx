@@ -47,7 +47,7 @@ export const Header: React.FC = () => {
                   </span>
                   <span className="text-amber-500">•</span>
                   <span>
-                    <strong className="text-amber-300">Velosipēdi pārdošanā:</strong> MTB, Gravel, pilsētas, bērnu un E-velosipēdi — kastē (€0) vai meistara salikti ar garantiju (+€35)
+                    <strong className="text-amber-300">Velosipēdi pārdošanā:</strong> MTB, Gravel, pilsētas, bērnu un E-velosipēdi — kastē (€0) vai salikti un pārbaudīti (+€35)
                   </span>
                   {ENABLE_INCREDIT_LEASING && (
                     <>
@@ -59,7 +59,7 @@ export const Header: React.FC = () => {
                   )}
                   <span className="text-amber-500">•</span>
                   <span>
-                    <strong className="text-amber-300">Vecais ritenis kā pirmā iemaksa</strong> tikai klātienē Rindas ielā 44
+                    <strong className="text-amber-300">Jūsu vecais velosipēds kā pirmā iemaksa</strong> tikai klātienē Rindas ielā 44
                   </span>
                   <span className="text-amber-500">•</span>
                   <span>

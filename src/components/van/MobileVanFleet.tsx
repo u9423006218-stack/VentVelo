@@ -35,7 +35,7 @@ export const MobileVanFleet: React.FC = () => {
           </h1>
 
           <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-            Vairs nekādas smagu velosipēdu stiepšanas vai dubļainu ratu stūķēšanas vieglā auto bagāžniekā. Mūsu servisa busiņš ieradīsies tieši pie Tavām mājām, brīvdienu mītnes vai darba vietas, paņems velosipēdu un nogādās uz VentVelo darbnīcu. Remontējam gan ar garantiju, gan bez garantijas (par skaidru samaksu). Pēc remonta velosipēdu atvedam atpakaļ gatavu braukšanai.
+            Paņemsim velosipēdu Jūsu adresē, veiksim remontu un nogādāsim atpakaļ! Mūsu servisa busiņš ieradīsies tieši pie Tavām mājām, brīvdienu mītnes vai darba vietas un nogādās velosipēdu uz VentVelo darbnīcu. Remonts pēc saskaņotas tāmes. Pēc remonta velosipēdu atvedam atpakaļ gatavu braukšanai.
           </p>
 
           <div className="pt-2 flex flex-wrap gap-4">
@@ -108,7 +108,7 @@ export const MobileVanFleet: React.FC = () => {
                       <Calendar className="w-3.5 h-3.5 text-stone-500" />
                       Izbraukumu dienas:
                     </span>
-                    <span className="font-semibold text-stone-900">{zone.pickupDays.join(', ')}</span>
+                    <span className="font-semibold text-stone-900 text-right">{zone.pickupDays.join(', ')} vai pēc vienošanās</span>
                   </div>
 
                   <div className="flex items-center justify-between text-stone-700">
@@ -122,7 +122,7 @@ export const MobileVanFleet: React.FC = () => {
 
                 <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs flex items-center justify-between gap-2">
                   <div>
-                    <span className="text-stone-500 block text-[11px]">Savākšana un atvešana</span>
+                    <span className="text-stone-500 block text-[11px]">Transports turp un atpakaļ</span>
                     <span className="font-bold text-emerald-700 text-base">
                       {zone.feeEur === 0 ? 'Bezmaksas' : formatPrice(zone.feeEur)}
                     </span>
@@ -158,7 +158,7 @@ export const MobileVanFleet: React.FC = () => {
           Droša velosipēdu transportēšana uz darbnīcu un atpakaļ
         </h3>
         <p className="text-xs sm:text-sm text-stone-600 max-w-3xl leading-relaxed">
-          Mūsu busiņš ir īpaši pielāgots saudzīgai velosipēdu savākšanai un nogādāšanai uz darbnīcu Rindas ielā 44. Furgons aprīkots ar mīkstinātiem iekšējiem statīviem un stiprinājumiem, kas pilnībā pasargā rāmjus transportēšanas laikā. Darbnīcā meistari veic kvalitatīvu remontu – ar garantiju vai bez garantijas par samaksu.
+          Mūsu busiņš ir īpaši pielāgots saudzīgai velosipēdu savākšanai un nogādāšanai uz darbnīcu Rindas ielā 44. Furgons aprīkots ar mīkstinātiem iekšējiem statīviem un stiprinājumiem, kas pilnībā pasargā rāmjus transportēšanas laikā. Remonts pēc saskaņotas tāmes.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
