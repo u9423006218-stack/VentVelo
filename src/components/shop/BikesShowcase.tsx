@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ENABLE_INCREDIT_LEASING } from '../../config/features';
-import { BIKES_FOR_SALE } from '../../data/mockData';
+import { BIKES_FOR_SALE, DEFAULT_PROMO_VALID_UNTIL_LABEL, IS_DEFAULT_PROMO_ACTIVE } from '../../data/mockData';
 import { BikeCategory, BikeProduct } from '../../types';
 import {
   ShieldCheck,
@@ -566,6 +566,9 @@ export const BikesShowcase: React.FC = () => {
             <h1 className="text-xl sm:text-2xl font-bold text-stone-900 font-heading">Velosipēdu kategorijas</h1>
             <p className="text-xs text-stone-500 mt-0.5">
               Izvēlies kategoriju vai izmanto zemāk esošos filtrus — kopā {BIKES_FOR_SALE.length} modeļi
+              {IS_DEFAULT_PROMO_ACTIVE && (
+                <span className="text-red-600 font-semibold"> · -20% atlaide līdz {DEFAULT_PROMO_VALID_UNTIL_LABEL}</span>
+              )}
             </p>
           </div>
           {selectedCategory !== 'Visi' && (
@@ -792,6 +795,9 @@ export const BikesShowcase: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {paginatedBikes.map((bike) => {
                 const discountEur = bike.originalPriceEur ? bike.originalPriceEur - bike.priceEur : 0;
+                const discountPercent = discountEur > 0
+                  ? (bike.discountPercent ?? Math.round((discountEur / bike.originalPriceEur!) * 100))
+                  : 0;
                 const isRefurbished = bike.condition === 'Certified Refurbished';
                 return (
                   <div
@@ -814,8 +820,8 @@ export const BikesShowcase: React.FC = () => {
                       />
 
                       {discountEur > 0 && (
-                        <div className="absolute top-3 left-3 bg-amber-500 text-stone-950 text-[11px] font-bold px-2.5 py-0.5 rounded shadow-xs font-mono tabular-nums">
-                          -{formatPrice(discountEur)}
+                        <div className="absolute top-3 left-3 bg-red-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-md shadow-md font-mono tabular-nums">
+                          -{discountPercent}%
                         </div>
                       )}
 
@@ -865,15 +871,23 @@ export const BikesShowcase: React.FC = () => {
                         <div className="flex items-end justify-between gap-2">
                           <div>
                             <div className="flex items-baseline gap-2">
-                              <span className="text-2xl font-bold text-stone-950 font-mono tabular-nums">
+                              <span className={`text-2xl font-bold font-mono tabular-nums ${discountEur > 0 ? 'text-red-600' : 'text-stone-950'}`}>
                                 {formatPrice(bike.priceEur)}
                               </span>
-                              {bike.originalPriceEur && (
-                                <span className="text-xs text-stone-400 line-through font-mono tabular-nums">
+                              {discountEur > 0 && bike.originalPriceEur && (
+                                <span className="text-sm text-stone-400 line-through decoration-red-500/70 decoration-2 font-mono tabular-nums">
                                   {formatPrice(bike.originalPriceEur)}
                                 </span>
                               )}
                             </div>
+                            {discountEur > 0 && (
+                              <div className="text-[11px] font-semibold text-emerald-700 mt-0.5 tabular-nums">
+                                Ietaupi {formatPrice(discountEur)}
+                                {bike.discountValidUntil && (
+                                  <span className="text-stone-500 font-normal"> · līdz {bike.discountValidUntil}</span>
+                                )}
+                              </div>
+                            )}
                             {ENABLE_INCREDIT_LEASING && (
                               <div className="text-[11px] text-stone-500 mt-0.5 tabular-nums">
                                 Incredit no <strong className="text-stone-800">{formatPrice(monthlyEstimate(bike.priceEur))}/mēn.</strong>
@@ -1204,13 +1218,24 @@ export const BikesShowcase: React.FC = () => {
                       <span className="text-emerald-700 font-semibold">Pieejami {selectedBike.inStockCount} gab.</span>
                     </div>
                     <div className="mt-2 flex flex-wrap items-baseline gap-2.5">
-                      <span className="text-2xl sm:text-3xl font-bold text-stone-950 font-mono tabular-nums">
+                      <span className={`text-2xl sm:text-3xl font-bold font-mono tabular-nums ${selectedBike.originalPriceEur && selectedBike.originalPriceEur > selectedBike.priceEur ? 'text-red-600' : 'text-stone-950'}`}>
                         {formatPrice(getFinalPrice(selectedBike))}
                       </span>
-                      {selectedBike.originalPriceEur && (
-                        <span className="text-sm text-stone-400 line-through font-mono tabular-nums">
-                          {formatPrice(selectedBike.originalPriceEur)}
-                        </span>
+                      {selectedBike.originalPriceEur && selectedBike.originalPriceEur > selectedBike.priceEur && (
+                        <>
+                          <span className="text-base text-stone-400 line-through decoration-red-500/70 decoration-2 font-mono tabular-nums">
+                            {formatPrice(selectedBike.originalPriceEur + getAssemblyFee())}
+                          </span>
+                          <span className="bg-red-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded font-mono tabular-nums">
+                            -{selectedBike.discountPercent ?? Math.round(((selectedBike.originalPriceEur - selectedBike.priceEur) / selectedBike.originalPriceEur) * 100)}%
+                          </span>
+                          <span className="text-xs font-semibold text-emerald-700 tabular-nums">
+                            Ietaupi {formatPrice(selectedBike.originalPriceEur - selectedBike.priceEur)}
+                            {selectedBike.discountValidUntil && (
+                              <span className="text-stone-500 font-normal"> · akcija līdz {selectedBike.discountValidUntil}</span>
+                            )}
+                          </span>
+                        </>
                       )}
                       <span className="text-xs text-stone-600 tabular-nums">
                         ar PVN

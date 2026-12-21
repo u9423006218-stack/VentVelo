@@ -173,11 +173,52 @@ export const CUSTOM_REPAIR_ITEMS: CustomRepairItem[] = [
   { id: 'rep_fork_service', name: 'Amortizācijas dakšas blīvslēgu maiņa un eļļošana', priceEur: 45, category: 'suspension', estimatedTime: '2 stundas' },
 ];
 
+export const FEATURED_HOME_BIKE_IDS: string[] = [
+  'bike_ktm_chicago_291_orange',
+  'bike_ktm_chicago_292_grey',
+  'bike_ktm_penny_lane_291_rose',
+  'bike_vv_67523',
+];
+
+const PROMO_DISCOUNTS_BY_BIKE_ID: Record<string, number> = {
+  bike_ktm_chicago_291_orange: 25,
+  bike_ktm_chicago_292_grey: 25,
+  bike_ktm_penny_lane_291_rose: 25,
+  bike_vv_67523: 30,
+};
+
+export const DEFAULT_PROMO_DISCOUNT_PERCENT = 20;
+export const DEFAULT_PROMO_VALID_UNTIL_LABEL = '28. februārim';
+const DEFAULT_PROMO_EXPIRES_AT = new Date('2027-02-28T23:59:59+02:00').getTime();
+export const IS_DEFAULT_PROMO_ACTIVE = Date.now() <= DEFAULT_PROMO_EXPIRES_AT;
+
 export const BIKES_FOR_SALE: BikeProduct[] = [
   ...KTM_BIKES,
   ...PARTNER_BIKES,
   ...BAP_BIKES,
-];
+].map((bike) => {
+  const featuredDiscount = PROMO_DISCOUNTS_BY_BIKE_ID[bike.id];
+  if (featuredDiscount) {
+    const originalPriceEur = bike.originalPriceEur ?? bike.priceEur;
+    const discountedPriceEur = Math.round(originalPriceEur * (1 - featuredDiscount / 100));
+    return {
+      ...bike,
+      originalPriceEur,
+      priceEur: discountedPriceEur,
+      discountPercent: featuredDiscount,
+    };
+  }
+  if (!IS_DEFAULT_PROMO_ACTIVE) return bike;
+  const originalPriceEur = bike.originalPriceEur ?? bike.priceEur;
+  const discountedPriceEur = Math.round(originalPriceEur * (1 - DEFAULT_PROMO_DISCOUNT_PERCENT / 100));
+  return {
+    ...bike,
+    originalPriceEur,
+    priceEur: discountedPriceEur,
+    discountPercent: DEFAULT_PROMO_DISCOUNT_PERCENT,
+    discountValidUntil: DEFAULT_PROMO_VALID_UNTIL_LABEL,
+  };
+});
 
 export const RENTAL_BIKES: BikeRentalItem[] = [
   {

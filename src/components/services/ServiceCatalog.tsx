@@ -1,7 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { ENABLE_INCREDIT_LEASING } from '../../config/features';
-import { SERVICE_PACKAGES, CUSTOM_REPAIR_ITEMS, VAN_PICKUP_ZONES, WORKSHOP_BRANCHES, BIKES_FOR_SALE } from '../../data/mockData';
+import { SERVICE_PACKAGES, CUSTOM_REPAIR_ITEMS, VAN_PICKUP_ZONES, WORKSHOP_BRANCHES, BIKES_FOR_SALE, FEATURED_HOME_BIKE_IDS } from '../../data/mockData';
 import { 
   Check, 
   Wrench, 
@@ -56,66 +56,91 @@ export const ServiceCatalog: React.FC = () => {
             </button>
           </div>
 
-          {/* 4 Bicycle Preview Photo Cards */}
+          {/* 4 Featured Promotional Bicycle Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {(['KALNU VELOSIPĒDI (MTB)', 'GRAVEL VELOSIPĒDI', 'HIBRĪDA UN TŪRISMA VELOSIPĒDI', 'E-Velosipēdi'] as const)
-              .map((cat) => BIKES_FOR_SALE.find((b) => b.category === cat) || BIKES_FOR_SALE[0])
+            {FEATURED_HOME_BIKE_IDS
+              .map((id) => BIKES_FOR_SALE.find((b) => b.id === id))
               .filter((b): b is NonNullable<typeof b> => Boolean(b))
-              .map((bike) => (
-                <div
-                  key={bike.id}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => openBikeDetail(bike)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      openBikeDetail(bike);
-                    }
-                  }}
-                  className="group bg-stone-900 border border-stone-800 hover:border-amber-400 rounded-xl overflow-hidden flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-0.5"
-                >
-                  <div>
-                    <div className="aspect-4/3 bg-white overflow-hidden relative p-3">
-                      <BikeImage
-                        src={bike.image}
-                        alt={bike.name}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                      />
-                      <div className="absolute bottom-2.5 left-2.5 bg-stone-950/90 text-amber-400 text-[11px] font-bold px-2.5 py-0.5 rounded border border-stone-700">
-                        {bike.category}
+              .map((bike) => {
+                const hasDiscount = Boolean(bike.originalPriceEur && bike.originalPriceEur > bike.priceEur);
+                const discountPercent = hasDiscount
+                  ? (bike.discountPercent ?? Math.round(((bike.originalPriceEur! - bike.priceEur) / bike.originalPriceEur!) * 100))
+                  : 0;
+                const savingsEur = hasDiscount ? bike.originalPriceEur! - bike.priceEur : 0;
+
+                return (
+                  <div
+                    key={bike.id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => openBikeDetail(bike)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openBikeDetail(bike);
+                      }
+                    }}
+                    className="group bg-stone-900 border border-stone-800 hover:border-amber-400 rounded-xl overflow-hidden flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-0.5 shadow-md"
+                  >
+                    <div>
+                      <div className="aspect-4/3 bg-white overflow-hidden relative p-3">
+                        <BikeImage
+                          src={bike.image}
+                          alt={bike.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                        />
+                        {hasDiscount && (
+                          <div className="absolute top-2.5 left-2.5 bg-red-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-md shadow-md font-mono tabular-nums tracking-tight">
+                            -{discountPercent}%
+                          </div>
+                        )}
+                        {bike.year && (
+                          <div className="absolute top-2.5 right-2.5 bg-stone-100 text-stone-700 text-[10px] font-bold px-2 py-0.5 rounded border border-stone-200 tabular-nums">
+                            {bike.year}
+                          </div>
+                        )}
+                        <div className="absolute bottom-2.5 left-2.5 bg-stone-950/90 text-amber-400 text-[11px] font-bold px-2.5 py-0.5 rounded border border-stone-700">
+                          {bike.category}
+                        </div>
+                      </div>
+
+                      <div className="p-4 space-y-1.5">
+                        <div className="text-[11px] text-stone-400 font-medium">{bike.brand} · {bike.specs.wheelSizeCategory}</div>
+                        <h3 className="font-bold text-white text-sm leading-snug group-hover:text-amber-400 transition-colors">
+                          {bike.name}
+                        </h3>
                       </div>
                     </div>
 
-                    <div className="p-4 space-y-1.5">
-                      <div className="text-[11px] text-stone-400 font-medium">{bike.brand} · {bike.specs.wheelSizeCategory}</div>
-                      <h3 className="font-bold text-white text-sm leading-snug group-hover:text-amber-400 transition-colors">
-                        {bike.name}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <div className="px-4 pb-4 pt-2 border-t border-stone-800/80 flex items-baseline justify-between gap-2">
-                    <div>
-                      <span className="text-xl font-bold text-white font-mono tabular-nums">
-                        {formatPrice(bike.priceEur)}
-                      </span>
-                      {bike.originalPriceEur && (
-                        <span className="text-xs text-stone-500 line-through font-mono ml-2 tabular-nums">
-                          {formatPrice(bike.originalPriceEur)}
-                        </span>
+                    <div className="px-4 pb-4 pt-2.5 border-t border-stone-800/80 space-y-1">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <div className="flex items-baseline gap-2 flex-wrap">
+                          <span className={`text-2xl font-extrabold font-mono tabular-nums ${hasDiscount ? 'text-amber-400' : 'text-white'}`}>
+                            {formatPrice(bike.priceEur)}
+                          </span>
+                          {hasDiscount && (
+                            <span className="text-sm text-stone-400 line-through decoration-red-400/80 decoration-2 font-mono tabular-nums">
+                              {formatPrice(bike.originalPriceEur!)}
+                            </span>
+                          )}
+                        </div>
+                        {ENABLE_INCREDIT_LEASING && (
+                          <span className="text-[11px] font-semibold text-emerald-400 tabular-nums">
+                            no {formatPrice(Math.max(12, Math.round(bike.priceEur / 24)))}/mēn.
+                          </span>
+                        )}
+                      </div>
+                      {hasDiscount && (
+                        <div className="text-[11px] font-semibold text-emerald-400 tabular-nums">
+                          Ietaupi {formatPrice(savingsEur)}
+                        </div>
                       )}
                     </div>
-                    {ENABLE_INCREDIT_LEASING && (
-                      <span className="text-[11px] font-semibold text-emerald-400 tabular-nums">
-                        no {formatPrice(Math.max(12, Math.round(bike.priceEur / 24)))}/mēn.
-                      </span>
-                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
           </div>
 
           {/* Highlighted Incredit & Trade-in Strip right under Bike Previews */}

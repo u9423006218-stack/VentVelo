@@ -62,6 +62,8 @@ export interface BikeProduct {
   category: BikeCategory;
   priceEur: number;
   originalPriceEur?: number;
+  discountPercent?: number;
+  discountValidUntil?: string;
   image: string;
   frameMaterial: string;
   frameMaterialShort: 'Alumīnijs' | 'Oglekļa šķiedra (Carbon)' | 'Tērauds (Hi-Ten / Cr-Mo)';
