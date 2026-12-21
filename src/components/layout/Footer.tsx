@@ -218,7 +218,7 @@ export const Footer: React.FC = () => {
             </button>
             <span>·</span>
             <span className="text-stone-500">
-              Mājas lapa izveidota:{' '}
+              Tīmekļa vietni izveidoja:{' '}
               <a
                 href="https://www.autoglancis.lv/web-izstrade.html"
                 target="_blank"
