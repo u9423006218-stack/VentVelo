@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ENABLE_CARD_PAYMENTS, ENABLE_INCREDIT_LEASING } from '../../config/features';
-import { INCREDIT_CONSENT_TEXT, INCREDIT_PTAC_WARNING } from '../../config/incredit';
+import { INCREDIT_CONSENT_TEXT, INCREDIT_CREDIT_HOURS, INCREDIT_MANDATORY_WARNING, INCREDIT_REPRESENTATIVE_EXAMPLE } from '../../config/incredit';
 import { buildIncreditPopupUrl, IncreditWidget } from '../common/IncreditWidget';
 import { CartItem, OrderRecord } from '../../types';
 import { BikeImage } from '../common/BikeImage';
@@ -455,7 +455,7 @@ export const PaymentGatewayModal: React.FC = () => {
 
     const resolvedMethod =
       activeMethod === 'incredit'
-        ? `Incredit nomaksa (${leaseTermMonths} mēn. · ~${formatPrice(monthlyIncreditEur)}/mēn.${
+        ? `Incredit nomaksa (${leaseTermMonths} mēn. · Finansējamā summa ${formatPrice(financedAmountEur)}${
             clampedFirstPayment > 0 ? ` · Pirmā iemaksa ${formatPrice(clampedFirstPayment)}` : ''
           })`
         : activeMethod === 'card'
@@ -975,7 +975,7 @@ export const PaymentGatewayModal: React.FC = () => {
                         <div className="flex justify-between text-emerald-800 font-semibold">
                           <span>Incredit ({leaseTermMonths} mēn.):</span>
                           <span className="font-mono font-bold tabular-nums">
-                            ~{formatPrice(monthlyIncreditEur)}/mēn.
+                            {formatPrice(financedAmountEur)}
                           </span>
                         </div>
                       </div>
@@ -1761,8 +1761,8 @@ export const PaymentGatewayModal: React.FC = () => {
                               </div>
                             </div>
                           </div>
-                          <span className="font-mono font-bold text-emerald-700 shrink-0 tabular-nums">
-                            No ~{formatPrice(Math.max(10, Math.round(grandTotalEur / 60)))}/mēn.
+                          <span className="text-xs font-semibold text-emerald-700 shrink-0">
+                            Pieejama nomaksa
                           </span>
                         </label>
 
@@ -1808,27 +1808,31 @@ export const PaymentGatewayModal: React.FC = () => {
                               <div className="bg-white border border-stone-200 rounded-lg p-2.5 flex items-center justify-between">
                                 <div>
                                   <div className="text-[11px] text-stone-500">
-                                    Finansējamā summa: {formatPrice(financedAmountEur)}
+                                    Termiņš: {leaseTermMonths} mēn.
                                   </div>
-                                  <div className="font-bold text-stone-950">Aptuvenais maksājums:</div>
+                                  <div className="font-bold text-stone-950">Finansējamā summa:</div>
                                 </div>
                                 <span className="text-base font-mono font-bold text-emerald-700 tabular-nums">
-                                  ~{formatPrice(monthlyIncreditEur)}/mēn.
+                                  {formatPrice(financedAmountEur)}
                                 </span>
                               </div>
                             </div>
 
-                            <div className="bg-white border border-stone-200 rounded-lg p-3 text-[11px] text-stone-600 space-y-1.5">
+                            <div className="bg-white border border-stone-200 rounded-lg p-3 text-[11px] text-stone-600 space-y-2">
                               <div className="font-bold text-stone-900">Kā darbojas Incredit nomaksa:</div>
                               <p>
                                 1. Pēc pasūtījuma un nomaksas pieteikuma iesniegšanas kreditēšanas lēmumu saņemsi
-                                īsziņā vai telefoniski. 2. Pozitīva lēmuma gadījumā kredīta līgumu parakstīsi attālināti
-                                ar kvalificētu elektronisko parakstu (Smart-ID QES vai eParaksts mobile) vai klātienē
-                                Rindas ielā 44.
+                                īsziņā vai telefoniski ({INCREDIT_CREDIT_HOURS}). 2. Pozitīva lēmuma gadījumā kredīta
+                                līgumu parakstīsi attālināti ar kvalificētu elektronisko parakstu (Smart-ID QES vai
+                                eParaksts mobile) vai klātienē Rindas ielā 44.
                               </p>
-                              <p className="pt-1.5 border-t border-stone-100 text-[10px] text-stone-500 leading-relaxed">
-                                {INCREDIT_PTAC_WARNING}
+                              <p className="pt-1.5 border-t border-stone-100 text-[10px] text-stone-600 leading-relaxed">
+                                {INCREDIT_REPRESENTATIVE_EXAMPLE}{' '}
+                                <strong className="text-stone-950">GPL: 44,82%.</strong>
                               </p>
+                              <div className="bg-white border border-stone-300 rounded-lg px-3 py-2 text-center text-xs font-bold text-black">
+                                {INCREDIT_MANDATORY_WARNING}
+                              </div>
                             </div>
                           </div>
                         )}

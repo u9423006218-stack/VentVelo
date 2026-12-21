@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ENABLE_INCREDIT_LEASING } from '../../config/features';
-import { INCREDIT_PTAC_WARNING } from '../../config/incredit';
+import { INCREDIT_CREDIT_HOURS, INCREDIT_MANDATORY_WARNING, INCREDIT_REPRESENTATIVE_EXAMPLE } from '../../config/incredit';
 import { IncreditWidget } from '../common/IncreditWidget';
 import { BIKES_FOR_SALE, DEFAULT_PROMO_VALID_UNTIL_LABEL, IS_DEFAULT_PROMO_ACTIVE } from '../../data/mockData';
 import { BikeCategory, BikeProduct } from '../../types';
@@ -891,8 +891,8 @@ export const BikesShowcase: React.FC = () => {
                               </div>
                             )}
                             {ENABLE_INCREDIT_LEASING && (
-                              <div className="text-[11px] text-stone-500 mt-0.5 tabular-nums">
-                                Incredit no <strong className="text-stone-800">{formatPrice(monthlyEstimate(bike.priceEur))}/mēn.</strong>
+                              <div className="text-[11px] text-stone-500 mt-0.5">
+                                Pieejama Incredit nomaksa
                               </div>
                             )}
                           </div>
@@ -904,9 +904,9 @@ export const BikesShowcase: React.FC = () => {
                         </div>
 
                         {ENABLE_INCREDIT_LEASING && (
-                          <div className="bg-emerald-50 border border-emerald-200/80 text-emerald-950 px-3 py-1.5 rounded-lg text-[11px] flex items-center justify-between tabular-nums">
+                          <div className="bg-white border border-stone-300 text-black px-3 py-1.5 rounded-lg text-[11px] flex items-center justify-between gap-2">
                             <span className="font-bold">Incredit nomaksa</span>
-                            <span>no {formatPrice(monthlyEstimate(bike.priceEur))}/mēn. · €0 pirmā iemaksa</span>
+                            <span className="text-[10px] font-semibold">{INCREDIT_MANDATORY_WARNING}</span>
                           </div>
                         )}
 
@@ -1010,15 +1010,18 @@ export const BikesShowcase: React.FC = () => {
               <CreditCard className="w-8 h-8 text-emerald-400 shrink-0" />
             </div>
             <div className="flex flex-wrap items-center gap-4 text-[11px] text-emerald-200 pt-2 border-t border-emerald-800/70">
-              <span>Ātra pieteikuma izskatīšana</span>
-              <span>·</span>
               <span>70–10 000 EUR</span>
+              <span>·</span>
+              <span>Noformēšana {INCREDIT_CREDIT_HOURS}</span>
               <span>·</span>
               <span>Parakstīšana ar Smart-ID QES</span>
             </div>
-            <p className="text-[10px] text-emerald-200/75 leading-relaxed">
-              {INCREDIT_PTAC_WARNING}
+            <p className="text-[10px] text-emerald-100/85 leading-relaxed">
+              {INCREDIT_REPRESENTATIVE_EXAMPLE} <strong className="text-white">GPL: 44,82%.</strong>
             </p>
+            <div className="bg-white rounded-lg px-4 py-2 text-center text-sm font-bold text-black">
+              {INCREDIT_MANDATORY_WARNING}
+            </div>
           </div>
         )}
 
@@ -1245,10 +1248,7 @@ export const BikesShowcase: React.FC = () => {
                       <span className="text-xs text-stone-600 tabular-nums">
                         ar PVN
                         {ENABLE_INCREDIT_LEASING && (
-                          <>
-                            {' '}· Incredit nomaksa no{' '}
-                            <strong>{formatPrice(monthlyEstimate(getFinalPrice(selectedBike)))}/mēn.</strong>
-                          </>
+                          <> · Pieejama Incredit nomaksa</>
                         )}
                       </span>
                     </div>
@@ -1424,15 +1424,12 @@ export const BikesShowcase: React.FC = () => {
                         <span>Incredit Nomaksas piedāvājums</span>
                       </h4>
                     </div>
-                    <div className="bg-emerald-900/70 border border-emerald-700/70 rounded-lg p-3 flex items-center justify-between text-xs">
+                    <div className="bg-emerald-900/70 border border-emerald-700/70 rounded-lg p-3 flex items-center justify-between text-xs gap-2">
                       <div>
                         <div className="font-bold text-emerald-200">Incredit nomaksa (līdz 60 mēn.)</div>
                         <div className="text-[11px] text-emerald-200/80 mt-0.5">
-                          70–10 000 EUR · Smart-ID QES vai eParaksts mobile
+                          70–10 000 EUR · {INCREDIT_CREDIT_HOURS} · Smart-ID QES vai eParaksts mobile
                         </div>
-                      </div>
-                      <div className="text-base font-bold font-mono text-white tabular-nums shrink-0">
-                        no {formatPrice(monthlyEstimate(getFinalPrice(selectedBike)))} / mēn.
                       </div>
                     </div>
                     <IncreditWidget
@@ -1442,11 +1439,14 @@ export const BikesShowcase: React.FC = () => {
                       className="pt-1"
                     />
                     <p className="text-[11px] text-emerald-100/85 leading-relaxed">
-                      Nākamajā solī vari ērti apmaksāt ar Internetbanku (BankLink) vai iesniegt Incredit nomaksas pieteikumu tieši augstāk.
+                      Nākamajā solī vari apmaksāt ar Internetbanku (BankLink) vai iesniegt Incredit nomaksas pieteikumu tieši augstāk.
                     </p>
-                    <p className="text-[10px] text-emerald-200/80 leading-relaxed pt-2 border-t border-emerald-800/80">
-                      {INCREDIT_PTAC_WARNING}
+                    <p className="text-[10px] text-emerald-100/85 leading-relaxed pt-2 border-t border-emerald-800/80">
+                      {INCREDIT_REPRESENTATIVE_EXAMPLE} <strong className="text-white">GPL: 44,82%.</strong>
                     </p>
+                    <div className="bg-white rounded-lg px-3 py-2 text-center text-xs font-bold text-black">
+                      {INCREDIT_MANDATORY_WARNING}
+                    </div>
                   </div>
                 )}
               </div>

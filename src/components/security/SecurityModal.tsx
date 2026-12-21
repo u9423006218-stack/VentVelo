@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp, SecuritySectionType } from '../../context/AppContext';
 import { ENABLE_CARD_PAYMENTS, ENABLE_INCREDIT_LEASING } from '../../config/features';
+import { INCREDIT_MANDATORY_WARNING, INCREDIT_REPRESENTATIVE_EXAMPLE } from '../../config/incredit';
 import {
   X,
   ShieldCheck,
@@ -256,7 +257,21 @@ export const SecurityModal: React.FC = () => {
                       kredīta līgums tiek izbeigts saskaņā ar tā noteikumiem.
                     </span>
                   </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Noformēšanas laiks:</strong> Kredītu iespējams noformēt katru dienu no plkst. 8.00 līdz
+                      21.00.
+                    </span>
+                  </li>
                 </ul>
+                <p className="text-[11px] text-stone-700 leading-relaxed pt-2 border-t border-emerald-200/80">
+                  {INCREDIT_REPRESENTATIVE_EXAMPLE}{' '}
+                  <strong className="text-stone-950">GPL: 44,82%.</strong>
+                </p>
+                <div className="mt-2 bg-white border border-stone-300 rounded-lg px-4 py-2.5 text-center text-sm font-bold text-black">
+                  {INCREDIT_MANDATORY_WARNING}
+                </div>
               </div>
             </section>
           )}
