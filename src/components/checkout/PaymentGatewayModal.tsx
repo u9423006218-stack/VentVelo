@@ -1734,37 +1734,61 @@ export const PaymentGatewayModal: React.FC = () => {
                       {/* 3. INCREDIT NOMAKSA UN LĪZINGS */}
                       {ENABLE_INCREDIT_LEASING && !isRentalCheckout && (
                       <div
-                        className={`rounded-xl border transition-all overflow-hidden ${
+                        className={`rounded-xl border-2 transition-all overflow-hidden shadow-sm ${
                           paymentMethod === 'incredit'
-                            ? 'border-emerald-600 ring-1 ring-emerald-500/30'
-                            : 'border-stone-200'
+                            ? 'border-emerald-600 ring-2 ring-emerald-500/30 shadow-emerald-900/10'
+                            : 'border-emerald-500/80 hover:border-emerald-600 shadow-emerald-900/5'
                         }`}
                       >
                         <label
                           onClick={() => setPaymentMethod('incredit')}
-                          className={`p-4 flex items-center justify-between gap-3 cursor-pointer ${
-                            paymentMethod === 'incredit' ? 'bg-emerald-50/60' : 'bg-white hover:bg-stone-50'
+                          className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition-colors ${
+                            paymentMethod === 'incredit'
+                              ? 'bg-emerald-50'
+                              : 'bg-gradient-to-r from-emerald-50 via-teal-50/60 to-white hover:from-emerald-100/80'
                           }`}
                         >
-                          <div className="flex items-center gap-3">
+                          <div className="flex items-start sm:items-center gap-3 min-w-0">
                             <input
                               type="radio"
                               name="paymentMethod"
                               checked={paymentMethod === 'incredit'}
                               onChange={() => setPaymentMethod('incredit')}
-                              className="accent-emerald-700"
+                              className="mt-1 sm:mt-0 accent-emerald-700 shrink-0"
                             />
-                            <div>
-                              <div className="font-bold text-sm text-stone-950">Incredit nomaksa un līzings</div>
-                              <div className="text-[11px] text-stone-600">
-                                70–10 000 EUR · Atmaksas termiņš līdz 60 mēn. · Parakstīšana ar Smart-ID QES vai eParaksts mobile
+                            <div className="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                              <CreditCard className="w-5 h-5" />
+                            </div>
+                            <div className="min-w-0 space-y-0.5">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-extrabold text-sm sm:text-base text-stone-950">
+                                  Incredit nomaksa un līzings
+                                </span>
+                                <span className="text-[10px] font-bold uppercase tracking-wide bg-emerald-700 text-white px-2 py-0.5 rounded">
+                                  Līdz 60 mēn.
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-stone-700">
+                                70–10 000 EUR · Parakstīšana ar Smart-ID QES vai eParaksts mobile
                               </div>
                             </div>
                           </div>
-                          <span className="text-xs font-semibold text-emerald-700 shrink-0">
-                            Pieejama nomaksa
+                          <span
+                            className={`text-xs font-bold px-3 py-1.5 rounded-lg shrink-0 self-start sm:self-center transition-colors ${
+                              paymentMethod === 'incredit'
+                                ? 'bg-emerald-700 text-white'
+                                : 'bg-white border border-emerald-600 text-emerald-800'
+                            }`}
+                          >
+                            {paymentMethod === 'incredit' ? 'Izvēlēts' : 'Izvēlēties nomaksu'}
                           </span>
                         </label>
+
+                        {paymentMethod !== 'incredit' && (
+                          <div className="bg-white border-t border-emerald-200/80 px-4 py-1.5 text-center text-[11px] font-bold text-black">
+                            {INCREDIT_MANDATORY_WARNING}
+                          </div>
+                        )}
 
                         {paymentMethod === 'incredit' && (
                           <div className="p-4 bg-stone-50 border-t border-stone-200 space-y-4">
