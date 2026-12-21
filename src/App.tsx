@@ -34,11 +34,15 @@ const MainContent: React.FC = () => {
       showToast(
         `Maksājums apstiprināts! Pasūtījums #${pending.order.orderNumber} pieņemts un rēķins nosūtīts uz ${pending.order.customer.email} un ${STORE_OFFICIAL_EMAIL}.`
       );
+      window.history.replaceState({}, '', `/paldies/?ref=${encodeURIComponent(pending.order.orderNumber)}`);
+      return;
     } else if (mcStatus === 'completed') {
       clearCart();
       showToast(
         `Maksājums apstiprināts!${mcRef ? ` Pasūtījums #${mcRef} pieņemts.` : ''} Rēķins tiks nosūtīts uz Jūsu e-pastu.`
       );
+      window.history.replaceState({}, '', mcRef ? `/paldies/?ref=${encodeURIComponent(mcRef)}` : '/paldies/');
+      return;
     } else if (mcStatus === 'cancelled') {
       showToast('Maksājums caur MakeCommerce tika atcelts.');
     } else if (mcStatus === 'pending' && pending) {

@@ -613,6 +613,7 @@ export const PaymentGatewayModal: React.FC = () => {
       addOrder(newOrder);
       setConfirmedOrder(newOrder);
       setIsSuccess(true);
+      window.history.pushState({}, '', `/paldies/?ref=${encodeURIComponent(orderNum)}`);
       setLastInvoicePayload(invoicePayload);
       setEmailDispatchState('sending');
       setEmailProviderDown(false);
@@ -650,6 +651,9 @@ export const PaymentGatewayModal: React.FC = () => {
   const handleClose = () => {
     setIsCheckoutModalOpen(false);
     setIsSuccess(false);
+    if (window.location.pathname.startsWith('/paldies')) {
+      window.history.replaceState({}, '', '/');
+    }
   };
 
   const bankLabels: Record<typeof selectedBank, string> = {
