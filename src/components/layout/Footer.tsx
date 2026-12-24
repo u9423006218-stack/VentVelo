@@ -95,7 +95,7 @@ export const Footer: React.FC = () => {
                 </a>
               </p>
               <p className="text-stone-500 flex items-center gap-1">
-                <Clock className="w-3 h-3" /> Pirmd. – Piektd.: 10:00 – 18:00
+                <Clock className="w-3 h-3" /> Pirmd. – Piektd.: 11:00 – 16:00
               </p>
             </div>
           </div>
