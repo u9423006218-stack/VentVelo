@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { AppProvider, useApp } from './context/AppContext';
+import { getSeoForPath } from './config/routes';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ServiceCatalog } from './components/services/ServiceCatalog';
@@ -15,7 +17,29 @@ import { sendInvoiceEmails, STORE_OFFICIAL_EMAIL } from './utils/invoiceEmail';
 import { CheckCircle } from 'lucide-react';
 
 const MainContent: React.FC = () => {
-  const { activeTab, toastMessage, addOrder, clearCart, showToast } = useApp();
+  const { toastMessage, addOrder, clearCart, showToast } = useApp();
+  const location = useLocation();
+
+  useEffect(() => {
+    const seo = getSeoForPath(location.pathname);
+    document.title = seo.title;
+
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.setAttribute('name', 'description');
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute('content', seo.description);
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', seo.canonical);
+  }, [location.pathname]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -77,11 +101,15 @@ const MainContent: React.FC = () => {
       {/* Primary Top Bar */}
       <Header />
 
-      {/* Main Routed Content Based on Active Tab */}
+      {/* Main Routed Content */}
       <main className="flex-1">
-        {activeTab === 'services' && <ServiceCatalog />}
-        {activeTab === 'bikes' && <BikesShowcase />}
-        {activeTab === 'van_fleet' && <MobileVanFleet />}
+        <Routes>
+          <Route path="/" element={<ServiceCatalog />} />
+          <Route path="/serviss" element={<ServiceCatalog />} />
+          <Route path="/veikals" element={<BikesShowcase />} />
+          <Route path="/izbraukuma-buss" element={<MobileVanFleet />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       {/* Interactive Modals and Slide-over Drawers */}

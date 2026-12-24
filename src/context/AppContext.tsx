@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+import { AppTab, getTabFromPath, TAB_TO_PATH } from '../config/routes';
 import { 
   Currency, 
   CartItem, 
@@ -17,8 +19,8 @@ import {
 export type SecuritySectionType = 'all' | 'payments' | 'delivery' | 'returns' | 'privacy';
 
 interface AppContextType {
-  activeTab: 'services' | 'bikes' | 'rental' | 'van_fleet';
-  setActiveTab: (tab: 'services' | 'bikes' | 'rental' | 'van_fleet') => void;
+  activeTab: AppTab;
+  setActiveTab: (tab: AppTab) => void;
   currency: Currency;
   setCurrency: (currency: Currency) => void;
   formatPrice: (priceEur: number) => string;
@@ -81,7 +83,15 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [activeTab, setActiveTab] = useState<'services' | 'bikes' | 'rental' | 'van_fleet'>('services');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const activeTab: AppTab = getTabFromPath(location.pathname);
+  const setActiveTab = (tab: AppTab) => {
+    const targetPath = TAB_TO_PATH[tab];
+    if (location.pathname !== targetPath) {
+      navigate(targetPath);
+    }
+  };
   const [currency, setCurrency] = useState<Currency>('EUR');
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);

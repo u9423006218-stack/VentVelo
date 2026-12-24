@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import { useApp } from '../../context/AppContext';
 import { ENABLE_INCREDIT_LEASING } from '../../config/features';
 import { Currency } from '../../types';
@@ -14,7 +15,6 @@ import {
 export const Header: React.FC = () => {
   const { 
     activeTab, 
-    setActiveTab, 
     currency, 
     setCurrency, 
     cartCount, 
@@ -88,17 +88,17 @@ export const Header: React.FC = () => {
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
         
         {/* Zone 1: Brand Wordmark (Single text element) */}
-        <button
-          onClick={() => { setActiveTab('services'); }}
+        <Link
+          to="/"
           className="text-xl sm:text-2xl font-bold tracking-tight text-stone-950 font-heading whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
         >
           <span className="text-amber-500">Vent</span>Velo
-        </button>
+        </Link>
 
         {/* Zone 2: Navigation Links (Single-line, unboxed, authentic Latvian) */}
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-stone-600">
-          <button
-            onClick={() => setActiveTab('services')}
+          <Link
+            to="/serviss"
             className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
               activeTab === 'services' 
                 ? 'text-stone-950 font-semibold border-b-2 border-stone-950' 
@@ -106,10 +106,10 @@ export const Header: React.FC = () => {
             }`}
           >
             Apkopes un remonts
-          </button>
+          </Link>
 
-          <button
-            onClick={() => setActiveTab('bikes')}
+          <Link
+            to="/veikals"
             className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
               activeTab === 'bikes' 
                 ? 'text-stone-950 font-semibold border-b-2 border-stone-950' 
@@ -117,10 +117,10 @@ export const Header: React.FC = () => {
             }`}
           >
             Velosipēdi pārdošanā
-          </button>
+          </Link>
 
-          <button
-            onClick={() => setActiveTab('van_fleet')}
+          <Link
+            to="/izbraukuma-buss"
             className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
               activeTab === 'van_fleet' 
                 ? 'text-stone-950 font-semibold border-b-2 border-stone-950' 
@@ -128,7 +128,7 @@ export const Header: React.FC = () => {
             }`}
           >
             Servisa busa maršruti
-          </button>
+          </Link>
         </nav>
 
         {/* Zone 3: Actions (Currency selector, cart, primary CTA) */}
@@ -188,24 +188,27 @@ export const Header: React.FC = () => {
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-stone-200 bg-white px-4 pt-3 pb-6 space-y-3">
           <div className="flex flex-col space-y-2 text-sm font-medium text-stone-800">
-            <button
-              onClick={() => { setActiveTab('services'); setMobileMenuOpen(false); }}
+            <Link
+              to="/serviss"
+              onClick={() => setMobileMenuOpen(false)}
               className={`text-left py-2 px-3 rounded-md transition-colors ${activeTab === 'services' ? 'bg-stone-100 font-semibold' : 'hover:bg-stone-50'}`}
             >
               Apkopes un remonts
-            </button>
-            <button
-              onClick={() => { setActiveTab('bikes'); setMobileMenuOpen(false); }}
+            </Link>
+            <Link
+              to="/veikals"
+              onClick={() => setMobileMenuOpen(false)}
               className={`text-left py-2 px-3 rounded-md transition-colors ${activeTab === 'bikes' ? 'bg-stone-100 font-semibold' : 'hover:bg-stone-50'}`}
             >
               Velosipēdi pārdošanā
-            </button>
-            <button
-              onClick={() => { setActiveTab('van_fleet'); setMobileMenuOpen(false); }}
+            </Link>
+            <Link
+              to="/izbraukuma-buss"
+              onClick={() => setMobileMenuOpen(false)}
               className={`text-left py-2 px-3 rounded-md transition-colors ${activeTab === 'van_fleet' ? 'bg-stone-100 font-semibold' : 'hover:bg-stone-50'}`}
             >
               Servisa busa maršruti (Ventspils, Usma, Talsi, Stende)
-            </button>
+            </Link>
           </div>
 
           <div className="pt-2 border-t border-stone-100">

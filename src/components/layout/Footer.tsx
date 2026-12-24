@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router';
 import { useApp } from '../../context/AppContext';
 import { ENABLE_CARD_PAYMENTS, ENABLE_INCREDIT_LEASING } from '../../config/features';
 import { 
@@ -14,7 +15,7 @@ import {
 } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const { setActiveTab, openSecurityModal } = useApp();
+  const { openSecurityModal } = useApp();
 
   return (
     <footer className="bg-stone-950 text-stone-300 border-t border-stone-800 text-sm">
@@ -134,20 +135,20 @@ export const Footer: React.FC = () => {
           <h4 className="text-stone-100 font-semibold text-xs tracking-wider uppercase">Saites un palīdzība</h4>
           <ul className="space-y-2 text-xs text-stone-400">
             <li>
-              <button 
-                onClick={() => setActiveTab('services')}
+              <Link 
+                to="/serviss"
                 className="hover:text-amber-400 transition-colors cursor-pointer"
               >
                 Pieteikt velosipēda apkopi
-              </button>
+              </Link>
             </li>
             <li>
-              <button 
-                onClick={() => setActiveTab('bikes')}
+              <Link 
+                to="/veikals"
                 className="hover:text-amber-400 transition-colors cursor-pointer"
               >
                 Pārbaudīti velosipēdi ar garantiju
-              </button>
+              </Link>
             </li>
             <li>
               <button 
